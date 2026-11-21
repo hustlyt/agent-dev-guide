@@ -250,21 +250,21 @@
     },
     {
       "id": "decodingai-magazine-building-a-coding-agent-from-scratch-cou",
-      "title": "decodingai-magazine/…coding-agent-from-scratch-course",
-      "url": "https://github.com/decodingai-magazine/building-a-coding-agent-from-scratch-course",
+      "title": "Coding Agent from Scratch（Decoding AI）",
+      "url": "https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course",
       "extra_links": [],
       "category": "from-scratch",
       "type": "community",
       "format": "repo",
       "lang": "英文",
-      "github": "decodingai-magazine/building-a-coding-agent-from-scratch-course",
+      "github": "itsdecodingai/building-a-coding-agent-from-scratch-course",
       "desc": "沙箱、LSP、子代理、部署、Eval harness、轨迹回放；文章+视频",
       "pick": true,
       "added": "2026-11-14",
       "stars": 1216,
       "pushed_at": "2026-10-24",
       "status": "ok",
-      "last_checked": "2026-11-20",
+      "last_checked": "2026-11-22",
       "note": "",
       "fail_count": 0,
       "score": 9
@@ -540,7 +540,7 @@
       "pushed_at": "2026-08-28",
       "status": "archived",
       "last_checked": "2026-11-20",
-      "note": "",
+      "note": "仓库已归档；适合查阅练习，当前 API 以 Claude Platform 官方文档为准。",
       "fail_count": 0,
       "score": 8
     },
@@ -813,9 +813,13 @@
     },
     {
       "id": "modelcontextprotocol-modelcontextprotocol",
-      "title": "MCP 官方站",
-      "url": "https://modelcontextprotocol.io",
+      "title": "MCP 2026-07-28 规范",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
       "extra_links": [
+        {
+          "label": "2026-07-28 发布说明",
+          "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+        },
         {
           "label": "规范仓库",
           "url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
@@ -826,13 +830,13 @@
       "format": "docs",
       "lang": "英文",
       "github": "modelcontextprotocol/modelcontextprotocol",
-      "desc": "规范与 SDK 文档",
+      "desc": "MCP 的版本化规范。2026-07-28 采用无状态协议核心，长任务通过可选扩展支持。",
       "pick": false,
       "added": "2026-11-14",
       "stars": 9724,
       "pushed_at": "2026-11-19",
       "status": "ok",
-      "last_checked": "2026-11-20",
+      "last_checked": "2026-11-22",
       "note": "",
       "fail_count": 0,
       "score": 9
@@ -1200,7 +1204,7 @@
       "pushed_at": "2026-11-15",
       "status": "archived",
       "last_checked": "2026-11-20",
-      "note": "",
+      "note": "仅维护性修复。新项目可使用后继工具 agents-cli。",
       "fail_count": 0,
       "score": 7
     },
@@ -2350,8 +2354,8 @@
           "url": "https://developers.openai.com/api/docs/guides/function-calling"
         },
         {
-          "label": "OpenAI Structured outputs",
-          "url": "https://platform.openai.com/docs/guides/structured-outputs"
+          "label": "OpenAI Structured Outputs",
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
         }
       ],
       "github": null,
@@ -2361,7 +2365,7 @@
       "stars": null,
       "pushed_at": null,
       "status": "ok",
-      "last_checked": "2026-11-20",
+      "last_checked": "2026-11-22",
       "id": "claude-tool-use-docs",
       "title": "Claude Tool Use 文档",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
@@ -2467,6 +2471,10 @@
         {
           "label": "LangGraph Persistence（checkpointer 与 store）",
           "url": "https://docs.langchain.com/oss/python/langgraph/persistence"
+        },
+        {
+          "label": "Activity 幂等性",
+          "url": "https://docs.temporal.io/activity-definition#idempotency"
         }
       ],
       "github": null,
@@ -2485,7 +2493,7 @@
       "format": "article",
       "lang": "英文",
       "score": 8,
-      "desc": "持久化执行讲清楚：LLM/工具调用放 Activity，崩溃后重放历史续跑，不重复调用模型",
+      "desc": "展示如何用工作流历史恢复 Agent。已记录的 Activity 结果可重放，失败的 Activity 仍可能重试。",
       "fail_count": 0
     },
     {
@@ -3188,6 +3196,91 @@
       "pushed_at": null,
       "status": "ok",
       "last_checked": "2026-11-20"
+    },
+    {
+      "id": "microsoft-agent-framework",
+      "title": "Microsoft Agent Framework 官方文档",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+      "extra_links": [
+        {
+          "label": "Microsoft Learn 七步入门教程",
+          "url": "https://learn.microsoft.com/en-us/agent-framework/get-started/"
+        }
+      ],
+      "category": "official-sdk",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": null,
+      "desc": "AutoGen 与 Semantic Kernel 的后继框架",
+      "pick": false,
+      "added": "2026-11-14",
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-11-22",
+      "note": "",
+      "fail_count": 0,
+      "score": 7
+    },
+    {
+      "id": "google-agents-cli",
+      "title": "Google agents-cli · 部署与 CI/CD",
+      "url": "https://google.github.io/agents-cli/guide/cicd/",
+      "extra_links": [
+        {
+          "label": "入门",
+          "url": "https://google.github.io/agents-cli/guide/getting-started/"
+        },
+        {
+          "label": "源码",
+          "url": "https://github.com/google/agents-cli"
+        }
+      ],
+      "category": "production",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": "google/agents-cli",
+      "desc": "学习如何把代理部署、测试环境负载验证和生产审批接入 CI/CD。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-11-22",
+      "note": "",
+      "fail_count": 0
+    },
+    {
+      "id": "florianbruniaux-claude-code-ultimate-guide",
+      "title": "FlorianBruniaux/claude-code-ultimate-guide",
+      "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+      "extra_links": [
+        {
+          "label": "在线阅读",
+          "url": "https://cc.bruniaux.com/guide/"
+        },
+        {
+          "label": "上下文工程",
+          "url": "https://cc.bruniaux.com/context-engineering/"
+        }
+      ],
+      "category": "articles",
+      "type": "community",
+      "format": "repo",
+      "lang": "英文",
+      "github": "FlorianBruniaux/claude-code-ultimate-guide",
+      "desc": "系统讲解 Agent 工作流、上下文工程、Skills、Hooks 与 MCP，附模板和练习。",
+      "note": "以 Claude Code 为主，建议按主题选读，不必通读。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
     }
   ]
 }

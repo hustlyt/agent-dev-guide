@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-11-22",
+    "summary": "更新工具调用和 MCP 的学习入口，补充断点恢复、agents-cli 部署资料与 Claude Code 综合指南。",
+    "stats": {
+      "新增": 2,
+      "修订资料": 7
+    },
+    "added": [
+      "google-agents-cli",
+      "florianbruniaux-claude-code-ultimate-guide"
+    ],
+    "changed": [
+      {
+        "id": "decodingai-magazine-building-a-coding-agent-from-scratch-cou",
+        "title": "Coding Agent from Scratch（Decoding AI）",
+        "reason": "GitHub 仓库迁移到 itsdecodingai。"
+      },
+      {
+        "id": "anthropics-courses",
+        "title": "anthropics/courses",
+        "reason": "标注归档教材的适用范围。"
+      },
+      {
+        "id": "microsoft-agent-framework",
+        "title": "Microsoft Agent Framework 官方文档",
+        "reason": "原 GitHub 入口返回 404，改用可访问的 Microsoft Learn。"
+      },
+      {
+        "id": "modelcontextprotocol-modelcontextprotocol",
+        "title": "MCP 2026-07-28 规范",
+        "reason": "从站点首页改到固定版本的规范和正式发布说明。"
+      },
+      {
+        "id": "googlecloudplatform-agent-starter-pack",
+        "title": "GoogleCloudPlatform/agent-starter-pack",
+        "reason": "保留旧模板参考，补充官方给出的迁移方向。"
+      },
+      {
+        "id": "claude-tool-use-docs",
+        "title": "Claude Tool Use 文档",
+        "reason": "跟进 Claude Platform 和 OpenAI 开发文档的正式入口。"
+      },
+      {
+        "id": "temporal-dynamic-ai-agents",
+        "title": "Of course you can build dynamic AI agents with Temporal",
+        "reason": "区分持久化重放与外部工具的重复执行风险。"
+      }
+    ],
+    "removed": [],
+    "guide_changes": [
+      "P0 按 OpenAI Responses 和 Claude Messages 的实际字段讲工具回填，增加零次、多次和报错练习。",
+      "P4 固定 MCP 规范版本，增加只读工具调用和跨会话记忆隔离验证。",
+      "P5 更新 Microsoft Agent Framework 和 OpenAI handoff 材料。",
+      "P7 用 agents-cli 接续 Agent Starter Pack，补充崩溃和重试场景下的幂等验证。"
+    ]
+  },
+  {
     "date": "2026-11-20",
     "summary": "检查 140 条资料，新增多轮强化学习、工具脱敏、评测集构建与跨设备会话资料。",
     "stats": {

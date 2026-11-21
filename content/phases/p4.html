@@ -1,8 +1,8 @@
 <h3>必做</h3>
 <ul>
       <li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic · Effective context engineering for AI agents</a></li>
-      <li><a href="https://github.com/microsoft/mcp-for-beginners">MCP for Beginners</a> + <a href="https://modelcontextprotocol.io">MCP 规范</a>：动手写一个 MCP server</li>
-      <li>记忆：<a href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a>，Hello-Agents 第 8–10 章 + Extra02 上下文工程补充</li>
+      <li>动手写一个暴露只读工具的 MCP 服务端。先读 <a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP 2026-07-28 规范</a>和<a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">官方发布说明</a>，记录所用 SDK 和协议版本。该版本的协议核心改为无状态，长任务进入可选的 Tasks 扩展。跟做 <a href="https://github.com/microsoft/mcp-for-beginners">MCP for Beginners</a> 时核对教程所用版本，再验证 <code>tools/list</code> 与 <code>tools/call</code>。</li>
+      <li>记忆：<a href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a>，Hello-Agents 第 8–10 章 + Extra02 上下文工程补充。用 <a href="https://github.com/mem0ai/mem0">mem0</a> 或 <a href="https://github.com/letta-ai/letta">Letta</a> 对照实现，测试同一用户跨会话读取，以及另一用户无法读取该记忆。</li>
     </ul>
 <h3>选读</h3>
 <ul>
@@ -10,5 +10,4 @@
       <li><a href="https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html">The State of Context Engineering</a>（上下文失效类型与修复）</li>
       <li>工具规模化：<a href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP</a>、<a href="https://www.anthropic.com/research/advanced-tool-use">Advanced tool use</a></li>
       <li><a href="https://a2a-protocol.org">A2A 协议</a>；Microsoft 课程第 11–13 课（MCP/A2A/NLWeb、上下文工程、记忆）</li>
-      <li>记忆系统参考实现：<a href="https://github.com/mem0ai/mem0">mem0</a>、<a href="https://github.com/letta-ai/letta">Letta (MemGPT)</a></li>
     </ul>

@@ -2086,5 +2086,17 @@
     "score": 6,
     "reason": "侧重深度研究系统的威胁分类和实验，与当前开发路线的实作目标契合度较低。",
     "decision": "reject"
+  },
+  "google.github.io/agents-cli/guide/cicd": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "官方入门配合生产流水线文档，覆盖构建、验证、预发布与审批。"
+  },
+  "github.com/florianbruniaux/claude-code-ultimate-guide": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "系统覆盖 Agent 工作流、上下文工程与团队治理，配有可复用模板、脚本和评估练习。"
   }
 }
