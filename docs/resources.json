@@ -95,7 +95,12 @@
    "id": "huggingface-agents-course",
    "title": "huggingface/agents-course",
    "url": "https://github.com/huggingface/agents-course",
-   "extra_links": [],
+   "extra_links": [
+    {
+     "label": "Unit 2.1 多智能体实验",
+     "url": "https://huggingface.co/learn/agents-course/en/unit2/smolagents/multi_agent_systems"
+    }
+   ],
    "category": "courses",
    "type": "official",
    "format": "repo",
@@ -224,7 +229,12 @@
    "id": "shareai-lab-learn-claude-code",
    "title": "shareAI-lab/learn-claude-code",
    "url": "https://github.com/shareAI-lab/learn-claude-code",
-   "extra_links": [],
+   "extra_links": [
+    {
+     "label": "s06 子代理（中文）",
+     "url": "https://github.com/shareAI-lab/learn-claude-code/blob/main/s06_subagent/README.zh.md"
+    }
+   ],
    "category": "from-scratch",
    "type": "community",
    "format": "repo",
@@ -3363,6 +3373,55 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 9,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": null
+  },
+  {
+   "id": "deeplearning-ai-a2a-protocol",
+   "title": "A2A: The Agent2Agent Protocol",
+   "url": "https://www.deeplearning.ai/courses/a2a-the-agent2agent-protocol",
+   "extra_links": [],
+   "category": "protocols",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "用 Python 把已有 Agent 封装为 A2A 服务，编写客户端并编排跨框架任务。",
+   "note": "Google Cloud、IBM Research 与 DeepLearning.AI 合作。全课 1 小时 27 分钟，含 8 个代码示例。",
+   "pick": false,
+   "added": "2026-11-22",
+   "score": 9,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": null
+  },
+  {
+   "id": "chasen-liao-pi-visualizer",
+   "title": "Pi Agent Loop Visualizer",
+   "url": "https://pi-visualizer-lemon.vercel.app/",
+   "extra_links": [
+    {
+     "label": "双队列交互练习",
+     "url": "https://pi-visualizer-lemon.vercel.app/#/learn/steering-followup/1"
+    },
+    {
+     "label": "教程仓库",
+     "url": "https://github.com/Chasen-Liao/pi-visualizer"
+    }
+   ],
+   "category": "from-scratch",
+   "type": "ai",
+   "format": "course",
+   "lang": "中文",
+   "github": "Chasen-Liao/pi-visualizer",
+   "desc": "对照 Pi v1.5.2 源码，用交互图解追踪双层循环、工具执行和会话压缩。",
+   "note": "社区制作的 AI 辅助教程。首课的 token 预算为示例设定。",
+   "pick": false,
+   "added": "2026-11-22",
+   "score": 7,
    "stars": null,
    "pushed_at": null,
    "status": "ok",

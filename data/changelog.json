@@ -1,10 +1,10 @@
 [
   {
     "date": "2026-11-22",
-    "summary": "更新工具调用和 MCP 的学习入口，补充断点恢复、agents-cli 部署资料与 Claude Code 综合指南。 加入 Agent 界面、跨模型工具调用、网关计量和持久化工作流练习。",
+    "summary": "更新工具调用和 MCP 的学习入口，补充断点恢复、agents-cli 部署资料与 Claude Code 综合指南。 加入 Agent 界面、跨模型工具调用、网关计量和持久化工作流练习。 补充子代理委派实验、A2A 短课与 Pi 双队列图解。",
     "stats": {
-      "新增": 12,
-      "修订资料": 9
+      "新增": 14,
+      "修订资料": 11
     },
     "added": [
       "google-agents-cli",
@@ -18,7 +18,9 @@
       "openai-custom-chatkit",
       "streamlit-conversational-apps",
       "cloudflare-ai-gateway-analytics",
-      "cloudflare-workflows-rules"
+      "cloudflare-workflows-rules",
+      "deeplearning-ai-a2a-protocol",
+      "chasen-liao-pi-visualizer"
     ],
     "changed": [
       {
@@ -65,6 +67,16 @@
         "id": "cloudflare-agents",
         "title": "cloudflare/agents",
         "reason": "补充本地运行与 Vitest 测试入口。"
+      },
+      {
+        "id": "shareai-lab-learn-claude-code",
+        "title": "shareAI-lab/learn-claude-code",
+        "reason": "补充新版 s06 子代理中文讲义。"
+      },
+      {
+        "id": "huggingface-agents-course",
+        "title": "huggingface/agents-course",
+        "reason": "补充单 Agent 与委派检索的对照实验。"
       }
     ],
     "removed": [],
@@ -79,7 +91,11 @@
       "P0 增加官方 Python 客户端与 Hugging Face 跨模型工具调用练习。",
       "P3 为自定义聊天页面增加 assistant-ui 工具组件和 ChatKit 自托管路线。",
       "P6 用 Streamlit 回放失败用例，用 Cloudflare AI Gateway 对照质量和成本。",
-      "P7 增加 Cloudflare Workflows 的审批与重试幂等练习。"
+      "P7 增加 Cloudflare Workflows 的审批与重试幂等练习。",
+      "P2 精读 s06 中文讲义，跟踪父子 Agent 的消息和返回值。",
+      "P4 选做 A2A 服务发现与调用，记录请求和响应。",
+      "P5 用 Hugging Face 实验比较单 Agent 与委派检索的结果、用时和 token 用量。",
+      "P2 选做 Pi 双队列练习，绘制 steering 与 follow-up 消息的消费时序图。"
     ]
   },
   {

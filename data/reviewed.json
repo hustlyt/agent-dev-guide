@@ -2158,5 +2158,29 @@
     "decision": "accept",
     "score": 9,
     "reason": "深度、实践、可信、新颖、维护分别为 3、2、2、1、1。解释步骤重试与副作用的边界；有正反代码及事件示例；Cloudflare 官方；与 Temporal 幂等材料重叠，补充 Workers 上的审批恢复；现行 Workflows 文档。"
+  },
+  "github.com/shareai-lab/learn-claude-code": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "深度、实践、可信、新颖、维护分别为 3、2、1、2、1。17 课逐步实现 harness；s06 源码展示独立消息历史与工具结果回传；社区作者开放实现；比 P5 框架课更贴近底层循环；仓库近期更新。"
+  },
+  "github.com/huggingface/agents-course": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "深度、实践、可信、新颖、维护分别为 2、2、2、1、1。以框架入门为主；Notebook 演示单 Agent 基线和分工检索；Hugging Face 官方课程；与 DeepResearch 复现重叠，但提供同任务对照；课程仓库近期更新。"
+  },
+  "deeplearning.ai/courses/a2a-the-agent2agent-protocol": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "深度、实践、可信、新颖、维护分别为 3、2、2、1、1。从协议架构讲到跨框架编排；8 个代码示例覆盖服务端与客户端；Google Cloud 与 IBM Research 联合授课；与已有 A2A 协议文档和 MCP 联合教程部分重叠，补足连续实操；A2A 项目官方列为学习资源。"
+  },
+  "pi-visualizer-lemon.vercel.app": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "深度 3、实践 1、可信 1、新颖 2、维护 0。6 章 14 课按固定版本拆解架构；可逐步观察状态，练习以预设过程为主；第三方讲解可对照源码；补充已有手写课程中双队列消费时机的图解；项目较新，持续维护记录有限。"
   }
 }
