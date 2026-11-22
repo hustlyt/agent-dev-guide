@@ -1,12 +1,12 @@
 <h3>必做</h3>
 <ul>
-      <li><a href="https://github.com/NirDiamant/agents-towards-production">agents-towards-production</a>：部署、UI、追踪章节</li>
+      <li><a href="https://github.com/NirDiamant/agents-towards-production">agents-towards-production</a>：部署、UI、追踪章节。延伸阅读可选 Microsoft 课程第 10、16、17 课（生产、可扩展部署、本地 Agent），或对照 <a href="https://github.com/OpenHands/OpenHands">OpenHands</a> 的部署源码。</li>
       <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI · A Practical Guide to Building Agents</a>（PDF，guardrails 与编排）</li>
     </ul>
 <h3>选读</h3>
 <ul>
-      <li>持久化执行：读 <a href="https://docs.temporal.io/activity-definition#idempotency">Temporal Activity 的幂等设计</a>和 <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph Persistence</a>。模拟工具写入后、完成状态保存前发生故障，再用同一业务请求重试，验证幂等键确实避免重复写入。</li>
+      <li>持久化执行：读 <a href="https://docs.temporal.io/activity-definition#idempotency">Temporal Activity 的幂等设计</a>和 <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph Persistence</a>。模拟工具写入后、完成状态保存前发生故障，再用同一业务请求重试，验证幂等键确实避免重复写入。Cloudflare 路线参考 <a href="https://developers.cloudflare.com/workflows/build/rules-of-workflows/">Workflows 的步骤重试规则</a>和<a href="https://developers.cloudflare.com/workflows/build/events-and-parameters/">等待外部事件</a>：让任务等待审批，收到批准后写入测试记录，再模拟写入后的重试，核对同一业务 ID 只有一条记录。</li>
       <li>模板与评估：<a href="https://google.github.io/agents-cli/">Google agents-cli</a> 是 Agent Starter Pack 的后继工具，也可参考 <a href="https://github.com/anthropics/claude-quickstarts">Claude Quickstarts</a>。</li>
-      <li>Microsoft 课程第 10、16、17 课（生产、可扩展部署、本地 Agent）</li>
-      <li>读生产级源码：<a href="https://github.com/OpenHands/OpenHands">OpenHands</a></li>
+      <li>分享 P3 的只读查询演示：按 <a href="https://huggingface.co/docs/hub/spaces-sdks-gradio">Gradio Spaces 教程</a> 配置入口和依赖，需要的 API 密钥放入 Space 的 Secrets。在新浏览器会话中用演示链接提问，核对引用。创建前查看<a href="https://huggingface.co/docs/hub/spaces-overview">账户与硬件要求</a>。</li>
+      <li>有状态的部署可试 <a href="https://developers.cloudflare.com/agents/">Cloudflare Agents SDK</a>。把两个研究任务路由到不同的 Durable Object 实例并保存进度；用 <a href="https://developers.cloudflare.com/workers/local-development/">Wrangler</a> 本地启动，断开再重连，用 <a href="https://developers.cloudflare.com/workers/testing/vitest-integration/">Workers Vitest 集成</a> 检查每个任务读回各自的进度。</li>
     </ul>

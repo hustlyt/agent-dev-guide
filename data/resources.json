@@ -794,7 +794,12 @@
       "id": "vercel-ai",
       "title": "vercel/ai",
       "url": "https://github.com/vercel/ai",
-      "extra_links": [],
+      "extra_links": [
+        {
+          "label": "工具与多步调用",
+          "url": "https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling"
+        }
+      ],
       "category": "official-sdk",
       "type": "official",
       "format": "repo",
@@ -2356,6 +2361,14 @@
         {
           "label": "OpenAI Structured Outputs",
           "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+        },
+        {
+          "label": "OpenAI Python 客户端",
+          "url": "https://github.com/openai/openai-python"
+        },
+        {
+          "label": "Anthropic Python 客户端",
+          "url": "https://github.com/anthropics/anthropic-sdk-python"
         }
       ],
       "github": null,
@@ -2977,6 +2990,14 @@
         {
           "label": "官方文档",
           "url": "https://developers.cloudflare.com/agents/"
+        },
+        {
+          "label": "本地开发与 Wrangler",
+          "url": "https://developers.cloudflare.com/workers/local-development/"
+        },
+        {
+          "label": "Workers 运行时测试",
+          "url": "https://developers.cloudflare.com/workers/testing/vitest-integration/"
         }
       ],
       "category": "production",
@@ -3277,6 +3298,211 @@
       "pick": false,
       "added": "2026-11-22",
       "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "gradio-chatinterface",
+      "title": "Gradio · ChatInterface",
+      "url": "https://github.com/gradio-app/gradio",
+      "extra_links": [],
+      "category": "official-sdk",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "gradio-app/gradio",
+      "desc": "用 Python 函数接入聊天界面，再用 Blocks 编排输入和输出，适合已有命令行 Agent 的读者。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "copilotkit-docs",
+      "title": "CopilotKit · 在业务页面中接入 Agent",
+      "url": "https://docs.copilotkit.ai/",
+      "extra_links": [],
+      "category": "official-sdk",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": "CopilotKit/CopilotKit",
+      "desc": "用 React 或 Vue 连接页面和 Agent，练习共享状态、展示工具结果和人工确认。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "huggingface-gradio-spaces",
+      "title": "Hugging Face · Gradio Spaces",
+      "url": "https://huggingface.co/docs/hub/spaces-sdks-gradio",
+      "extra_links": [
+        {
+          "label": "账户、硬件与 Secrets",
+          "url": "https://huggingface.co/docs/hub/spaces-overview"
+        }
+      ],
+      "category": "production",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": null,
+      "desc": "跟做官方示例，给 Gradio 页面配置入口和依赖，再用 Space 链接分享应用。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "huggingface-trackio-quickstart",
+      "title": "Hugging Face · Trackio 快速入门",
+      "url": "https://huggingface.co/docs/trackio/quickstart",
+      "extra_links": [],
+      "category": "tools",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": "gradio-app/trackio",
+      "desc": "用 Python 在本地记录实验参数和指标，通过面板比较多个 run，适合提示词回归评估。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "hf-inference-providers-function-calling",
+      "title": "Hugging Face · Inference Providers 工具调用",
+      "url": "https://huggingface.co/docs/inference-providers/guides/function-calling",
+      "extra_links": [],
+      "category": "official-sdk",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": "huggingface/huggingface_hub",
+      "desc": "用聊天补全接口声明工具、解析参数并回填结果，适合用同一套用例比较模型。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "assistant-ui-tool-ui",
+      "title": "assistant-ui · 用 React 呈现工具调用",
+      "url": "https://www.assistant-ui.com/docs/tools/tool-ui",
+      "extra_links": [],
+      "category": "official-sdk",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": "assistant-ui/assistant-ui",
+      "desc": "将工具调用渲染为 React 组件，分别显示加载、结果和交互状态，支持等待用户输入。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "openai-custom-chatkit",
+      "title": "OpenAI · ChatKit 自托管集成",
+      "url": "https://developers.openai.com/api/docs/guides/custom-chatkit",
+      "extra_links": [
+        {
+          "label": "集成路线说明",
+          "url": "https://developers.openai.com/api/docs/guides/chatkit"
+        }
+      ],
+      "category": "official-sdk",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": "openai/chatkit-python",
+      "desc": "给已有 Agent 接入 ChatKit 服务端，在对话中发送卡片、接收按钮操作并流式更新结果。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "streamlit-conversational-apps",
+      "title": "Streamlit · 用 Python 构建对话页面",
+      "url": "https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps",
+      "extra_links": [],
+      "category": "examples",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": "streamlit/streamlit",
+      "desc": "从聊天输入和会话状态做到流式回复，用同一页面展示对话、表格和图表。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "cloudflare-ai-gateway-analytics",
+      "title": "Cloudflare AI Gateway · 请求与成本分析",
+      "url": "https://developers.cloudflare.com/ai-gateway/observability/analytics/",
+      "extra_links": [],
+      "category": "production",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": null,
+      "desc": "用控制台或 GraphQL 按模型和元数据比较请求量、Token 用量、错误和成本。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": null
+    },
+    {
+      "id": "cloudflare-workflows-rules",
+      "title": "Cloudflare Workflows · 重试、幂等与外部事件",
+      "url": "https://developers.cloudflare.com/workflows/build/rules-of-workflows/",
+      "extra_links": [
+        {
+          "label": "等待审批事件",
+          "url": "https://developers.cloudflare.com/workflows/build/events-and-parameters/"
+        }
+      ],
+      "category": "production",
+      "type": "official",
+      "format": "docs",
+      "lang": "英文",
+      "github": null,
+      "desc": "用步骤重试与写入示例理解幂等边界，再通过外部事件恢复等待审批的工作流。",
+      "pick": false,
+      "added": "2026-11-22",
+      "score": 9,
       "stars": null,
       "pushed_at": null,
       "status": "ok",

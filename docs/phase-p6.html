@@ -145,16 +145,15 @@ li.del{color:var(--muted);text-decoration:line-through}
 <div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html"><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html"><b>P5</b> 多智能体系统</a><a href="phase-p6.html" class=on><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P6 · 第 9–10 周</p><h1>评估、可观测性与安全</h1><p class="lead">建评估集、做追踪、跑基准，并守住安全底线</p><h2>要读什么</h2><h3>必做</h3>
 <ul>
       <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic · Demystifying evals for AI agents</a></li>
-      <li><a href="https://hamel.dev/blog/posts/evals/">Hamel Husain · Your AI Product Needs Evals</a>：先看失败轨迹做误差分析，再定指标</li>
+      <li><a href="https://hamel.dev/blog/posts/evals/">Hamel Husain · Your AI Product Needs Evals</a>：先看失败轨迹做误差分析，再定指标。方法续篇可选读 <a href="https://hamel.dev/blog/posts/field-guide/">A Field Guide to Rapidly Improving AI Products</a>。</li>
       <li>安全：<a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a>（提示注入为什么防不住、怎么拆掉三要素）</li>
     </ul>
 <h3>选读</h3>
 <ul>
-      <li>Coding Agent from Scratch 课程第 7–8 篇：benchmark 与回归测试、用失败轨迹扩充回归集、轨迹回放；Hello-Agents 第 12 章</li>
-      <li><a href="https://hamel.dev/blog/posts/field-guide/">A Field Guide to Rapidly Improving AI Products</a>（评估方法续篇）</li>
+      <li>Coding Agent from Scratch 课程第 7–8 篇：benchmark 与回归测试、用失败轨迹扩充回归集、轨迹回放；Hello-Agents 第 12 章。可选用 <a href="https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps">Streamlit 对话页面教程</a>的会话状态和图表组件，做一个失败用例浏览页：选择用例后，并排显示两版回答及各自的工具结果。</li>
       <li>安全清单：<a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications 2026</a>；Microsoft 课程第 6、18 课</li>
-      <li>工具：<a href="https://github.com/langfuse/langfuse">Langfuse</a> / <a href="https://github.com/Arize-ai/phoenix">Phoenix</a>（追踪），<a href="https://github.com/UKGovernmentBEIS/inspect_ai">Inspect</a>（评估框架）；HF Agents Course Bonus Unit 2</li>
-      <li>基准：<a href="https://github.com/SWE-bench/SWE-bench">SWE-bench</a>、<a href="https://github.com/sierra-research/tau2-bench">τ²-bench</a></li>
+      <li>用 <a href="https://huggingface.co/docs/trackio/quickstart">Trackio</a> 在本地比较两版提示词：固定模型和用例，为每版建一次 run，记录提示词版本、通过率和工具报错次数，再打开面板对照。逐次调用的追踪可参考 <a href="https://github.com/langfuse/langfuse">Langfuse</a>、<a href="https://github.com/Arize-ai/phoenix">Phoenix</a> 和 HF Agents Course Bonus Unit 2；评估框架可参考 <a href="https://github.com/UKGovernmentBEIS/inspect_ai">Inspect</a>。</li>
+      <li>比较两个模型时，固定提示词、工具和用例。使用 <a href="https://developers.cloudflare.com/ai-gateway/observability/analytics/">Cloudflare AI Gateway Analytics</a> 按模型核对请求数、Token 用量和成本，再对照评估脚本算出的任务通过率。可选基准：<a href="https://github.com/SWE-bench/SWE-bench">SWE-bench</a>、<a href="https://github.com/sierra-research/tau2-bench">τ²-bench</a></li>
     </ul>
 <div class="goal big">✔ 学完应做出：给自己的 agent 建 30+ 条评估用例，改 prompt 或换模型后能自动出对比报告。</div><nav class="pn"><a href="phase-p5.html">← P5 多智能体系统</a><a href="phase-p7.html">P7 生产部署 →</a></nav></article></div>
 <footer>最近更新：2026-11-22 · 每周一自动检索新资料、核对链接、审核后发布 ·

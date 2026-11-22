@@ -145,14 +145,14 @@ li.del{color:var(--muted);text-decoration:line-through}
 <div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html" class=on><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html"><b>P5</b> 多智能体系统</a><a href="phase-p6.html"><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P3 · 第 5–6 周</p><h1>主流框架与 SDK</h1><p class="lead">LangGraph 与各家 SDK，弄清框架替你做了什么、藏了什么</p><h2>要读什么</h2><h3>必做</h3>
 <ul>
       <li><a href="https://github.com/langchain-ai/langchain-academy">LangChain Academy</a> module 0–6（LangGraph 状态图、持久化、人在回路）</li>
-      <li>再选 1 个 SDK 深入：<a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> · <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> · <a href="https://adk.dev/">Google ADK</a> · <a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a> · <a href="https://github.com/huggingface/smolagents">smolagents</a></li>
+      <li>复用 P2 的一项任务和测试输入，选一个 SDK 重写。用 <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> 从 trace 找出失败的工具调用；用 <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 验证拒绝写入后文件内容不变；或用 <a href="https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling">Vercel AI SDK</a> 在 TypeScript 中记录每步的工具结果和停止条件，再将调用进度与最终回复流式传给页面。对照手写版，指出原来的哪段逻辑交给了 SDK。</li>
     </ul>
 <h3>选读</h3>
 <ul>
       <li>Hello-Agents 第 5–7 章：Coze / Dify / n8n 低代码，AutoGen / AgentScope / LangGraph，自研 HelloAgents 框架</li>
-      <li>横向对比：<a href="https://huggingface.co/learn/agents-course">HF Agents Course</a> Unit 2（smolagents / LlamaIndex / LangGraph 同一问题三种写法）</li>
-      <li>TypeScript 栈：<a href="https://github.com/vercel/ai">Vercel AI SDK</a> 或 <a href="https://github.com/mastra-ai/mastra">Mastra</a></li>
-      <li>看清框架的最小骨架：<a href="https://github.com/The-Pocket/PocketFlow">PocketFlow</a>（100 行）</li>
+      <li>横向对比：<a href="https://huggingface.co/learn/agents-course">HF Agents Course</a> Unit 2（<a href="https://github.com/huggingface/smolagents">smolagents</a> / LlamaIndex / LangGraph 同一问题三种写法）。其他框架可查 <a href="https://adk.dev/">Google ADK</a>、<a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a> 或 <a href="https://github.com/mastra-ai/mastra">Mastra</a>；可读 <a href="https://github.com/The-Pocket/PocketFlow">PocketFlow</a> 的 100 行骨架对照实现。</li>
+      <li>给已有 Agent 加页面，任选一条。Python 路线用 <a href="https://github.com/gradio-app/gradio#chatbots-with-grchatinterface">Gradio ChatInterface</a> 包装只读资料查询工具，在浏览器里连续追问两轮，核对答案引用的文档。业务页面路线用 <a href="https://docs.copilotkit.ai/">CopilotKit</a> 把当前选中的工单传给助手，让用户修改回复草稿后确认保存；切换工单，检查保存的是哪一条。</li>
+      <li>自定义聊天界面：选读 <a href="https://www.assistant-ui.com/docs/tools/tool-ui">assistant-ui 的 Tool UI</a>，将一次资料检索的等待、命中和失败分别渲染出来。已有 Python 服务端可选 <a href="https://developers.openai.com/api/docs/guides/custom-chatkit">OpenAI ChatKit 自托管集成</a>，给查询结果加一个选择按钮，验证点击后服务端收到所选记录的 ID。</li>
     </ul>
 <div class="goal big">✔ 学完应做出：把 P2 的 agent 用一个框架重写，写一页笔记对比“框架帮你做了什么、藏了什么”。</div><nav class="pn"><a href="phase-p2.html">← P2 从零手写 Agent Harness（核心阶段）</a><a href="phase-p4.html">P4 上下文工程、记忆、RAG 与协议 →</a></nav></article></div>
 <footer>最近更新：2026-11-22 · 每周一自动检索新资料、核对链接、审核后发布 ·

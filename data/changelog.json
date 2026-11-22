@@ -1,14 +1,24 @@
 [
   {
     "date": "2026-11-22",
-    "summary": "更新工具调用和 MCP 的学习入口，补充断点恢复、agents-cli 部署资料与 Claude Code 综合指南。",
+    "summary": "更新工具调用和 MCP 的学习入口，补充断点恢复、agents-cli 部署资料与 Claude Code 综合指南。 加入 Agent 界面、跨模型工具调用、网关计量和持久化工作流练习。",
     "stats": {
-      "新增": 2,
-      "修订资料": 7
+      "新增": 12,
+      "修订资料": 9
     },
     "added": [
       "google-agents-cli",
-      "florianbruniaux-claude-code-ultimate-guide"
+      "florianbruniaux-claude-code-ultimate-guide",
+      "gradio-chatinterface",
+      "copilotkit-docs",
+      "huggingface-gradio-spaces",
+      "huggingface-trackio-quickstart",
+      "hf-inference-providers-function-calling",
+      "assistant-ui-tool-ui",
+      "openai-custom-chatkit",
+      "streamlit-conversational-apps",
+      "cloudflare-ai-gateway-analytics",
+      "cloudflare-workflows-rules"
     ],
     "changed": [
       {
@@ -39,12 +49,22 @@
       {
         "id": "claude-tool-use-docs",
         "title": "Claude Tool Use 文档",
-        "reason": "跟进 Claude Platform 和 OpenAI 开发文档的正式入口。"
+        "reason": "跟进 Claude Platform 和 OpenAI 开发文档的正式入口。补充手写工具循环时可用的两个官方 Python 客户端。"
       },
       {
         "id": "temporal-dynamic-ai-agents",
         "title": "Of course you can build dynamic AI agents with Temporal",
         "reason": "区分持久化重放与外部工具的重复执行风险。"
+      },
+      {
+        "id": "vercel-ai",
+        "title": "vercel/ai",
+        "reason": "补充多步工具调用的官方教程。"
+      },
+      {
+        "id": "cloudflare-agents",
+        "title": "cloudflare/agents",
+        "reason": "补充本地运行与 Vitest 测试入口。"
       }
     ],
     "removed": [],
@@ -52,7 +72,14 @@
       "P0 按 OpenAI Responses 和 Claude Messages 的实际字段讲工具回填，增加零次、多次和报错练习。",
       "P4 固定 MCP 规范版本，增加只读工具调用和跨会话记忆隔离验证。",
       "P5 更新 Microsoft Agent Framework 和 OpenAI handoff 材料。",
-      "P7 用 agents-cli 接续 Agent Starter Pack，补充崩溃和重试场景下的幂等验证。"
+      "P7 用 agents-cli 接续 Agent Starter Pack，补充崩溃和重试场景下的幂等验证。",
+      "P3 用同一任务对照手写实现与官方 SDK，并可选做 Gradio 查询页或 CopilotKit 工单助手。",
+      "P6 用 Trackio 在本地比较两版提示词的评估结果。",
+      "P7 可选用 Hugging Face Spaces 分享查询页面，或用 Cloudflare Agents 和 Workers Vitest 验证任务恢复与隔离。",
+      "P0 增加官方 Python 客户端与 Hugging Face 跨模型工具调用练习。",
+      "P3 为自定义聊天页面增加 assistant-ui 工具组件和 ChatKit 自托管路线。",
+      "P6 用 Streamlit 回放失败用例，用 Cloudflare AI Gateway 对照质量和成本。",
+      "P7 增加 Cloudflare Workflows 的审批与重试幂等练习。"
     ]
   },
   {

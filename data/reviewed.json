@@ -2098,5 +2098,65 @@
     "decision": "accept",
     "score": 8,
     "reason": "系统覆盖 Agent 工作流、上下文工程与团队治理，配有可复用模板、脚本和评估练习。"
+  },
+  "github.com/gradio-app/gradio": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "用 Python 函数接入聊天界面，再用 Blocks 编排输入和输出，适合已有命令行 Agent 的读者。"
+  },
+  "docs.copilotkit.ai": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "用 React 或 Vue 连接页面和 Agent，练习共享状态、展示工具结果和人工确认。"
+  },
+  "huggingface.co/docs/hub/spaces-sdks-gradio": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "跟做官方示例，给 Gradio 页面配置入口和依赖，再用 Space 链接分享应用。"
+  },
+  "huggingface.co/docs/trackio/quickstart": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "用 Python 在本地记录实验参数和指标，通过面板比较多个 run，适合提示词回归评估。"
+  },
+  "huggingface.co/docs/inference-providers/guides/function-calling": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "深度、实践、可信、新颖、维护分别为 2、2、2、2、1。讲解调用往返和错误分支；有完整函数示例；出自 HF；比已有 Claude Tool Use 多了跨供应商模型对照入口；现行推理文档。"
+  },
+  "assistant-ui.com/docs/tools/tool-ui": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "深度、实践、可信、新颖、维护分别为 2、2、2、2、1。区分工具执行与渲染；有组件注册和交互示例；由作者维护；比 CopilotKit 的页面共享状态更细讲单次调用的呈现；当前文档与仓库均活跃。"
+  },
+  "developers.openai.com/api/docs/guides/custom-chatkit": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "深度、实践、可信、新颖、维护分别为 3、2、2、1、1。覆盖服务端、事件流和控件操作；附 Python 代码；OpenAI 官方；与 CopilotKit 部分重叠，补足 ChatKit 服务端契约；采用现行自托管路线。"
+  },
+  "docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "深度、实践、可信、新颖、维护分别为 2、2、2、1、1。分步解释重跑与会话状态；含可跟做的流式页面；Streamlit 官方；与 Gradio 的聊天页重叠，补足图表与回放组合；现行文档可核对 API。"
+  },
+  "developers.cloudflare.com/ai-gateway/observability/analytics": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "深度、实践、可信、新颖、维护分别为 1、2、2、2、1。聚焦指标和筛选，原理篇幅短；提供可执行查询；Cloudflare 官方；补充 Trackio 之外的网关计量；文档近期更新。"
+  },
+  "developers.cloudflare.com/workflows/build/rules-of-workflows": {
+    "date": "2026-11-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "深度、实践、可信、新颖、维护分别为 3、2、2、1、1。解释步骤重试与副作用的边界；有正反代码及事件示例；Cloudflare 官方；与 Temporal 幂等材料重叠，补充 Workers 上的审批恢复；现行 Workflows 文档。"
   }
 }
