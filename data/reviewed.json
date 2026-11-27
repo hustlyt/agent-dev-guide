@@ -2182,5 +2182,41 @@
     "decision": "accept",
     "score": 7,
     "reason": "深度 3、实践 1、可信 1、新颖 2、维护 0。6 章 14 课按固定版本拆解架构；可逐步观察状态，练习以预设过程为主；第三方讲解可对照源码；补充已有手写课程中双队列消费时机的图解；项目较新，持续维护记录有限。"
+  },
+  "storage.googleapis.com/deepmind-media/papers/mka_tech_paper.pdf": {
+    "date": "2026-11-27",
+    "decision": "accept",
+    "score": 9,
+    "reason": "用跨文件视觉任务、交付物评分细则和工具消融实验，学习如何设计多模态 Agent 评测。"
+  },
+  "youtube.com/watch?v=GatM9XV0gOw": {
+    "date": "2026-11-27",
+    "decision": "accept",
+    "score": 9,
+    "reason": "跟着 Google 工程师用 Python 编写 ADK 自定义评估指标，验证评分器并接入 pytest。"
+  },
+  "youtube.com/watch?v=BKVDdL1InsA": {
+    "date": "2026-11-27",
+    "decision": "accept",
+    "score": 8,
+    "reason": "从上下文管理、Git 钩子到代码审查和多轮评估，串起编码 Agent 上线前的工程实践。"
+  },
+  "huggingface.co/blog/training-swarms": {
+    "date": "2026-11-27",
+    "decision": "accept",
+    "score": 9,
+    "reason": "用四个 Agent 排序的实验，对照重复尝试与团队奖励，并按 TRL 示例训练自己的团队。"
+  },
+  "huggingface.co/blog/agentic-evals": {
+    "date": "2026-11-27",
+    "decision": "accept",
+    "score": 9,
+    "reason": "用物理实验室案例走通任务改编、轨迹复核和分数报告，解释评测发布后如何纠错。"
+  },
+  "philschmid.de/mcp-2027": {
+    "date": "2026-11-27",
+    "decision": "reject",
+    "score": 6,
+    "reason": "按应用方向梳理 MCP 的新能力与待解决问题，偏趋势分析，可操作练习有限。"
   }
 }

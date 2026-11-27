@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-11-27",
+    "summary": "收录多智能体团队训练实验、评测设计与维护指南、多模态交付物评测、ADK 自定义评分器与编码 Agent 生产实践。检查原有 158 条资料，未发现失效或迁移链接；4 条久未更新的资料保留版本提示。",
+    "stats": {
+      "候选": 66,
+      "审核": 6,
+      "新增": 5,
+      "移除": 0
+    },
+    "added": [
+      "deepmind-mka",
+      "google-adk-custom-eval",
+      "google-agent-production-roadmap",
+      "hf-training-swarms",
+      "hf-agentic-evals"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": []
+  },
+  {
     "date": "2026-11-22",
     "summary": "更新工具调用和 MCP 的学习入口，补充断点恢复、agents-cli 部署资料与 Claude Code 综合指南。 加入 Agent 界面、跨模型工具调用、网关计量和持久化工作流练习。 补充子代理委派实验、A2A 短课与 Pi 双队列图解。",
     "stats": {
