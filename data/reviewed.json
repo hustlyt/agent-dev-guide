@@ -2476,5 +2476,65 @@
     "decision": "reject",
     "score": 2,
     "reason": "标题为‘2026十一月最细最全…学完即可就业’，描述以私信/领取配套资料为导流；发布日期在窗口前，核心课程大纲/讲义无法确认，营销表述明显。"
+  },
+  "deeplearning.ai/courses/loop-engineering-with-langchain-deep-agents": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 9,
+    "reason": "已收录"
+  },
+  "github.com/datawhalechina/deepagents-in-action": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 9,
+    "reason": "已收录"
+  },
+  "github.com/datawhalechina/agentic-rl-lab": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已收录"
+  },
+  "decodingai.com/p/build-durable-secure-long-running-agents": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已收录"
+  },
+  "arxiv.org/abs/2611.34147": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已收录"
+  },
+  "deeplearning.ai/courses/spec-driven-development-with-coding-agents": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已收录"
+  },
+  "developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 5,
+    "reason": "产品 Private Preview 公告加两段演示，缺少可复现步骤与代码，按教程标准未达 7 分。"
+  },
+  "huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "语音 Agent 的架构与落地经验清楚，但以产品案例为主，代码和复现细节不足。"
+  },
+  "deeplearning.ai/courses/building-adaptive-ai-agents": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 7,
+    "reason": "内容扎实，但更新于 2026-08，早于近三周窗口，且与已收录的记忆、上下文课程部分重叠。"
+  },
+  "decodingai.com/p/inngest-vs-langchain-durable-agent-stack": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 7,
+    "reason": "与同系列 part 1 主题重叠，核心长任务工程方法已由 part 1 覆盖，且同含赞助内容。"
   }
 }

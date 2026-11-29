@@ -1,13 +1,13 @@
 [
   {
     "date": "2026-11-29",
-    "summary": "本轮新收录 10 条资料，合并本地已审课程、文章及源码。检查 189 条候选及在库资料链接，Pi 双队列练习有一次网络错误，保留观察；未发现迁移或确认失效。",
+    "summary": "本周两次运行共检查 313 条脚本候选与 21 条补充检索候选，收录 23 条新资料：既补入长任务循环、中文 Deep Agents 课程、Agent RL 复现实验与上下文自管理论文，也合并了本地已审的评测、记忆与 Harness 资料。复核时 Pi 可视化练习出现间歇性 TLS 失败，复查已恢复，保留观察。",
     "stats": {
-      "脚本候选": 105,
-      "补充检索候选（去重后）": 11,
-      "新增": 17,
+      "脚本候选": 313,
+      "补充检索候选（去重后）": 21,
+      "新增": 23,
       "移除": 0,
-      "近三周候选原文评分": 23,
+      "近三周候选原文评分": 33,
       "本地差异复核": 17
     },
     "added": [
@@ -27,7 +27,13 @@
       "heams-agent-memory-evaluation",
       "self-improvement-memory-harness-optimization",
       "agentic-memory-systems-comparative-evaluation-2026",
-      "huggingface-harness-adapters-rl"
+      "huggingface-harness-adapters-rl",
+      "dlai-loop-engineering-with-langchain-deep-agents",
+      "datawhalechina-deepagents-in-action",
+      "datawhalechina-agentic-rl-lab",
+      "decoding-ai-durable-long-running-agents",
+      "arxiv-letting-models-manage-own-context",
+      "dlai-spec-driven-development-with-coding-agents"
     ],
     "changed": [],
     "removed": [],
