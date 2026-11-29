@@ -2476,5 +2476,53 @@
     "decision": "reject",
     "score": 2,
     "reason": "标题为‘2026十一月最细最全…学完即可就业’，描述以私信/领取配套资料为导流；发布日期在窗口前，核心课程大纲/讲义无法确认，营销表述明显。"
+  },
+  "rlancemartin.github.io/2025/06/23/context_engineering": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 6,
+    "reason": "按用户指定收录；四类策略图解适合入门，和已有上下文工程资料部分重叠。"
+  },
+  "code.claude.com/docs/en/memory": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "官方文档，补足持久指令和跨会话经验分开维护的 Harness 实例。"
+  },
+  "claude.com/resources/articles/context-management": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 6,
+    "reason": "按用户指定收录；有上下文编辑与记忆工具的对照案例，可复现细节有限。"
+  },
+  "claude.com/resources/articles/building-agents-with-the-claude-agent-sdk": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "用邮件助手说明按需检索、子代理和结果验证的取舍，补充现有 SDK 概览。"
+  },
+  "x.com/xiaomovps/status/2126895930524020791": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 4,
+    "reason": "中文导读以汇总为主，五篇原文分别收录；其中 The components of agent memory 已在库。"
+  },
+  "earendil.com/posts/compaction-in-pi": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "Pi 团队解释压缩切点、摘要结构和缓存影响，适合 P4 配合官方文档实操。"
+  },
+  "pi.xiaomovps.com/translations/compaction-in-pi": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已作为英文原文条目的中文译文入口收录。"
+  },
+  "x.com/xiaomovps/status/2106561874645111284": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 8,
+    "reason": "内容值得读，已采用译者维护的独立中文版作为译文入口，与英文原文合并收录。"
   }
 }
