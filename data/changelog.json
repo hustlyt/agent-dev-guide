@@ -1,14 +1,58 @@
 [
   {
     "date": "2026-11-29",
-    "summary": "P8 选读加入 Hugging Face 多智能体通信训练实验。",
-    "stats": {},
-    "added": [],
+    "summary": "本轮新收录 10 条资料，合并本地已审课程、文章及源码。检查 189 条候选及在库资料链接，Pi 双队列练习有一次网络错误，保留观察；未发现迁移或确认失效。",
+    "stats": {
+      "脚本候选": 105,
+      "补充检索候选（去重后）": 11,
+      "新增": 17,
+      "移除": 0,
+      "近三周候选原文评分": 23,
+      "本地差异复核": 17
+    },
+    "added": [
+      "dlai-evaluating-ai-agents",
+      "dlai-long-term-agentic-memory-with-langgraph",
+      "dlai-building-and-evaluating-data-agents",
+      "dlai-nvidia-nat-making-agents-reliable",
+      "dlai-reinforcement-fine-tuning-llms-grpo",
+      "dlai-agent-memory-building-memory-aware-agents",
+      "deepseek-ai-deepseek-harness",
+      "secondchance-agent-error-recovery",
+      "compact-bench",
+      "drbench-pro",
+      "agentic-algorithm-engineering",
+      "eugene-yan-public-evals",
+      "openai-time-aware-async-agents",
+      "heams-agent-memory-evaluation",
+      "self-improvement-memory-harness-optimization",
+      "agentic-memory-systems-comparative-evaluation-2026",
+      "huggingface-harness-adapters-rl"
+    ],
     "changed": [],
     "removed": [],
     "guide_changes": [
-      "P8 选读补充团队奖励训练和重试基线对照。"
+      "P2 补上 Pi 双队列源码链接，P3 必读 DeepSeek Harness 文件工具，P5 选读子代理委派与结果交付。",
+      "P0、P3 和 P6 串联同一份表格的工具调用、数值核对与失败回归。",
+      "P4 增加邮件助手记忆对照与记忆写回，P5–P7 增加多数据源研究、评估和服务追踪配读，P8 增加奖励漏洞练习。",
+      "P8 选读加入 Hugging Face 多智能体通信训练实验，关注团队奖励和重试基线。"
     ]
+  },
+  {
+    "date": "2026-11-28",
+    "summary": "收录 Addy Osmani 的 Agent 验收文章，介绍如何预设完成标准、核对执行证据并识别测试盲点。",
+    "stats": {
+      "候选": 1,
+      "审核": 1,
+      "新增": 1,
+      "移除": 0
+    },
+    "added": [
+      "addyosmani-critical-thinking-when-agents-do-the-work"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": []
   },
   {
     "date": "2026-11-27",
@@ -25,6 +69,22 @@
       "google-agent-production-roadmap",
       "hf-training-swarms",
       "hf-agentic-evals"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": []
+  },
+  {
+    "date": "2026-11-25",
+    "summary": "收录一篇讲本地 agent 沙箱为什么选 libkrun 的长文；iii 项目本身作为框架不予收录。",
+    "stats": {
+      "候选": 2,
+      "审核": 2,
+      "新增": 1,
+      "移除": 0
+    },
+    "added": [
+      "iii-libkrun-agent-sandboxes"
     ],
     "changed": [],
     "removed": [],
@@ -130,6 +190,24 @@
     ]
   },
   {
+    "date": "2026-11-21",
+    "summary": "收录 CampusX AI 工程路线图，将发布前评估练习加入 P7 选读。",
+    "stats": {
+      "候选": 1,
+      "审核": 1,
+      "新增": 1,
+      "移除": 0
+    },
+    "added": [
+      "campusx-ai-engineering-roadmap-llmops"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "P7 增加用 P6 评估集验证提示词变更的 CI 练习。"
+    ]
+  },
+  {
     "date": "2026-11-20",
     "summary": "检查 140 条资料，新增多轮强化学习、工具脱敏、评测集构建与跨设备会话资料。",
     "stats": {
@@ -165,11 +243,11 @@
   },
   {
     "date": "2026-11-19",
-    "summary": "检查 134 条资料，修订 6 处重定向，新增 3 篇生产实践与 3 篇评估论文。",
+    "summary": "检查 134 条资料，修订 6 处重定向，新增 3 篇生产实践与 3 篇评估论文。 补充 Dify 工作流、知识库和后端集成教程。",
     "stats": {
-      "候选": 49,
-      "审核": 7,
-      "新增": 6,
+      "候选": 54,
+      "审核": 12,
+      "新增": 7,
       "移除": 0
     },
     "added": [
@@ -178,7 +256,8 @@
       "datatrace",
       "airbnb-cost-per-task",
       "gke-agent-session-sizing",
-      "inside-the-codex-sandbox"
+      "inside-the-codex-sandbox",
+      "dify-workflow-101"
     ],
     "changed": [
       {
@@ -235,75 +314,18 @@
         "id": "cchistory-mariozechner",
         "title": "cchistory (mariozechner.at)",
         "reason": "用于比较历史版本；本地提取需要登录 Claude Code，每次版本测试会发送模型请求。"
+      },
+      {
+        "id": "datawhalechina-hello-agents",
+        "title": "datawhalechina/hello-agents",
+        "reason": "补充 Extra03 专章入口，跟做问题分类和工具调用。"
       }
     ],
     "removed": [],
     "guide_changes": [
-      "P0、P2、P7 更新函数调用、隔离执行课程、LangGraph 持久化文档的链接。"
+      "P0、P2、P7 更新函数调用、隔离执行课程、LangGraph 持久化文档的链接。",
+      "P3 增加 Dify 邮件分流与 Agent 节点对照练习，P4 补充知识库客服案例，P7 补充后端 API 集成选读。"
     ]
-  },
-  {
-    "date": "2026-11-15",
-    "summary": "新增 11 条：tools 类 5 条(Smithery/mcp.so/skill-of-skills/awesome-ai-agent-tools/Agentic-Index)；书籍/课程 6 条(ai-agent-book/Agentic-Design-Patterns/claude-code-from-scratch/猫书/ai-system-design-guide/auto-compact-explainer)；The Little Book of Agent Engineering",
-    "stats": {
-      "候选": 18,
-      "审核": 18,
-      "新增": 12,
-      "移除": 0
-    },
-    "added": [
-      "smithery-ai",
-      "mcp-so",
-      "the911fund-skill-of-skills",
-      "tonydzi-awesome-ai-agent-tools",
-      "adrianwedd-agentic-index",
-      "bojieli-ai-agent-book",
-      "evoiz-agentic-design-patterns",
-      "windy3f3f3f3f-claude-code-from-scratch",
-      "ce101-ifuryst-context-engineering",
-      "ombharatiya-ai-system-design-guide",
-      "auto-compact-explainer",
-      "little-book-agent-engineering"
-    ],
-    "changed": [],
-    "removed": [],
-    "guide_changes": []
-  },
-  {
-    "date": "2026-11-15",
-    "summary": "功能改进：为资料库加入评分系统（★★★/★★☆/★☆☆），新增三级筛选按钮，合并「关于」页，学习路线改为双栏布局",
-    "stats": {
-      "功能": 4
-    },
-    "added": [],
-    "changed": [],
-    "removed": [],
-    "guide_changes": [
-      "资料库：为全部 116 条资料加 1-10 分四维评分（内容质量/来源可信度/维护状态/独特性），显示顶级/推荐/收录三档徽章",
-      "资料库：新增三档筛选按钮（顶级/推荐+/收录+），与分类过滤联动",
-      "导航：毕业项目 + 学习建议合并为「关于」页，页面减少两个，导航更简洁",
-      "学习路线页：改为左侧固定阶段导航 + 右侧内容双栏布局"
-    ]
-  },
-  {
-    "date": "2026-11-15",
-    "summary": "新增「工具与辅助网站」分类，收录 5 个辅助学习 Agent 的工具站",
-    "stats": {
-      "候选": 5,
-      "审核": 5,
-      "新增": 5,
-      "移除": 0
-    },
-    "added": [
-      "hesreallyhim-awesome-claude-code",
-      "aitmpl-claude-code-templates",
-      "phistory-cc",
-      "ccprompt-feitong",
-      "cchistory-mariozechner"
-    ],
-    "changed": [],
-    "removed": [],
-    "guide_changes": []
   },
   {
     "date": "2026-11-15",

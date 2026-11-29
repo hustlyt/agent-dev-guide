@@ -55,7 +55,12 @@
    "id": "datawhalechina-hello-agents",
    "title": "datawhalechina/hello-agents",
    "url": "https://github.com/datawhalechina/hello-agents",
-   "extra_links": [],
+   "extra_links": [
+    {
+     "label": "Extra03 · Dify 私人助手实战",
+     "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra03-Dify%E6%99%BA%E8%83%BD%E4%BD%93%E5%88%9B%E5%BB%BA%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B.md"
+    }
+   ],
    "category": "courses",
    "type": "community",
    "format": "repo",
@@ -64,10 +69,10 @@
    "desc": "16 章，原理→框架→自研→RL→评估→项目，含面试题",
    "pick": true,
    "added": "2026-11-14",
-   "stars": 88025,
+   "stars": 88180,
    "pushed_at": "2026-11-13",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -84,10 +89,10 @@
    "desc": "18 课 + 视频；设计模式、协议、记忆、CUA、安全；基于 MS Agent Framework",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 81050,
+   "stars": 81214,
    "pushed_at": "2026-11-17",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -109,10 +114,10 @@
    "desc": "4 单元 + 3 个 Bonus，框架对比、Agentic RAG、评估，可获证书",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 35474,
-   "pushed_at": "2026-11-17",
+   "stars": 35558,
+   "pushed_at": "2026-11-27",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -129,10 +134,10 @@
    "desc": "Udemy 课程配套：基础 → OpenAI SDK → CrewAI → LangGraph → AutoGen → MCP",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 6685,
+   "stars": 6702,
    "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -149,10 +154,10 @@
    "desc": "LangGraph 入门课 module 0–6，配 [在线视频](https://academy.langchain.com/courses/intro-to-langgraph)",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 3044,
+   "stars": 3043,
    "pushed_at": "2026-11-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -172,7 +177,7 @@
    "stars": 196,
    "pushed_at": "2026-06-05",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 6
   },
@@ -201,7 +206,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -221,7 +226,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -243,10 +248,10 @@
    "desc": "17 课从 agent loop 到完整 harness，最适合理解 Claude Code 类产品",
    "pick": true,
    "added": "2026-11-14",
-   "stars": 80950,
+   "stars": 81044,
    "pushed_at": "2026-11-15",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -263,10 +268,10 @@
    "desc": "沙箱、LSP、子代理、部署、Eval harness、轨迹回放；文章+视频",
    "pick": true,
    "added": "2026-11-14",
-   "stars": 1254,
+   "stars": 1308,
    "pushed_at": "2026-10-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -283,10 +288,10 @@
    "desc": "约 100 行的 coding agent，最好的“读源码”起点",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 10124,
+   "stars": 10170,
    "pushed_at": "2026-11-23",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -303,10 +308,10 @@
    "desc": "不用框架实现 4 种 agentic 模式",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 1755,
+   "stars": 1754,
    "pushed_at": "2025-03-18",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "evergreen": true,
    "score": 7
@@ -324,10 +329,10 @@
    "desc": "用本地模型从零构建，不依赖黑盒",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 4925,
+   "stars": 4934,
    "pushed_at": "2026-07-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -344,10 +349,10 @@
    "desc": "100 行 LLM 框架，看清框架的最小骨架",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 11354,
+   "stars": 11358,
    "pushed_at": "2026-07-26",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -367,7 +372,7 @@
    "stars": 645,
    "pushed_at": "2026-11-17",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -384,10 +389,10 @@
    "desc": "纯 Python 逐步搭建编程 agent",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 105,
+   "stars": 106,
    "pushed_at": "2026-11-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 6
   },
@@ -404,10 +409,10 @@
    "desc": "function calling → agent loop → 多智能体，逐步讲解",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 231,
-   "pushed_at": "2026-11-26",
+   "stars": 233,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -424,10 +429,10 @@
    "desc": "面向 Agent 研发岗求职：技术路线 + 面试八股",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 1168,
-   "pushed_at": "2026-11-26",
+   "stars": 1180,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -447,7 +452,7 @@
    "stars": 501,
    "pushed_at": "2026-11-02",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 6
   },
@@ -464,10 +469,10 @@
    "desc": "基于 CAMEL 的多智能体教程",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 784,
+   "stars": 785,
    "pushed_at": "2026-01-16",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -484,10 +489,10 @@
    "desc": "吴恩达大模型系列课中文版，适合补 LLM 应用基础",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 24947,
+   "stars": 24952,
    "pushed_at": "2025-06-12",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "evergreen": true,
    "score": 8
@@ -508,7 +513,7 @@
    "stars": 68,
    "pushed_at": "2025-06-19",
    "status": "stale",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "文章涵盖 2025 年的 MCP 协议与 Streamable HTTP；实现时请对照现行规范。",
    "score": 6
   },
@@ -525,10 +530,10 @@
    "desc": "API 基础、提示工程、提示评估、工具调用",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 23210,
+   "stars": 23237,
    "pushed_at": "2026-08-28",
    "status": "archived",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "仓库已归档；适合查阅练习，当前 API 以 Claude Platform 官方文档为准。",
    "score": 8
   },
@@ -545,10 +550,10 @@
    "desc": "工具调用、agent 模式、子代理等 notebook",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 55295,
+   "stars": 55407,
    "pushed_at": "2026-11-20",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -565,10 +570,10 @@
    "desc": "可部署的 agent 示例，含 computer use",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 21317,
+   "stars": 21447,
    "pushed_at": "2026-11-06",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -590,10 +595,10 @@
    "desc": "Claude Code 同款 harness 作为 SDK",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 8651,
+   "stars": 8669,
    "pushed_at": "2026-11-25",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -615,10 +620,10 @@
    "desc": "Agents / Handoffs / Guardrails / Tracing；另有 [JS 版](https://github.com/openai/openai-agents-js)",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 30889,
-   "pushed_at": "2026-11-25",
+   "stars": 30926,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -635,10 +640,10 @@
    "desc": "API 与 agent 示例合集",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 77532,
+   "stars": 77561,
    "pushed_at": "2026-11-25",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -660,10 +665,10 @@
    "desc": "Google Agent Development Kit；示例见 [adk-recipes](https://github.com/google/adk-recipes)",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 22365,
-   "pushed_at": "2026-11-26",
+   "stars": 22425,
+   "pushed_at": "2026-11-28",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -680,10 +685,10 @@
    "desc": "状态图式 agent 编排；另见 [deepagents](https://github.com/langchain-ai/deepagents)（31.3k）",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 45479,
-   "pushed_at": "2026-11-26",
+   "stars": 45557,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -700,10 +705,10 @@
    "desc": "Code-agent（用代码作为动作）的极简库",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 30554,
+   "stars": 30583,
    "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -720,10 +725,10 @@
    "desc": "类型安全的 Python agent 框架",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 21415,
-   "pushed_at": "2026-11-27",
+   "stars": 21443,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -740,10 +745,10 @@
    "desc": "AWS 开源的生产级 agent harness SDK",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 9293,
-   "pushed_at": "2026-11-26",
+   "stars": 9312,
+   "pushed_at": "2026-11-27",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -760,10 +765,10 @@
    "desc": "TypeScript agent 框架，含工作流、记忆、评估",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 29842,
-   "pushed_at": "2026-11-27",
+   "stars": 29886,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -785,10 +790,10 @@
    "desc": "Vercel AI SDK，TypeScript 栈 agent / 流式 UI 首选",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 28239,
-   "pushed_at": "2026-11-26",
+   "stars": 28280,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -814,10 +819,10 @@
    "desc": "MCP 的版本化规范。2026-07-28 采用无状态协议核心，长任务通过可选扩展支持。",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 9775,
-   "pushed_at": "2026-11-26",
+   "stars": 9792,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -834,10 +839,10 @@
    "desc": "多语言 SDK 的 MCP 实践课",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 17740,
+   "stars": 17762,
    "pushed_at": "2026-11-21",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -857,7 +862,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -877,7 +882,7 @@
    "stars": 114,
    "pushed_at": "2025-04-29",
    "status": "stale",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "适合参考 MCP 工具与 A2A 协作流程；运行前核对示例依赖与协议版本。",
    "score": 7
   },
@@ -897,7 +902,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -917,7 +922,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -937,7 +942,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -957,7 +962,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -986,7 +991,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1006,7 +1011,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1026,7 +1031,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1043,10 +1048,10 @@
    "desc": "构建可靠 LLM 软件的 12 条原则",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 27444,
+   "stars": 27475,
    "pushed_at": "2025-09-21",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "evergreen": true,
    "score": 9
@@ -1067,7 +1072,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -1084,10 +1089,10 @@
    "desc": "agentic 模式目录",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 5092,
-   "pushed_at": "2026-11-26",
+   "stars": 5095,
+   "pushed_at": "2026-11-28",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1104,10 +1109,10 @@
    "desc": "提示工程、上下文工程、agent 资料汇总",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 80403,
+   "stars": 80441,
    "pushed_at": "2026-03-11",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1124,10 +1129,10 @@
    "desc": "部署、安全、记忆、追踪、评估、前端",
    "pick": true,
    "added": "2026-11-14",
-   "stars": 21954,
+   "stars": 21962,
    "pushed_at": "2026-11-15",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1144,10 +1149,10 @@
    "desc": "50+ 个 agent 技术 notebook，从简单到复杂",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 25140,
+   "stars": 25161,
    "pushed_at": "2026-11-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1164,10 +1169,10 @@
    "desc": "生产模板：CI/CD、评估、可观测",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 6574,
+   "stars": 6580,
    "pushed_at": "2026-11-15",
    "status": "archived",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "仅维护性修复。新项目可使用后继工具 agents-cli。",
    "score": 7
   },
@@ -1184,10 +1189,10 @@
    "desc": "开源 agent 追踪、评估与提示管理平台",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 37896,
-   "pushed_at": "2026-11-26",
+   "stars": 37967,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1204,10 +1209,10 @@
    "desc": "开源 LLM 追踪与评估平台",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 12446,
-   "pushed_at": "2026-11-26",
+   "stars": 12476,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1224,10 +1229,10 @@
    "desc": "英国 AISI 的 LLM / agent 评估框架",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 3344,
-   "pushed_at": "2026-11-26",
+   "stars": 3364,
+   "pushed_at": "2026-11-28",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1244,10 +1249,10 @@
    "desc": "coding agent 最常用基准",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 6256,
+   "stars": 6263,
    "pushed_at": "2026-09-18",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1264,10 +1269,10 @@
    "desc": "工具-agent-用户交互基准（τ²-bench）",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 2523,
+   "stars": 2534,
    "pushed_at": "2026-11-21",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1284,10 +1289,10 @@
    "desc": "agent 记忆层，即插即用",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 69514,
-   "pushed_at": "2026-11-25",
+   "stars": 69616,
+   "pushed_at": "2026-11-27",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1304,10 +1309,10 @@
    "desc": "Letta（原 MemGPT），有状态 agent 与分层记忆",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 25561,
+   "stars": 25581,
    "pushed_at": "2026-10-18",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1324,10 +1329,10 @@
    "desc": "100+ 个 agent / RAG 应用，适合找项目灵感",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 145845,
-   "pushed_at": "2026-11-18",
+   "stars": 146103,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1344,10 +1349,10 @@
    "desc": "LLM、RAG、agent 实战教程",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 42154,
+   "stars": 42187,
    "pushed_at": "2026-11-01",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1364,10 +1369,10 @@
    "desc": "按行业整理的 agent 用例",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 40781,
+   "stars": 40863,
    "pushed_at": "2026-11-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 6
   },
@@ -1384,10 +1389,10 @@
    "desc": "agent 产品与开源项目清单",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 31084,
+   "stars": 31113,
    "pushed_at": "2026-08-21",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1404,10 +1409,10 @@
    "desc": "生产级开源 coding agent，值得读源码",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 94421,
-   "pushed_at": "2026-11-27",
+   "stars": 94536,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1424,10 +1429,10 @@
    "desc": "开源浏览器 agent，值得读源码",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 122156,
-   "pushed_at": "2026-11-26",
+   "stars": 122326,
+   "pushed_at": "2026-11-28",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1444,10 +1449,10 @@
    "desc": "轻量个人 agent，代码量小、适合通读",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 50368,
-   "pushed_at": "2026-11-26",
+   "stars": 50428,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1467,7 +1472,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1487,7 +1492,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 9
   },
@@ -1504,10 +1509,10 @@
    "desc": "《The Rise and Potential of LLM Based Agents》综述配套论文表",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 8265,
+   "stars": 8267,
    "pushed_at": "2025-09-12",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "evergreen": true,
    "score": 8
@@ -1525,10 +1530,10 @@
    "desc": "人大 LLM 自主智能体综述",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 2911,
+   "stars": 2910,
    "pushed_at": "2025-02-20",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "evergreen": true,
    "score": 7
@@ -1546,10 +1551,10 @@
    "desc": "用强化学习训练 agent",
    "pick": false,
    "added": "2026-11-14",
-   "stars": 19010,
+   "stars": 19014,
    "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1569,7 +1574,7 @@
    "stars": 12775,
    "pushed_at": "2026-05-31",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 8
   },
@@ -1589,7 +1594,7 @@
    "stars": 0,
    "pushed_at": "2026-10-01",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 6
   },
@@ -1609,7 +1614,7 @@
    "stars": 1,
    "pushed_at": "2026-05-26",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 6
   },
@@ -1629,7 +1634,7 @@
    "stars": 13,
    "pushed_at": "2026-01-07",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 6
   },
@@ -1649,7 +1654,7 @@
    "stars": 30,
    "pushed_at": "2026-02-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -1671,7 +1676,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "anthropic-components-of-agent-memory",
@@ -1691,7 +1696,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "anthropic-harness-design-long-running",
@@ -1711,7 +1716,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "anthropic-code-execution-with-mcp",
@@ -1731,7 +1736,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "anthropic-agent-skills",
@@ -1756,7 +1761,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "anthropic-advanced-tool-use",
@@ -1776,7 +1781,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "anthropics-skills",
@@ -1793,10 +1798,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 201051,
+   "stars": 202110,
    "pushed_at": "2026-11-16",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "cognition-multi-agents-working",
@@ -1816,7 +1821,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "dbreunig-state-of-context-engineering",
@@ -1836,7 +1841,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "decodingai-harness-engineering-roadmap",
@@ -1856,7 +1861,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "google-agents-cli-evaluation",
@@ -1876,7 +1881,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "mcp-explained",
@@ -1896,7 +1901,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "phuryn-mini-harness",
@@ -1913,10 +1918,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 194,
+   "stars": 195,
    "pushed_at": "2026-11-07",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "undefined-ui-second-brain-os",
@@ -1938,10 +1943,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 1608,
+   "stars": 1610,
    "pushed_at": "2026-11-03",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "adongwanai-agentguide",
@@ -1958,10 +1963,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 12295,
-   "pushed_at": "2026-11-05",
+   "stars": 12355,
+   "pushed_at": "2026-11-27",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "wakeup-jin-context-engineering-guide",
@@ -1978,10 +1983,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 860,
+   "stars": 859,
    "pushed_at": "2026-11-01",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "nirdiamant-agent-memory-techniques",
@@ -1998,10 +2003,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 1154,
+   "stars": 1156,
    "pushed_at": "2026-11-01",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "giovannipasq-agentic-rag-for-dummies",
@@ -2018,10 +2023,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 4407,
+   "stars": 4406,
    "pushed_at": "2026-11-10",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "voltagent-awesome-ai-agent-papers",
@@ -2038,10 +2043,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 1919,
+   "stars": 1924,
    "pushed_at": "2026-11-17",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "latent-space",
@@ -2061,7 +2066,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "simonwillison-ai-agents",
@@ -2081,7 +2086,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "decodingai-newsletter",
@@ -2101,7 +2106,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "extra_links": [
@@ -2113,10 +2118,10 @@
    "note": "讲怎么约束 agent，与 learn-claude-code（讲怎么手写 agent）互补",
    "pick": false,
    "added": "2026-11-15",
-   "stars": 26171,
+   "stars": 26293,
    "pushed_at": "2026-11-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "walkinglabs-learn-harness-engineering",
    "title": "walkinglabs/learn-harness-engineering",
    "url": "https://walkinglabs.github.io/learn-harness-engineering/en/",
@@ -2136,7 +2141,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "anthropic-academy",
    "title": "Anthropic Academy",
    "url": "https://anthropic.skilljar.com/",
@@ -2156,7 +2161,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "claude-code-large-codebases",
    "title": "How Claude Code Works in Large Codebases",
    "url": "https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start",
@@ -2173,10 +2178,10 @@
    "note": "重点读 writing-skills：先用子代理证明没有技能会失败，再写技能",
    "pick": false,
    "added": "2026-11-15",
-   "stars": 327493,
-   "pushed_at": "2026-11-26",
+   "stars": 329435,
+   "pushed_at": "2026-11-28",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "obra-superpowers",
    "title": "obra/superpowers",
    "url": "https://github.com/obra/superpowers",
@@ -2196,7 +2201,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "addyosmani-agent-skills",
    "title": "Addy Osmani · Agent Skills",
    "url": "https://addyosmani.com/blog/agent-skills/",
@@ -2216,7 +2221,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "ihower-harness-engineering",
    "title": "ihower · 給 Agent 開發者的 Harness + Loop Engineering 系列",
    "url": "https://ihower.tw/blog/13721-harness-engineering",
@@ -2252,10 +2257,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 630,
+   "stars": 641,
    "pushed_at": "2026-10-30",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "extra_links": [
@@ -2283,7 +2288,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "claude-tool-use-docs",
    "title": "Claude Tool Use 文档",
    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
@@ -2300,10 +2305,10 @@
    "note": "适合学习索引、检索与生成原理；运行 notebook 前请核对依赖版本。",
    "pick": false,
    "added": "2026-11-15",
-   "stars": 10189,
+   "stars": 10200,
    "pushed_at": "2025-06-26",
    "status": "stale",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "langchain-ai-rag-from-scratch",
    "title": "langchain-ai/rag-from-scratch",
    "url": "https://github.com/langchain-ai/rag-from-scratch",
@@ -2328,7 +2333,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "hamel-evals",
    "title": "Hamel Husain · Your AI Product Needs Evals",
    "url": "https://hamel.dev/blog/posts/evals/",
@@ -2348,7 +2353,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "simonwillison-lethal-trifecta",
    "title": "The lethal trifecta for AI agents",
    "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
@@ -2368,7 +2373,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "owasp-agentic-top-10-2026",
    "title": "OWASP Top 10 for Agentic Applications 2026",
    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
@@ -2397,7 +2402,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "id": "temporal-dynamic-ai-agents",
    "title": "Of course you can build dynamic AI agents with Temporal",
    "url": "https://temporal.io/blog/of-course-you-can-build-dynamic-ai-agents-with-temporal",
@@ -2431,7 +2436,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "opensandbox-group-opensandbox",
@@ -2453,10 +2458,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 17952,
-   "pushed_at": "2026-11-27",
+   "stars": 18007,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "bryanyzhu-agentic-ai-system-course",
@@ -2472,10 +2477,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 794,
+   "stars": 795,
    "pushed_at": "2026-06-22",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": ""
   },
   {
@@ -2492,10 +2497,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 58875,
-   "pushed_at": "2026-11-27",
+   "stars": 59035,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": ""
   },
   {
@@ -2520,7 +2525,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": ""
   },
   {
@@ -2542,10 +2547,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 701,
-   "pushed_at": "2026-11-26",
+   "stars": 705,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": ""
   },
   {
@@ -2570,7 +2575,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": ""
   },
   {
@@ -2599,7 +2604,7 @@
    "stars": 500,
    "pushed_at": "2025-10-30",
    "status": "stale",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "用于比较历史版本；本地提取需要登录 Claude Code，每次版本测试会发送模型请求。"
   },
   {
@@ -2620,7 +2625,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "mcp-so",
@@ -2645,7 +2650,7 @@
    "stars": 0,
    "pushed_at": "2026-10-25",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "the911fund-skill-of-skills",
@@ -2663,9 +2668,9 @@
    "added": "2026-11-15",
    "score": 8,
    "stars": 90,
-   "pushed_at": "2026-11-27",
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "tonydzi-awesome-ai-agent-tools",
@@ -2685,7 +2690,7 @@
    "stars": 1,
    "pushed_at": "2026-10-20",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "adrianwedd-agentic-index",
@@ -2705,7 +2710,7 @@
    "stars": 4,
    "pushed_at": "2026-07-27",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "bojieli-ai-agent-book",
@@ -2727,10 +2732,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 10,
-   "stars": 60021,
-   "pushed_at": "2026-11-25",
+   "stars": 60208,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "evoiz-agentic-design-patterns",
@@ -2747,10 +2752,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 4193,
+   "stars": 4204,
    "pushed_at": "2026-07-24",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "windy3f3f3f3f-claude-code-from-scratch",
@@ -2772,10 +2777,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 2849,
+   "stars": 2853,
    "pushed_at": "2026-11-09",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "ce101-ifuryst-context-engineering",
@@ -2795,7 +2800,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "ombharatiya-ai-system-design-guide",
@@ -2812,10 +2817,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 6,
-   "stars": 4528,
+   "stars": 4628,
    "pushed_at": "2026-11-10",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "auto-compact-explainer",
@@ -2835,7 +2840,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "little-book-agent-engineering",
@@ -2855,7 +2860,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "cloudflare-agents",
@@ -2887,10 +2892,10 @@
    "desc": "Cloudflare 官方 AI Agent SDK，每个 agent 是 Durable Object，自带 SQLite 持久化、WebSocket、定时任务；含 Anthropic 五大 patterns（Prompt Chaining / Routing / Parallelization / Orchestrator-Workers / Evaluator-Optimizer）完整实现，30+ 示例",
    "pick": true,
    "added": "2026-11-15",
-   "stars": 6155,
-   "pushed_at": "2026-11-27",
+   "stars": 6179,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "生产级 Agent 部署底座；Durable Objects 架构，填补课程 Edge 部署空白",
    "score": 8
   },
@@ -2912,7 +2917,7 @@
    "stars": 17,
    "pushed_at": "2026-11-19",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "webarena-pro",
@@ -2930,9 +2935,9 @@
    "added": "2026-11-19",
    "score": 8,
    "stars": 15,
-   "pushed_at": "2026-11-24",
+   "pushed_at": "2026-11-27",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "datatrace",
@@ -2952,7 +2957,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "airbnb-cost-per-task",
@@ -2972,7 +2977,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "gke-agent-session-sizing",
@@ -2992,7 +2997,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "inside-the-codex-sandbox",
@@ -3012,7 +3017,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "tunix-multi-turn-grpo",
@@ -3031,7 +3036,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "agentcore-gateway-skyflow",
@@ -3050,7 +3055,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "benchmark-factory",
@@ -3069,7 +3074,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "github-agent-host-protocol",
@@ -3088,7 +3093,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "microsoft-agent-framework",
@@ -3111,7 +3116,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": "",
    "score": 7
   },
@@ -3138,10 +3143,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 8,
-   "stars": 6417,
+   "stars": 6451,
    "pushed_at": "2026-11-24",
    "status": "ok",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "note": ""
   },
   {
@@ -3168,10 +3173,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 8,
-   "stars": 7468,
-   "pushed_at": "2026-11-26",
+   "stars": 7527,
+   "pushed_at": "2026-11-28",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "gradio-chatinterface",
@@ -3187,10 +3192,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 8,
-   "stars": 44162,
-   "pushed_at": "2026-11-26",
+   "stars": 44187,
+   "pushed_at": "2026-11-27",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "copilotkit-docs",
@@ -3206,10 +3211,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 8,
-   "stars": 38999,
-   "pushed_at": "2026-11-26",
+   "stars": 39042,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "huggingface-gradio-spaces",
@@ -3233,7 +3238,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "huggingface-trackio-quickstart",
@@ -3249,10 +3254,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 8,
-   "stars": 1805,
+   "stars": 1808,
    "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "hf-inference-providers-function-calling",
@@ -3268,10 +3273,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 9,
-   "stars": 4078,
-   "pushed_at": "2026-11-26",
+   "stars": 4089,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "assistant-ui-tool-ui",
@@ -3287,10 +3292,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 9,
-   "stars": 13443,
-   "pushed_at": "2026-11-27",
+   "stars": 13467,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "openai-custom-chatkit",
@@ -3314,7 +3319,7 @@
    "stars": 395,
    "pushed_at": "2026-05-19",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "streamlit-conversational-apps",
@@ -3330,10 +3335,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 8,
-   "stars": 46516,
-   "pushed_at": "2026-11-26",
+   "stars": 46550,
+   "pushed_at": "2026-11-29",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "cloudflare-ai-gateway-analytics",
@@ -3352,7 +3357,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "cloudflare-workflows-rules",
@@ -3376,7 +3381,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "deeplearning-ai-a2a-protocol",
@@ -3396,7 +3401,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "chasen-liao-pi-visualizer",
@@ -3410,6 +3415,10 @@
     {
      "label": "教程仓库",
      "url": "https://github.com/Chasen-Liao/pi-visualizer"
+    },
+    {
+     "label": "Pi v1.5.2 agent-loop.ts 源码",
+     "url": "https://github.com/earendil-works/pi/blob/v1.5.2/packages/agent/src/agent-loop.ts"
     }
    ],
    "category": "from-scratch",
@@ -3425,7 +3434,7 @@
    "stars": 12,
    "pushed_at": "2026-11-22",
    "status": "ok",
-   "last_checked": "2026-11-27"
+   "last_checked": "2026-11-29"
   },
   {
    "id": "deepmind-mka",
@@ -3440,7 +3449,7 @@
    "github": null,
    "extra_links": [],
    "added": "2026-11-27",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "stars": null,
    "pushed_at": null,
    "status": "ok",
@@ -3459,7 +3468,7 @@
    "github": null,
    "extra_links": [],
    "added": "2026-11-27",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "stars": null,
    "pushed_at": null,
    "status": "ok",
@@ -3478,7 +3487,7 @@
    "github": null,
    "extra_links": [],
    "added": "2026-11-27",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "stars": null,
    "pushed_at": null,
    "status": "ok",
@@ -3495,9 +3504,14 @@
    "desc": "用四个 Agent 排序的实验，对照重复尝试与团队奖励，并按 TRL 示例训练自己的团队。",
    "lang": "英文",
    "github": null,
-   "extra_links": [],
+   "extra_links": [
+    {
+     "label": "TRL 实验代码",
+     "url": "https://github.com/huggingface/trl/tree/main/examples/async_grpo_s3_aggregation"
+    }
+   ],
    "added": "2026-11-27",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "stars": null,
    "pushed_at": null,
    "status": "ok",
@@ -3516,11 +3530,443 @@
    "github": null,
    "extra_links": [],
    "added": "2026-11-27",
-   "last_checked": "2026-11-27",
+   "last_checked": "2026-11-29",
    "stars": null,
    "pushed_at": null,
    "status": "ok",
    "pick": false
+  },
+  {
+   "id": "dify-workflow-101",
+   "title": "Dify · 工作流 101",
+   "url": "https://docs.dify.ai/zh/learn/tutorials/workflow-101/lesson-01",
+   "extra_links": [
+    {
+     "label": "第 5 课 · 分类与执行",
+     "url": "https://docs.dify.ai/zh/learn/tutorials/workflow-101/lesson-05"
+    },
+    {
+     "label": "第 8 课 · Agent 节点",
+     "url": "https://docs.dify.ai/zh/learn/tutorials/workflow-101/lesson-08"
+    }
+   ],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "中文",
+   "github": null,
+   "desc": "用邮件助理练习条件分支和工具调用，再把中间步骤交给 Agent，对照两种实现。",
+   "pick": false,
+   "added": "2026-11-19",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "campusx-ai-engineering-roadmap-llmops",
+   "title": "CampusX AI Engineering Roadmap · L10 LLMOps",
+   "url": "https://ai-engineer-roadmap-2026.vercel.app/level/10/",
+   "extra_links": [
+    {
+     "label": "完整路线图",
+     "url": "https://ai-engineer-roadmap-2026.vercel.app/"
+    },
+    {
+     "label": "L6 · 上下文工程",
+     "url": "https://ai-engineer-roadmap-2026.vercel.app/level/6/"
+    }
+   ],
+   "category": "production",
+   "type": "community",
+   "format": "website",
+   "lang": "英文",
+   "github": null,
+   "desc": "练习提示词版本管理，把 P6 评估集接入 CI，验证质量回退时能否阻止发布。",
+   "note": "英文路线图、练习和项目要求可免费阅读，配套课程另见 CampusX One。",
+   "pick": false,
+   "added": "2026-11-21",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "iii-libkrun-agent-sandboxes",
+   "title": "Why agent sandboxes are converging on libkrun, not Firecracker",
+   "url": "https://iii.dev/blog/why-agent-sandboxes-are-converging-on-libkrun-not-firecracker/",
+   "extra_links": [],
+   "category": "production",
+   "type": "community",
+   "format": "article",
+   "lang": "英文",
+   "github": null,
+   "desc": "本地 coding agent 的沙箱为什么落在 libkrun：KVM 上不了 Mac、virtio-fs 直挂目录、实际踩坑。",
+   "note": "iii 团队成员写的，含自家 iii-sandbox 的实现细节。",
+   "pick": false,
+   "added": "2026-11-25",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "addyosmani-critical-thinking-when-agents-do-the-work",
+   "title": "Critical thinking when agents do the work",
+   "url": "https://x.com/addyosmani/status/2117512471930167377",
+   "extra_links": [],
+   "category": "articles",
+   "type": "community",
+   "format": "article",
+   "lang": "英文",
+   "github": null,
+   "desc": "Addy Osmani 用代码审查案例说明如何预设验收标准、核对执行证据，并找出测试盲点。",
+   "pick": false,
+   "added": "2026-11-28",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "dlai-evaluating-ai-agents",
+   "title": "DeepLearning.AI · Evaluating AI Agents",
+   "url": "https://www.deeplearning.ai/courses/evaluating-ai-agents",
+   "extra_links": [],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "从运行轨迹建立路由、工具和完整路径的评估集，用同一组实验比较改动。",
+   "note": "P6 优先做 Lab 2–5，保存失败轨迹和修复前后的判分。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "dlai-long-term-agentic-memory-with-langgraph",
+   "title": "DeepLearning.AI · Long-Term Agentic Memory With LangGraph",
+   "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
+   "extra_links": [],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "在同一邮件助手中逐步加入语义、情景与程序性记忆，比较三类记忆如何改变决策。",
+   "note": "P4 从 Baseline Email Assistant 开始逐版比较，对应本仓库实验 06。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "dlai-building-and-evaluating-data-agents",
+   "title": "DeepLearning.AI · Building and Evaluating Data Agents",
+   "url": "https://www.deeplearning.ai/courses/building-and-evaluating-data-agents",
+   "extra_links": [],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "用多个子 Agent 查询不同数据源，跟踪证据并评估规划、检索和最终答案。",
+   "note": "P5–P6 选做工作流搭建与 Measure / Improve Agent’s GPA。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "dlai-nvidia-nat-making-agents-reliable",
+   "title": "DeepLearning.AI · NVIDIA’s NeMo Agent Toolkit: Making Agents Reliable",
+   "url": "https://www.deeplearning.ai/courses/nvidia-nat-making-agents-reliable",
+   "extra_links": [],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "在 NeMo Agent Toolkit 中追踪工具调用，用评估集定位错误，再把工作流部署为服务。",
+   "note": "P6–P7 选读 Phoenix Tracing、NAT Eval 和 Production Deployment。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "dlai-reinforcement-fine-tuning-llms-grpo",
+   "title": "DeepLearning.AI · Reinforcement Fine-Tuning LLMs With GRPO",
+   "url": "https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo",
+   "extra_links": [],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "用 Wordle 讲解可验证奖励、奖励漏洞和 GRPO 损失计算。",
+   "note": "P8 重点看 Reward functions、Reward hacking 与 Calculating loss in GRPO。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "dlai-agent-memory-building-memory-aware-agents",
+   "title": "DeepLearning.AI · Agent Memory: Building Memory-Aware Agents",
+   "url": "https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents",
+   "extra_links": [],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "搭建记忆管理器，练习抽取、合并、写回用户偏好，并按任务检索工具。",
+   "note": "P4 进阶选读。原课使用 Oracle AI Database 与 LangChain。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "deepseek-ai-deepseek-harness",
+   "title": "deepseek-ai/deepseek-harness",
+   "url": "https://github.com/deepseek-ai/deepseek-harness",
+   "extra_links": [
+    {
+     "label": "源码固定版本 841f76d",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/tree/841f76d3c51966375ebed9b25512ebce4ac02079"
+    },
+    {
+     "label": "官方文档",
+     "url": "https://deepseek-harness.github.io/deepseek-harness/"
+    },
+    {
+     "label": "P3 必读：read 工具实现",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/fs/tool-fs/src/read.ts"
+    }
+   ],
+   "category": "official-sdk",
+   "type": "official",
+   "format": "repo",
+   "lang": "英文",
+   "github": "deepseek-ai/deepseek-harness",
+   "desc": "从官方源码追踪 everything-is-a-plugin 架构，理解工具插件和委派如何接入 Harness。",
+   "note": "P3 必读：读插件实现；P5 选读：追踪委派能力。固定源码版本 841f76d3c51966375ebed9b25512ebce4ac02079。 开发预览版，接口仍可能变化。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 8,
+   "stars": 288621,
+   "pushed_at": "2026-11-28",
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "secondchance-agent-error-recovery",
+   "desc": "比较工具出错后能否纠错、保留环境状态并完成任务。",
+   "title": "SecondChance: Benchmarking Reliable Error Recovery in AI Agents",
+   "category": "academic",
+   "format": "paper",
+   "type": "academic",
+   "lang": "英文",
+   "github": null,
+   "url": "https://arxiv.org/abs/2611.31586",
+   "score": 8,
+   "added": "2026-11-29",
+   "pick": false,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "compact-bench",
+   "desc": "通过后续任务成败，比较不同压缩率下的工作上下文压缩方法。",
+   "title": "CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks",
+   "category": "academic",
+   "format": "paper",
+   "type": "academic",
+   "lang": "英文",
+   "github": null,
+   "url": "https://arxiv.org/abs/2611.25673",
+   "score": 8,
+   "added": "2026-11-29",
+   "pick": false,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "drbench-pro",
+   "desc": "用领域知识评分细则检查深度研究报告覆盖了哪些知识点。",
+   "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+   "category": "academic",
+   "format": "paper",
+   "type": "academic",
+   "lang": "英文",
+   "github": null,
+   "url": "https://arxiv.org/abs/2611.34852",
+   "score": 7,
+   "added": "2026-11-29",
+   "pick": false,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "agentic-algorithm-engineering",
+   "desc": "用可证伪假设、正确性断言和基准测试决定是否保留算法改动。",
+   "title": "Agentic Algorithm Engineering",
+   "category": "articles",
+   "format": "website",
+   "type": "academic",
+   "lang": "英文",
+   "github": null,
+   "url": "https://chszlab.github.io/AgenticAlgorithmEngineering/",
+   "score": 8,
+   "added": "2026-11-29",
+   "pick": false,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "eugene-yan-public-evals",
+   "desc": "复盘十二个公开评测，展示如何识别任务设计、评分和验证中的盲点。",
+   "title": "Lessons from 12 Evals: Where They Break and What to Measure Instead",
+   "category": "articles",
+   "format": "article",
+   "type": "community",
+   "lang": "英文",
+   "github": null,
+   "url": "https://eugeneyan.com/writing/public-evals",
+   "score": 9,
+   "added": "2026-11-29",
+   "pick": false,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "openai-time-aware-async-agents",
+   "title": "Time awareness and async input for personal agents",
+   "url": "https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents",
+   "category": "official-sdk",
+   "type": "official",
+   "format": "article",
+   "lang": "英文",
+   "github": null,
+   "desc": "用可运行示例讲解 agent 如何在截止时间内并行研究并等待用户补充信息。",
+   "note": "围绕 OpenAI Agents API/Responses API；time awareness 标为 experimental。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 9,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "heams-agent-memory-evaluation",
+   "title": "HEAMS: Holistic Evaluation of Agent Memory Systems",
+   "url": "https://arxiv.org/abs/2611.20144",
+   "category": "academic",
+   "type": "academic",
+   "format": "paper",
+   "lang": "英文",
+   "github": "milatechtransfer/heams",
+   "desc": "提出覆盖性能、隐私、安全与用户主权的 Agent 记忆评测框架及开源基准。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 9,
+   "stars": 10,
+   "pushed_at": "2026-11-26",
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "self-improvement-memory-harness-optimization",
+   "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+   "url": "https://arxiv.org/abs/2611.18856",
+   "category": "academic",
+   "type": "academic",
+   "format": "paper",
+   "lang": "英文",
+   "github": null,
+   "desc": "研究如何用可追溯的改进记忆延续跨数据集与模型的 agent harness 优化。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "agentic-memory-systems-comparative-evaluation-2026",
+   "title": "Memory Mechanisms for Agentic Systems in Adaptive Automation: A Comparative Evaluation of Recent Advances (2021–2026)",
+   "url": "https://www.mdpi.com/2673-2688/7/11/476",
+   "category": "academic",
+   "type": "academic",
+   "format": "paper",
+   "lang": "英文",
+   "github": "darshan3j/memory-systems-evaluation",
+   "desc": "统一评测多类 Agent 记忆系统，并分析长回答偏差与指标选择的影响。",
+   "note": "研究获 Vantiq 资助；作者列出未完全交叉、离线任务及未测部署成本等限制。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 8,
+   "stars": 0,
+   "pushed_at": "2026-04-17",
+   "status": "ok",
+   "last_checked": "2026-11-29"
+  },
+  {
+   "id": "huggingface-harness-adapters-rl",
+   "title": "Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost",
+   "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+   "category": "articles",
+   "type": "official",
+   "format": "article",
+   "lang": "英文",
+   "github": null,
+   "desc": "展示如何在真实 Agent harness 内用强化学习训练适配器并复现实验。",
+   "note": "训练复现需要 GPU 及 Hugging Face Jobs/Inference 等资源，可能产生费用；文内链接开放训练与评测产物。",
+   "pick": false,
+   "added": "2026-11-29",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-29"
   }
  ]
 }

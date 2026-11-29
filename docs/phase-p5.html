@@ -188,10 +188,11 @@ li.del{color:var(--muted);text-decoration:line-through}
 <ul>
       <li>正反两面一起读：<a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic · How we built our multi-agent research system</a> 与 <a href="https://cognition.com/blog/dont-build-multi-agents">Cognition · Don't Build Multi-Agents</a>，再读续篇 <a href="https://cognition.com/blog/multi-agents-working">Multi-Agents: What's Actually Working</a>（结论：多个 agent 贡献智能，写操作保持单线程）</li>
       <li>Hello-Agents 第 14 章（DeepResearch 复现）</li>
-      <li>跟做 Hugging Face Agents Course 的 <a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/multi_agent_systems">Multi-Agent Systems</a>。先用单 Agent 完成取景地调查，再把检索委派给子代理，由主 Agent 汇总。两组使用相同的模型、问题和网页快照；提交两份报告及一张对照表，记录有来源支持的地点数、遗漏地点、端到端耗时和所有 Agent 合计的 token 用量，据此说明下次是否值得拆分。</li>
+      <li>跟做 Hugging Face Agents Course 的 <a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/multi_agent_systems">Multi-Agent Systems</a>。先用单 Agent 完成取景地调查，再把检索委派给子代理，由主 Agent 汇总。两组使用相同的模型、问题和网页快照；提交两份报告及一张对照表，记录有来源支持的地点数、遗漏地点、端到端耗时和所有 Agent 合计的 token 用量，据此说明下次是否值得拆分。 再选 <a href="https://www.deeplearning.ai/courses/building-and-evaluating-data-agents">Building and Evaluating Data Agents</a> 的多数据源工作流和评估两节。把资料拆成表格与说明文档，设计一道需要两种来源的问题，标出每个结论依赖的记录。</li>
     </ul>
 <h3>选读</h3>
 <ul>
+      <li>沿用取景地调查任务，跟读 DeepSeek Harness 的<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts#L349-L380">子代理委派工具</a>和<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/manager.ts#L1320-L1355">子代理运行时</a>。选一项检索任务，在时序图上标出主 Agent 发起委派、拿到子任务 ID、收到结果的三个时点。对照自己的运行记录，指出主 Agent 根据哪条消息判断可以开始汇总。</li>
       <li>Hello-Agents 第 15 章（赛博小镇）</li>
       <li><a href="https://github.com/datawhalechina/handy-multi-agent">handy-multi-agent</a>（基于 CAMEL 的中文多智能体教程）</li>
       <li>框架：<a href="https://github.com/crewAIInc/crewAI">CrewAI</a>、<a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a>；用 <a href="https://openai.github.io/openai-agents-python/handoffs/">OpenAI Agents SDK 的 handoffs 指南</a>比较控制权移交与作为工具调用的差别。</li>

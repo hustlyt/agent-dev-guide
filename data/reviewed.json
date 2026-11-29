@@ -2218,5 +2218,263 @@
     "decision": "reject",
     "score": 6,
     "reason": "按应用方向梳理 MCP 的新能力与待解决问题，偏趋势分析，可操作练习有限。"
+  },
+  "docs.dify.ai/zh/learn/tutorials/workflow-101/lesson-01": {
+    "date": "2026-11-19",
+    "decision": "accept",
+    "score": 7,
+    "reason": "用邮件助理练习条件分支和工具调用，再把中间步骤交给 Agent，对照两种实现。"
+  },
+  "docs.dify.ai/zh/learn/tutorials/workflow-101/lesson-05": {
+    "date": "2026-11-19",
+    "decision": "accept",
+    "score": 9,
+    "reason": "用邮件助理练习条件分支和工具调用，再把中间步骤交给 Agent，对照两种实现。"
+  },
+  "docs.dify.ai/zh/quick-start": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 5,
+    "reason": "适合作为首次操作入口，多平台内容生成器的练习与 Agent 开发关联有限。"
+  },
+  "docs.dify.ai/zh/learn/tutorials/workflow-101/lesson-08": {
+    "date": "2026-11-19",
+    "decision": "accept",
+    "score": 9,
+    "reason": "用邮件助理练习条件分支和工具调用，再把中间步骤交给 Agent，对照两种实现。"
+  },
+  "docs.dify.ai/zh/learn/tutorials/customer-service-bot": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "可用于 P4 知识库练习，与已有 RAG 入门材料重合。"
+  },
+  "datawhalechina.github.io/easy-vibe/zh-cn/stage-2/ai-capabilities/dify-knowledge-base": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "可作为 P7 后端集成示例，主要内容集中于 Dify 应用与前端集成。"
+  },
+  "ai-engineer-roadmap-2026.vercel.app": {
+    "date": "2026-11-21",
+    "decision": "accept",
+    "score": 7,
+    "reason": "以 L10 为主条目，收录公开路线图中的发布评估与提示词版本管理练习。"
+  },
+  "ai-engineer-roadmap-2026.vercel.app/level/10": {
+    "date": "2026-11-21",
+    "decision": "accept",
+    "score": 7,
+    "reason": "以 L10 为主条目，收录公开路线图中的发布评估与提示词版本管理练习。"
+  },
+  "iii.dev/blog/why-agent-sandboxes-are-converging-on-libkrun-not-firecracker": {
+    "date": "2026-11-25",
+    "decision": "accept",
+    "score": 7,
+    "reason": "本地 agent 沙箱的微VM选型：KVM/macOS边界、libkrun virtio-fs、实操坑；均已收录于 production"
+  },
+  "github.com/iii-hq/iii": {
+    "date": "2026-11-25",
+    "decision": "reject",
+    "score": 7,
+    "reason": "框架本身（一票否决）：Function 单原语 engine，19k star、贡献者57；但 agent 内容散在博客与 tech-specs，原 build-an-agent 教程在 0.26 已删，v0.27 每月 breaking，不适合当学习路径"
+  },
+  "iii.dev": {
+    "date": "2026-11-25",
+    "decision": "reject",
+    "score": 7,
+    "reason": "同 github.com/iii-hq/iii，官网是同一产品；仅收录其 libkrun 沙箱长文"
+  },
+  "x.com/addyosmani/status/2117512471930167377": {
+    "date": "2026-11-28",
+    "decision": "accept",
+    "score": 7,
+    "reason": "从认知卸载到认知放弃解释委派风险，以 PR 审查案例给出预设验收标准、核验执行证据和追问测试盲点的方法，适合作为 P6 补充阅读。"
+  },
+  "deeplearning.ai/courses/evaluating-ai-agents": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "从运行轨迹建立路由、工具和完整路径的评估集，用同一组实验比较改动。"
+  },
+  "deeplearning.ai/courses/long-term-agentic-memory-with-langgraph": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "在同一邮件助手中逐步加入语义、情景与程序性记忆，比较三类记忆如何改变决策。"
+  },
+  "deeplearning.ai/courses/building-and-evaluating-data-agents": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "用多个子 Agent 查询不同数据源，跟踪证据并评估规划、检索和最终答案。"
+  },
+  "deeplearning.ai/courses/nvidia-nat-making-agents-reliable": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 7,
+    "reason": "在 NeMo Agent Toolkit 中追踪工具调用，用评估集定位错误，再把工作流部署为服务。"
+  },
+  "deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 7,
+    "reason": "用 Wordle 讲解可验证奖励、奖励漏洞和 GRPO 损失，适合先做 CPU 实验再读训练代码。"
+  },
+  "deeplearning.ai/courses/agent-memory-building-memory-aware-agents": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 7,
+    "reason": "搭建记忆管理器，练习抽取、合并、写回用户偏好，并按任务检索工具。"
+  },
+  "gitlab.com/jonahlierz/insight_agent/-/blob/main/notebooks/insights_agent_v2.ipynb": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "原作可作实验 09 的对照，工具流程与站内实验高度重合。"
+  },
+  "gitlab.com/llmops_and_evaluation/ragas-evaluation-metrics/-/blob/fb865c32a674b42e1135f274274cd3c7973804b6/code.ipynb": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 5,
+    "reason": "可作为 P6 的指标练习，样本小且与本站评测教材重合。"
+  },
+  "github.com/deepseek-ai/deepseek-harness": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "DeepSeek 官方开源 Harness，以 everything-is-a-plugin 展示插件架构；P3 可读工具插件，P5 可选读委派实现。"
+  },
+  "arxiv.org/abs/2611.31586": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "跨 τ²-bench、BFCL、AppWorld 的 5,760 次恢复续跑实验，区分修正错误、完成任务、合规与保留环境状态；适合可靠性评估。"
+  },
+  "arxiv.org/abs/2611.25673": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "提出可复现实验流程，在不同压缩率下比较上下文压缩器，并用后续 BrowseComp、SWE-bench、CompanyBench 任务成败衡量；与现有压缩功能解读不同，提供评估方法。"
+  },
+  "arxiv.org/abs/2611.34852": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 7,
+    "reason": "144 个案例、24 个领域、44,102 条知识 rubric，评估深度研究报告的知识覆盖广度和深度；主题聚焦但能补足 deep research 评估。"
+  },
+  "chszlab.github.io/AgenticAlgorithmEngineering": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "Heidelberg Algorithm Engineering Group 的方法与可运行 quick start：先提出可证伪假设，再以正确性断言、基准和可审阅 patch 决定保留改动；有多项目结果与报告。"
+  },
+  "eugeneyan.com/writing/public-evals": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 9,
+    "reason": "42 分钟系统复盘 12 个公开 eval，分析任务构建、评分错误、遗漏验证与基准盲点，给出可迁移的审视框架；作者一手研究分析。"
+  },
+  "arxiv.org/abs/2611.33242": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "基于合成固定图与密文路由的窄型多智能体通信基准，隔离了路由可靠性但真实任务外推有限，代码可用性有利仍未达收录线。"
+  },
+  "arxiv.org/abs/2611.31606": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "安全审查 agent 基于内部漏洞、渗透测试和 bug bounty 的评估框架很有价值，但只给出框架，缺少可复用数据集/工具，当前作为研究摘要的可实践性有限。"
+  },
+  "github.com/haozhe-xing/agent_learning": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "仓库有中英教材、可运行 reference agent 和多个主题，质量潜力高；但内容横跨 Agent 基础至生产且与现有课程/教材高度重叠，新增价值不足。README 与目录已读。"
+  },
+  "developers.googleblog.com/securing-your-agents-a-hands-on-guide-to-agent-anomaly-detection": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 5,
+    "reason": "教程有 Notebook 和 API 操作，但要求 Private Preview、计费 GCP 项目及 Gemini 平台专属 Agent Anomaly Detection，主要是产品功能上手，迁移性与新知识有限。原文已读。"
+  },
+  "claude.com/resources/articles/enterprise-guide-to-securing-coding-agents": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "18 分钟分六章讨论风险、沙箱和策略，但面向 Claude Team/Enterprise，并主要介绍 Claude Code 控制，和资料库现有 agent 安全条目重叠；有指南框架但增量有限。目录与正文已读。"
+  },
+  "oreilly.com/radar/trusting-an-agent-beyond-your-expertise": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 5,
+    "reason": "以作者维护 Raspberry Pi 的经历讲 agent 改系统配置时的信任与核查，属个人经验随笔，缺乏系统教学或可复用框架。原文已读。"
+  },
+  "latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 5,
+    "reason": "72 分钟播客访谈主要介绍 Clay 的 GTM 产品与团队实践，学习结构和可执行材料有限，且偏厂商宣传。页面与节目描述已读。"
+  },
+  "developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 9,
+    "reason": "原文给出带时限的客户会议 briefing 场景，完整覆盖 Agents API 的 time awareness、异步澄清期间继续工作、事件流处理、响应保存/截止时间兜底，以及手写 Responses loop 的方法；含 Python/TypeScript 等 SDK 代码。区别于已收录的长时 agent / eval 指南，补上 deadline 与 pending user input 交互机制；内容与 OpenAI Agents API 绑定。"
+  },
+  "arxiv.org/abs/2611.20144": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 9,
+    "reason": "原文提出涵盖性能、效率、安全、隐私和用户主权的 agent memory 评测框架，含基准套件、MilaMem 原型及可包裹不同记忆系统的治理层；报告召回/保留策略的权衡，代码仓库 Apache-2.0。相较现有 Anthropic memory components 与记忆课程，独特价值是把隐私、撤回/删除、投毒及用户主权纳入基准。arXiv 预印本，尚非同行评审论文。"
+  },
+  "arxiv.org/abs/2611.18856": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已读 arXiv 摘要和全文目录/方法实验。研究让 harness 优化器而非任务 agent 本身记录修改理由、预测/观察结果及适用评测环境，并测试跨数据集、跨模型延续；编码实验 10 组 source runs 的平均最终分数提升 2.36（p=0.003）。与现有 agent-memory 资料不同，它讲的是优化过程的经验如何迁移给后续 harness 调优。预印本，arXiv 页面未见代码仓库链接，复现门槛较高。"
+  },
+  "mdpi.com/2673-2688/7/11/476": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "打开论文全文：统一 GPT-4o-mini、指标和解码设置，对 11 种记忆系统、9 个基准做比较；除排名外揭示 Contains-Match 受长回答影响（ρ=0.727），推荐与 Token F1 合报；代码和数据公开。补充现有 memory 教材/组件文章所缺的可比实验和指标陷阱。作者披露企业资助和一位作者雇佣关系，并明确承认 benchmark 分组未完全交叉、离线单轮、无部署成本测量等限制；据此来源/新颖性不打满分。"
+  },
+  "huggingface.co/blog/harness-adapters-at-scale": {
+    "date": "2026-11-29",
+    "decision": "accept",
+    "score": 8,
+    "reason": "完整文章把真实 Pi/OpenCode/Hermes harness 内 GRPO/LoRA 训练、任务数据生成和校验、训练基础设施、三种 harness 的评测、统计结果与限制写成可复现 recipe，模型、任务、轨迹有 HF collection。对已有 Google Tunix 多轮 Agentic RL 内容形成互补，重点是 harness adapters / 训练 deploy-time harness 内策略。优点明显，但运行需要 GPU/Hub Jobs，复现可能有云资源费用；属较重技术专题，建议编辑衡量本周条目数和路线适配后再决定。"
+  },
+  "anthropic.com/research/building-strong-safety-evaluations": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 6,
+    "reason": "阅读全文，关于安全 eval 设计、测量效度、预注册、运行隔离与汇报，质量好；但以模型安全为核心，agent 具体性弱，与已收录 Anthropic Demystifying Evals for AI Agents / Google agent eval 资料重叠，新增价值不足。"
+  },
+  "launchagentic.space": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 4,
+    "reason": "原站是 agent 产品/skill 发布和发现市场，不是学习、调试或 agent 开发辅助工具；商业目录也很新，维护稳定性尚无依据。"
+  },
+  "github.com/ryzqi/learn-agent": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 8,
+    "reason": "读了 README 和章节目录，中文 20 章、逐章可运行 TypeScript、覆盖权限/Hook/上下文/记忆/多 agent/worktree/MCP，内容质量不错；但不属于近三周新内容，README 中没有许可证。保留为以后重新评估的高潜中文教程，不记作本周新增。"
+  },
+  "github.com/flysheep-ai/learn_deepseek_harness": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 8,
+    "reason": "读 README 与 23 章目录，是从 60 行 loop 讲到插件/能力边界的可运行 Python Harness 课程；但最后提交在窗口外，且本资料库已有多项 Harness 入门/教程，近似度较高。"
+  },
+  "youtube.com/watch?v=D_Sq1VMhVx4": {
+    "date": "2026-11-29",
+    "decision": "reject",
+    "score": 2,
+    "reason": "标题为‘2026十一月最细最全…学完即可就业’，描述以私信/领取配套资料为导流；发布日期在窗口前，核心课程大纲/讲义无法确认，营销表述明显。"
   }
 }
