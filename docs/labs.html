@@ -4,19 +4,22 @@
 <title>实验 · 深入学习 AI Agent 开发</title>
 <meta name="description" content="按章节查看 Jupyter 实验任务、验收要求和 Notebook 预览。">
 <link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<script src="theme.js"></script>
 <style>:root{
-    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
-    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+    color-scheme:light dark;
+    --bg:light-dark(#fbfaf7,#161614); --fg:light-dark(#1d1d1b,#ebe9e3);
+    --muted:light-dark(#6b6a65,#a19f98); --line:light-dark(#e4e1d9,#33322e);
+    --card:light-dark(#ffffff,#1f1f1c); --chip:light-dark(#efece5,#2a2926);
+    --accent:light-dark(#b4532a,#e08a5f); --accent-soft:light-dark(#f6e7df,#3a271d);
+    --accent-ink:light-dark(#ffffff,#161614); --ok:light-dark(#2f7a4f,#6cc28f);
   }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
-      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
-  }
+  :root[data-theme="light"]{color-scheme:light}
+  :root[data-theme="dark"]{color-scheme:dark}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);
     font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  .wrap{max-width:var(--page-width);margin:0 auto;padding:28px 20px 80px}
   header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
   header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
   .meta{font-size:13px;color:var(--muted)}
@@ -40,7 +43,7 @@
   .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
   .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
-  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .tbl{width:100%;border-collapse:collapse;font-size:14px}
   .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
@@ -58,11 +61,17 @@
   footer{margin-top:60px;font-size:13px;color:var(--muted)}
 
 /* site chrome */
+body{--page-width:1120px}
+.labs-page{--page-width:1520px}
 .topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wrap-top{max-width:var(--page-width);margin:0 auto;padding:10px 20px;display:grid;align-items:center;
+  grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px}
 .brand{font-weight:700;color:var(--fg)}
-.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;font-size:14px}
 .topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.theme-control:not([hidden]){display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.theme-control select{padding:3px 6px;border:1px solid var(--line);border-radius:6px;
+  background:var(--card);color:var(--fg);font:inherit}
 .hero{margin-top:8px}
 .latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
 .toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
@@ -71,7 +80,7 @@
 .cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
 .fmt{display:block;font-size:12px;color:var(--muted)}
 .badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
-.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.new{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
 .note-sm{font-size:12px;color:var(--muted);margin-top:2px}
 .log{border-top:1px solid var(--line);padding:20px 0}
@@ -81,11 +90,10 @@
 li.del{color:var(--muted);text-decoration:line-through}
 
 /* multi-page layout */
-.wrap{max-width:980px}
 .pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
 .lead{color:var(--muted);max-width:720px;margin:0 0 8px}
 .heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
-.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600}
 .btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
 .pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
@@ -109,9 +117,11 @@ li.del{color:var(--muted);text-decoration:line-through}
 .pn a:last-child{text-align:right;margin-left:auto}
 .catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
 .catbox .filters{margin-top:8px}
-.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .empty{text-align:center;color:var(--muted);padding:32px 0}
 @media (max-width:760px){
+  .wrap-top{grid-template-columns:minmax(0,1fr) auto}
+  .topbar nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}
+  .theme-control{grid-column:2;grid-row:1}
   .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
   .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
   .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
@@ -158,24 +168,21 @@ li.del{color:var(--muted);text-decoration:line-through}
 .notebook h2{font-size:21px;margin-top:30px}
 .notebook-markdown:not(.rendered){white-space:pre-wrap}
 .notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
-  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+  background:var(--card);font-size:13px;line-height:1.55;white-space:pre;overflow-wrap:normal;tab-size:4}
 .notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
 .notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
 .notebook img{max-width:100%}
 .notebook .token.comment{color:var(--muted)}
-.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
-.notebook .token.string{color:#236b46}
-.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
-.notebook .token.number,.notebook .token.operator{color:#9c451f}
-@media (prefers-color-scheme:dark){
-  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
-  .notebook .token.string{color:#a7d6ac}
-  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
-  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
-}
+.notebook .token.keyword,.notebook .token.boolean{color:light-dark(#8343a4,#d8a2f1)}
+.notebook .token.string{color:light-dark(#236b46,#a7d6ac)}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:light-dark(#155d92,#90c6fc)}
+.notebook .token.number,.notebook .token.operator{color:light-dark(#9c451f,#f1aa7e)}
 </style></head>
-<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
-<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<body class="labs-page"><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav>
+<label class="theme-control" hidden>主题 <select id="theme" aria-label="页面主题">
+<option value="auto">跟随系统</option><option value="light">亮色</option><option value="dark">暗色</option>
+</select></label></div></div>
 <div class="wrap">
 <div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html" class="on" aria-current="page">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><header class="pagehead"><h1>实验</h1><p class="lead">在网页预览 10 份 Jupyter Notebook，按章节完成任务。运行代码时，请下载完整实验包并在本地启动 JupyterLab。</p><div class="heroactions"><a class="btn" href="jupyter-labs.zip" download>下载完整实验包</a><a class="btn ghost" href="#run">本地运行说明</a></div></header><div class="grid lab-grid"><article class="card lab-card"><h2><a href="lab-01-responses-tools.html">01 · Responses API 工具调用</a></h2><ul class="lab-tasks"><li><a href="phase-p0.html#chapter-labs">P0 · LLM API 与工具调用基础</a><span>分别运行零次、多次和错误参数三种工具调用；确认每条工具回执都能关联到原始请求。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-02-agent-loop.html">02 · 手写循环</a></h2><ul class="lab-tasks"><li><a href="phase-p1.html#chapter-labs">P1 · Agent 原理与经典范式</a><span>用同一问题比较预先规定步骤的 workflow 与根据工具结果选择下一步的 agent。</span></li><li><a href="phase-p2.html#chapter-labs">P2 · 从零手写 Agent Harness（核心阶段）</a><span>继续使用手写循环，分别记录拒绝操作前后的状态，以及子任务收到的输入和返回结果。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-03-agents-sdk.html">03 · Agents SDK</a></h2><ul class="lab-tasks"><li><a href="phase-p3.html#chapter-labs">P3 · 主流框架与 SDK</a><span>在与手写版相同的任务中定位失败的工具调用，并指出 SDK 接管了哪些步骤。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-06-context-memory-mcp.html">06 · MCP 和用户记忆</a></h2><ul class="lab-tasks"><li><a href="phase-p4.html#chapter-labs">P4 · 上下文工程、记忆、RAG 与协议</a><span>列出并调用一个只读工具，验证同一用户跨会话可读取记忆、另一用户无法读取。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-04-handoffs.html">04 · 交接与研究任务</a></h2><ul class="lab-tasks"><li><a href="phase-p5.html#chapter-labs">P5 · 多智能体系统</a><span>用同一组取景地材料分别生成单 Agent 与委派版报告，并比较新增证据和额外成本。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-05-evaluate-traces.html">05 · 失败轨迹与回归集</a></h2><ul class="lab-tasks"><li><a href="phase-p6.html#chapter-labs">P6 · 评估、可观测性与安全</a><span>找出失败步骤并固定用例比较两个版本，记录退化样例及原因。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-07-webhook-recovery.html">07 · Webhook 与重试</a></h2><ul class="lab-tasks"><li><a href="phase-p7.html#chapter-labs">P7 · 生产部署</a><span>模拟写入成功但回执丢失，重启本机服务并重放请求，用数据库行数验证幂等。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-08-group-relative-training.html">08 · SFT 与组内相对奖励</a></h2><ul class="lab-tasks"><li><a href="phase-p8.html#chapter-labs">P8 · 进阶：Agentic RL 与前沿（选修）</a><span class="tag">选做</span><span>在二动作策略上进行小规模训练，用三个随机种子与常数奖励对照并解释结果。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-09-table-agent.html">09 · 可核验的表格分析</a></h2><ul class="lab-tasks"><li><a href="phase-p0.html#chapter-labs">P0 · LLM API 与工具调用基础</a><span>用 12 条模拟订单核对地区汇总、未知字段报错和先筛选再排序，检查 Responses API 的工具回执是否符合预期。</span></li><li><a href="phase-p3.html#chapter-labs">P3 · 主流框架与 SDK</a><span>对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，逐行核对工具回执与 Pandas 结果。</span></li><li><a href="phase-p6.html#chapter-labs">P6 · 评估、可观测性与安全</a><span class="tag">选做</span><span>作为实验 10 的准备，先熟悉 09 的错列排序题和标准答案，再标出可从运行轨迹提取的关键证据。</span></li></ul></article><article class="card lab-card"><h2><a href="lab-10-trace-regression.html">10 · 从运行轨迹提取回归用例</a></h2><ul class="lab-tasks"><li><a href="phase-p6.html#chapter-labs">P6 · 评估、可观测性与安全</a><span>重放表格实验的三道题，找出工具成功但悄悄换列的错误，提取回归用例并验证修复。</span></li></ul></article></div><section id="run"><h2>在本地启动 JupyterLab</h2><p>解压实验包，在包含 notebooks 目录的解压位置打开终端。以下命令以 Python 3.11 为例。</p><pre><code>python3.11 -m venv .venv
 source .venv/bin/activate

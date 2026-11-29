@@ -319,15 +319,20 @@ def page(title: str, body: str, active: str, updated: str, desc: str = "") -> st
     desc = desc or "AI Agent 开发深入学习路线与持续更新的资料库：官方教程、社区课程、工程文章、论文与视频。"
     script = f"<script>{SEARCH_JS}</script>" if active == "refs" else (
              f"<script>{TOOLS_SEARCH_JS}</script>" if active == "tools" else "")
+    body_class = ' class="labs-page"' if active == "labs" else ""
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="alternate" type="application/rss+xml" title="{e(TITLE)} 更新日志" href="feed.xml">
+<script src="theme.js"></script>
 <style>{css}</style></head>
-<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
-<nav>{nav}</nav></div></div>
+<body{body_class}><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav>{nav}</nav>
+<label class="theme-control" hidden>主题 <select id="theme" aria-label="页面主题">
+<option value="auto">跟随系统</option><option value="light">亮色</option><option value="dark">暗色</option>
+</select></label></div></div>
 <div class="wrap">
 {body}
 <footer>最近更新：{e(updated)} · 每周一自动检索新资料、核对链接、审核后发布 ·
@@ -557,6 +562,7 @@ def main() -> int:
               lab_layout(labs, previews[lab["id"]], lab["id"]), "labs", "Jupyter Notebook 网页预览与章节任务。")
     shutil.copytree(CONTENT / "vendor", DOCS / "vendor")
     shutil.copyfile(CONTENT / "notebook.js", DOCS / "notebook.js")
+    shutil.copyfile(CONTENT / "theme.js", DOCS / "theme.js")
 
     write("resources.html", f"资料库 · {TITLE}", resource_table(data, new_ids), "refs",
           f"{total} 条 AI Agent 教程、文档、文章、论文与视频，可搜索与筛选。")
