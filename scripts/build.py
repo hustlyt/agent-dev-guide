@@ -547,7 +547,7 @@ def main() -> int:
                  else '<a href="index.html">← 首页</a>')
               + (f'<a href="phase-{next_["id"]}.html">{next_["label"]} {e(next_["title"])} →</a>' if next_
                  else '<a href="about.html">关于 →</a>') + '</nav>')
-        body = (f'<div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a>{side}</aside>'
+        body = (f'<div class="layout"><aside class="side">{side}</aside>'
                 f'<article class="phasepage"><p class="crumb">{p["label"]} · {p["weeks"]}</p>'
                 f'<h1>{e(p["title"])}</h1><p class="lead">{e(p["summary"])}</p>'
                 f'{chapter_labs(labs_by_phase[p["id"]])}'

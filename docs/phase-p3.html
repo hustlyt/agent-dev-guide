@@ -19,7 +19,9 @@
   body{margin:0;background:var(--bg);color:var(--fg);
     font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:var(--page-width);margin:0 auto;padding:28px 20px 80px}
+  html{scrollbar-gutter:stable}
+  .wrap,.wrap-top{max-width:var(--page-width);margin-inline:auto;padding-inline:20px}
+  .wrap{padding-block:28px 80px}
   header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
   header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
   .meta{font-size:13px;color:var(--muted)}
@@ -64,7 +66,7 @@
 body{--page-width:1120px}
 .labs-page{--page-width:1520px}
 .topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.wrap-top{max-width:var(--page-width);margin:0 auto;padding:10px 20px;display:grid;align-items:center;
+.wrap-top{padding-block:10px;display:grid;align-items:center;
   grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px}
 .brand{font-weight:700;color:var(--fg)}
 .topbar nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;font-size:14px}
@@ -83,7 +85,7 @@ body{--page-width:1120px}
 .badge.new{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
 .note-sm{font-size:12px;color:var(--muted);margin-top:2px}
-.log{border-top:1px solid var(--line);padding:20px 0}
+.log{overflow-wrap:anywhere;border-top:1px solid var(--line);padding:20px 0}
 .log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
 .log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
@@ -126,11 +128,12 @@ li.del{color:var(--muted);text-decoration:line-through}
   .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
   .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
 }
-.tbl td:nth-child(2){white-space:nowrap}
-.tbl td:first-child{min-width:200px}
+#reftbl td:nth-child(2){white-space:nowrap}
+#reftbl td:first-child{min-width:200px}
 @media (max-width:640px){
   .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
-  .wrap-top{padding:8px 16px}
+  .wrap,.wrap-top{padding-inline:16px}
+  .wrap-top{padding-block:8px}
 }
 
 /* tool cards page */
@@ -184,7 +187,7 @@ li.del{color:var(--muted);text-decoration:line-through}
 <option value="auto">跟随系统</option><option value="light">亮色</option><option value="dark">暗色</option>
 </select></label></div></div>
 <div class="wrap">
-<div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html" class=on><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html"><b>P5</b> 多智能体系统</a><a href="phase-p6.html"><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P3 · 第 5–6 周</p><h1>主流框架与 SDK</h1><p class="lead">LangGraph 与各家 SDK，弄清框架替你做了什么、藏了什么</p><section class="chapter-labs" id="chapter-labs" aria-labelledby="chapter-labs-title"><h2 id="chapter-labs-title">本章实验</h2><ul class="lab-tasks"><li><a href="lab-03-agents-sdk.html">03 · Agents SDK</a><span>在与手写版相同的任务中定位失败的工具调用，并指出 SDK 接管了哪些步骤。</span></li><li><a href="lab-09-table-agent.html">09 · 可核验的表格分析</a><span>对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，逐行核对工具回执与 Pandas 结果。</span></li></ul></section><h2>要读什么</h2><h3>必做</h3>
+<div class="layout"><aside class="side"><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html" class=on><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html"><b>P5</b> 多智能体系统</a><a href="phase-p6.html"><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P3 · 第 5–6 周</p><h1>主流框架与 SDK</h1><p class="lead">LangGraph 与各家 SDK，弄清框架替你做了什么、藏了什么</p><section class="chapter-labs" id="chapter-labs" aria-labelledby="chapter-labs-title"><h2 id="chapter-labs-title">本章实验</h2><ul class="lab-tasks"><li><a href="lab-03-agents-sdk.html">03 · Agents SDK</a><span>在与手写版相同的任务中定位失败的工具调用，并指出 SDK 接管了哪些步骤。</span></li><li><a href="lab-09-table-agent.html">09 · 可核验的表格分析</a><span>对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，逐行核对工具回执与 Pandas 结果。</span></li></ul></section><h2>要读什么</h2><h3>必做</h3>
 <ul>
       <li><a href="https://github.com/langchain-ai/langchain-academy">LangChain Academy</a> module 0–6（LangGraph 状态图、持久化、人在回路）</li>
       <li>复用 P2 的一项任务和测试输入，选一个 SDK 重写。用 <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> 从 trace 找出失败的工具调用；用 <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 验证拒绝写入后文件内容不变；或用 <a href="https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling">Vercel AI SDK</a> 在 TypeScript 中记录每步的工具结果和停止条件，再将调用进度与最终回复流式传给页面。对照手写版，指出原来的哪段逻辑交给了 SDK。 在<a href="lab-09-table-agent.html">实验 09</a> 中对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，将工具回执与 Pandas 结果逐行核对。<p>DeepSeek Harness 源码走读（约 45–60 分钟）。对照 P2 的文件读取工具，从<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/fs/tool-fs/src/index.ts">文件工具插件入口</a>找到 <code>readLimit</code> 和 <code>applyReadTool</code>，再跟进 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/fs/tool-fs/src/read.ts">read 的实现</a>。假设读取上限设为 50 行，分别追踪请求 20 行和 51 行时的路径。在本阶段的 SDK 对比笔记中画出工具注册、参数校验和文件读取之间的调用关系，标出哪次请求会到达 <code>ctx.fs</code>，以及更换文件访问实现时应从哪里入手。</p></li>

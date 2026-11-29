@@ -19,7 +19,9 @@
   body{margin:0;background:var(--bg);color:var(--fg);
     font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:var(--page-width);margin:0 auto;padding:28px 20px 80px}
+  html{scrollbar-gutter:stable}
+  .wrap,.wrap-top{max-width:var(--page-width);margin-inline:auto;padding-inline:20px}
+  .wrap{padding-block:28px 80px}
   header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
   header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
   .meta{font-size:13px;color:var(--muted)}
@@ -64,7 +66,7 @@
 body{--page-width:1120px}
 .labs-page{--page-width:1520px}
 .topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.wrap-top{max-width:var(--page-width);margin:0 auto;padding:10px 20px;display:grid;align-items:center;
+.wrap-top{padding-block:10px;display:grid;align-items:center;
   grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px}
 .brand{font-weight:700;color:var(--fg)}
 .topbar nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;font-size:14px}
@@ -83,7 +85,7 @@ body{--page-width:1120px}
 .badge.new{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
 .note-sm{font-size:12px;color:var(--muted);margin-top:2px}
-.log{border-top:1px solid var(--line);padding:20px 0}
+.log{overflow-wrap:anywhere;border-top:1px solid var(--line);padding:20px 0}
 .log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
 .log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
@@ -126,11 +128,12 @@ li.del{color:var(--muted);text-decoration:line-through}
   .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
   .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
 }
-.tbl td:nth-child(2){white-space:nowrap}
-.tbl td:first-child{min-width:200px}
+#reftbl td:nth-child(2){white-space:nowrap}
+#reftbl td:first-child{min-width:200px}
 @media (max-width:640px){
   .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
-  .wrap-top{padding:8px 16px}
+  .wrap,.wrap-top{padding-inline:16px}
+  .wrap-top{padding-block:8px}
 }
 
 /* tool cards page */
@@ -184,7 +187,7 @@ li.del{color:var(--muted);text-decoration:line-through}
 <option value="auto">跟随系统</option><option value="light">亮色</option><option value="dark">暗色</option>
 </select></label></div></div>
 <div class="wrap">
-<div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html"><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html" class=on><b>P5</b> 多智能体系统</a><a href="phase-p6.html"><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P5 · 第 8 周</p><h1>多智能体系统</h1><p class="lead">什么时候该拆多智能体、怎么拆，正反两面的工程经验</p><section class="chapter-labs" id="chapter-labs" aria-labelledby="chapter-labs-title"><h2 id="chapter-labs-title">本章实验</h2><ul class="lab-tasks"><li><a href="lab-04-handoffs.html">04 · 交接与研究任务</a><span>用同一组取景地材料分别生成单 Agent 与委派版报告，并比较新增证据和额外成本。</span></li></ul></section><h2>要读什么</h2><h3>必做</h3>
+<div class="layout"><aside class="side"><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html"><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html" class=on><b>P5</b> 多智能体系统</a><a href="phase-p6.html"><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P5 · 第 8 周</p><h1>多智能体系统</h1><p class="lead">什么时候该拆多智能体、怎么拆，正反两面的工程经验</p><section class="chapter-labs" id="chapter-labs" aria-labelledby="chapter-labs-title"><h2 id="chapter-labs-title">本章实验</h2><ul class="lab-tasks"><li><a href="lab-04-handoffs.html">04 · 交接与研究任务</a><span>用同一组取景地材料分别生成单 Agent 与委派版报告，并比较新增证据和额外成本。</span></li></ul></section><h2>要读什么</h2><h3>必做</h3>
 <ul>
       <li>正反两面一起读：<a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic · How we built our multi-agent research system</a> 与 <a href="https://cognition.com/blog/dont-build-multi-agents">Cognition · Don't Build Multi-Agents</a>，再读续篇 <a href="https://cognition.com/blog/multi-agents-working">Multi-Agents: What's Actually Working</a>（结论：多个 agent 贡献智能，写操作保持单线程）</li>
       <li>Hello-Agents 第 14 章（DeepResearch 复现）</li>
