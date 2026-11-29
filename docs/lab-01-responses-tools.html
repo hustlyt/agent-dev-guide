@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responses API 工具调用 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html" class="on" aria-current="page"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 01</p><header class="pagehead"><h1>Responses API 工具调用</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p0.html#chapter-labs">P0 · LLM API 与工具调用基础</a><span>分别运行零次、多次和错误参数三种工具调用；确认每条工具回执都能关联到原始请求。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">本练习先用本地、确定性的请求回放，理解 API 只提出工具调用，应用程序负责校验、执行和回填。完成后再选择真实 API。预计 35–50 分钟；默认不访问网络。
+
+## 配读与观察
+
+必读：[OpenAI Responses API 函数调用](https://developers.openai.com/api/docs/guides/function-calling)。阅读工具定义、模型返回 function call、应用执行工具、将 `function_call_output` 追加到下一轮输入这几段。边读边回答：`call_id` 属于谁生成？工具结果如何证明对应哪次调用？严格 JSON Schema 代替了哪些应用侧校验？
+
+补充对照：[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) 中比较“约束工具参数”和“约束最终答复”的用途。
+
+对应课程页：[P0 必读、选读与阶段目标](phase-p0.html)</div><pre aria-label="Python 代码"><code class="language-python">import json
+from openai.types.responses import ResponseFunctionToolCall
+
+# 课程目录是应用侧数据；模型只能请求 lookup_phase，不可任意访问资源。
+TITLES = {&quot;P0&quot;: &quot;LLM API 与工具调用基础&quot;, &quot;P1&quot;: &quot;Agent 原理与经典范式&quot;,
+          &quot;P2&quot;: &quot;从零手写 Agent Harness（核心阶段）&quot;, &quot;P3&quot;: &quot;主流框架与 SDK&quot;}
+TOOL = {&quot;type&quot;: &quot;function&quot;, &quot;name&quot;: &quot;lookup_phase&quot;, &quot;description&quot;: &quot;按阶段编号查课程名称&quot;,
+        &quot;strict&quot;: True, &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
+            &quot;phase&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: list(TITLES)}}, &quot;required&quot;: [&quot;phase&quot;], &quot;additionalProperties&quot;: False}}
+MAX_TURNS = 4
+print(json.dumps(TOOL, ensure_ascii=False, indent=2))</code></pre><div class="notebook-markdown">## 先在应用侧校验，再执行
+
+按顺序试运行两条有效调用、一条未知阶段、一条错误 JSON 和一条未知工具名。预测哪些会执行查询；错误应作为该调用自己的结果回填，使模型有机会调整。工具名和参数都要在应用侧核对：模型输出不是授权，也不是可信输入。</div><pre aria-label="Python 代码"><code class="language-python">def execute_call(call):
+    # 真实 SDK 对象有 name / arguments / call_id；验证失败也保留原 call_id。
+    try:
+        if call.name != &quot;lookup_phase&quot;:
+            raise ValueError(&quot;未注册工具&quot;)
+        args = json.loads(call.arguments)
+        if not isinstance(args, dict) or set(args) != {&quot;phase&quot;}:
+            raise ValueError(&quot;参数必须且只能包含 phase&quot;)
+        phase = args[&quot;phase&quot;]
+        if not isinstance(phase, str) or phase not in TITLES:
+            raise ValueError(&quot;未知阶段&quot;)
+        result = {&quot;title&quot;: TITLES[phase]}
+    except (json.JSONDecodeError, ValueError, TypeError) as exc:
+        result = {&quot;error&quot;: str(exc)}
+    return {&quot;type&quot;: &quot;function_call_output&quot;, &quot;call_id&quot;: call.call_id,
+            &quot;output&quot;: json.dumps(result, ensure_ascii=False)}
+
+def sample_call(name, arguments, call_id):
+    return ResponseFunctionToolCall(type=&quot;function_call&quot;, name=name,
+                                    arguments=arguments, call_id=call_id)
+
+calls = [sample_call(&quot;lookup_phase&quot;, &#x27;{&quot;phase&quot;:&quot;P0&quot;}&#x27;, &quot;call-p0&quot;),
+         sample_call(&quot;lookup_phase&quot;, &#x27;{&quot;phase&quot;:&quot;P3&quot;}&#x27;, &quot;call-p3&quot;),
+         sample_call(&quot;lookup_phase&quot;, &#x27;{&quot;phase&quot;:&quot;P9&quot;}&#x27;, &quot;call-bad-phase&quot;),
+         sample_call(&quot;lookup_phase&quot;, &#x27;{oops&#x27;, &quot;call-bad-json&quot;),
+         sample_call(&quot;delete_everything&quot;, &#x27;{&quot;phase&quot;:&quot;P0&quot;}&#x27;, &quot;call-bad-name&quot;)]
+outputs = [execute_call(c) for c in calls]
+for output in outputs:
+    print(output)
+assert [o[&quot;call_id&quot;] for o in outputs] == [c.call_id for c in calls]
+assert json.loads(outputs[0][&quot;output&quot;]) == {&quot;title&quot;: TITLES[&quot;P0&quot;]}
+assert all(&quot;error&quot; in json.loads(o[&quot;output&quot;]) for o in outputs[2:])</code></pre><div class="notebook-markdown">## 两项并行调用与离线多轮回填
+
+Responses 输入中保留模型给出的输出项，并将每项工具结果按 `call_id` 加回历史。这里用 SDK 类型模拟两轮：模型同时请求 P0、P3；应用逆序完成；下一轮结束。观察返回顺序与请求顺序可以不同，但关联键必须稳定。</div><pre aria-label="Python 代码"><code class="language-python">def replay_round_trip():
+    history = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;比较 P0 与 P3 的课程名称。&quot;}]
+    # 模拟模型 response.output：两条并发工具请求
+    requested = [sample_call(&quot;lookup_phase&quot;, &#x27;{&quot;phase&quot;:&quot;P0&quot;}&#x27;, &quot;call-a&quot;),
+                 sample_call(&quot;lookup_phase&quot;, &#x27;{&quot;phase&quot;:&quot;P3&quot;}&#x27;, &quot;call-b&quot;)]
+    history.extend(requested)
+    # 模拟应用并行执行完成顺序颠倒
+    returned = [execute_call(requested[1]), execute_call(requested[0])]
+    history.extend(returned)
+    # 模拟下一次模型 response.output 是最终文本
+    history.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;P0 是 LLM API 与工具调用基础；P3 是主流框架与 SDK。&quot;})
+    return history, requested, returned
+
+history, requested, returned = replay_round_trip()
+by_id = {item[&quot;call_id&quot;]: json.loads(item[&quot;output&quot;]) for item in returned}
+assert by_id[&quot;call-a&quot;][&quot;title&quot;] == TITLES[&quot;P0&quot;]
+assert by_id[&quot;call-b&quot;][&quot;title&quot;] == TITLES[&quot;P3&quot;]
+print(&quot;历史消息数：&quot;, len(history), &quot;结果按 ID 对应：&quot;, by_id)</code></pre><div class="notebook-markdown">## 零次调用与参数错误恢复
+
+离线回放两个边界：模型首轮直接给文本（零次工具调用）；以及参数错误收到对应错误后，下一轮改用有效输入。确认错误结果不会丢失原调用 ID。</div><pre aria-label="Python 代码"><code class="language-python">def offline_conversation(script):
+    history = []
+    for response_items in script:
+        history.extend(response_items)
+        calls = [item for item in response_items if isinstance(item, ResponseFunctionToolCall)]
+        if not calls:
+            return {&quot;status&quot;: &quot;done&quot;, &quot;history&quot;: history, &quot;tool_calls&quot;: 0}
+        history.extend(execute_call(call) for call in calls)
+    return {&quot;status&quot;: &quot;turn_limit&quot;, &quot;history&quot;: history}
+
+zero = offline_conversation([[{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;目录中有四个阶段。&quot;}]])
+assert zero[&quot;status&quot;] == &quot;done&quot; and zero[&quot;tool_calls&quot;] == 0
+bad = sample_call(&quot;lookup_phase&quot;, &#x27;{&quot;phase&quot;:42}&#x27;, &quot;call-invalid-type&quot;)
+good = sample_call(&quot;lookup_phase&quot;, &#x27;{&quot;phase&quot;:&quot;P3&quot;}&#x27;, &quot;call-retry&quot;)
+recovered = offline_conversation([[bad], [good], [{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: TITLES[&quot;P3&quot;]}]])
+outputs_by_id = {item[&quot;call_id&quot;]: json.loads(item[&quot;output&quot;]) for item in recovered[&quot;history&quot;] if isinstance(item, dict) and item.get(&quot;type&quot;) == &quot;function_call_output&quot;}
+assert &quot;call-invalid-type&quot; in outputs_by_id and &quot;error&quot; in outputs_by_id[&quot;call-invalid-type&quot;]
+assert outputs_by_id[&quot;call-retry&quot;] == {&quot;title&quot;: TITLES[&quot;P3&quot;]}
+print(&quot;零次调用:&quot;, zero[&quot;status&quot;], &quot;恢复结果:&quot;, outputs_by_id)</code></pre><div class="notebook-markdown">## 可选：真实 Responses API 循环
+
+真实 API 请求以 `RUN_LIVE=True` 显式开启，并要求 `OPENAI_API_KEY`。每轮都追加完整 `response.output`，执行每个 function call，按 `call_id` 回填；达到上限时明确停止。一次请求可能产生费用。</div><pre aria-label="Python 代码"><code class="language-python">import os
+from openai import OpenAI
+RUN_LIVE = False
+MODEL = os.getenv(&quot;OPENAI_MODEL&quot;, &quot;gpt-4.1-mini&quot;)
+
+def live_example():
+    client = OpenAI()
+    history = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;分别查 P0 和 P3，用准确名称对比两个阶段。&quot;}]
+    for turn in range(MAX_TURNS):
+        response = client.responses.create(model=MODEL, input=history, tools=[TOOL])
+        history.extend(response.output)
+        calls = [item for item in response.output if item.type == &quot;function_call&quot;]
+        print(f&quot;第 {turn + 1} 轮：{len(calls)} 条工具请求&quot;)
+        if not calls:
+            print(response.output_text)
+            return
+        for call in calls:
+            history.append(execute_call(call))
+    print(&quot;达到轮数上限，停止继续请求&quot;)
+
+if RUN_LIVE:
+    if not os.getenv(&quot;OPENAI_API_KEY&quot;):
+        raise RuntimeError(&quot;RUN_LIVE=True 需要 OPENAI_API_KEY&quot;)
+    live_example()
+else:
+    print(&quot;RUN_LIVE=False：仅完成本地模拟。&quot;)</code></pre><div class="notebook-markdown">## 练习与验收
+
+1. 增加一个查询工具（例如 `lookup_resource`），为工具名、参数类型、缺参、未知 ID 分别写一个失败输入。错误必须返回给对应 `call_id`，不能悄悄丢弃。
+2. 将同一请求改成零次调用和多次调用，指出循环如何判断模型已给最终答复、轮数上限由谁负责。
+3. 解释严格 schema 与运行时校验的边界；模型遵守 schema 也不能替代资源权限检查。
+
+**验收**：本 notebook 全部离线单元通过；输出包含 2 条成功结果及 3 条失败结果，结果 ID 与请求一一对应；能解释下一轮请求为什么要携带此前输出与工具结果。真实调用为可选，不影响离线验收。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

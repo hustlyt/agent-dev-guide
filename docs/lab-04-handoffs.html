@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交接与研究任务 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html" class="on" aria-current="page"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 04</p><header class="pagehead"><h1>交接与研究任务</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p5.html#chapter-labs">P5 · 多智能体系统</a><span>用同一组取景地材料分别生成单 Agent 与委派版报告，并比较新增证据和额外成本。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">**目标**：先用单 Agent 完成取景地调查，再把检索任务委派给子 Agent，由主 Agent 汇总。用相同问题、同一组网页快照、同一模型比较两份报告的来源支持地点数、遗漏、端到端耗时及所有 Agent 合计 token。离线模式的模型输出、耗时和 token 均为**教学模拟数据**，不能当成真实模型测量。
+
+必读：Anthropic [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)、Cognition [Don&#x27;t Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) 与 [What&#x27;s Actually Working](https://cognition.com/blog/multi-agents-working)，以及 Hugging Face [Multi-Agent Systems](https://huggingface.co/learn/agents-course/en/unit2/smolagents/multi_agent_systems)。了解 handoff 与工具式 Agent 的差别，完成下方固定快照实验。
+
+对应课程页：[P5 必读、选读与阶段目标](phase-p5.html)</div><div class="notebook-markdown">## 两种委派语义
+
+- **handoff**：当前 Agent 把控制权和当前请求交给另一个 Agent；专家接手后产出回复。保留本 notebook 的 OpenAI Agents SDK handoff 回放，观察 `handoff_output_item` 与 `last_agent`。
+- **as_tool**：主 Agent 把子 Agent 当作一个工具调用；子 Agent 返回结果给主 Agent，主 Agent 仍负责综合并给用户最终答复。它不是控制权移交。
+
+本次离线对照提供两份预置报告，可用于练习核对地点与来源；下方可选真实对照用 `asyncio.gather` 并发运行研究工具。它不能证明任意 Agent 系统都应该并行化。</div><pre aria-label="Python 代码"><code class="language-python"># 两本练习共用：保持默认离线。设置为 True 才会发起真实 API 请求。
+import os
+OPENAI_MODEL = os.getenv(&quot;OPENAI_MODEL&quot;, &quot;gpt-4.1-mini&quot;)
+RUN_LIVE = False
+
+assert isinstance(RUN_LIVE, bool), &quot;RUN_LIVE 必须是 Python 布尔值 True/False&quot;
+assert isinstance(OPENAI_MODEL, str) and OPENAI_MODEL.strip(), &quot;OPENAI_MODEL 必须是非空模型名&quot;
+print({&quot;model&quot;: OPENAI_MODEL, &quot;run_live&quot;: RUN_LIVE})</code></pre><pre aria-label="Python 代码"><code class="language-python">import importlib.util
+import os
+sdk_available = importlib.util.find_spec(&quot;agents&quot;) is not None
+key_available = bool(os.getenv(&quot;OPENAI_API_KEY&quot;))
+print({&quot;agents_sdk_installed&quot;: sdk_available, &quot;OPENAI_API_KEY_present&quot;: key_available})
+if not sdk_available:
+    print(&quot;请先安装 openai-agents；安装后重启 kernel。&quot;)</code></pre><div class="notebook-markdown">## 构造路由器和两个专家
+
+交接对象会暴露给模型作为可选路由。说明文字要能帮助模型选择专家；专家指令则约束各自的职责。构造对象不会调用 API。</div><pre aria-label="Python 代码"><code class="language-python">if sdk_available:
+    from agents import Agent
+
+    source_checker = Agent(
+        name=&quot;Source Checker&quot;,
+        handoff_description=&quot;核对研究结论是否有给定来源支持，并指出缺失证据。&quot;,
+        instructions=(
+            &quot;你负责核验证据。只使用用户提供的材料；逐条列出主张、支持材料和不确定点。&quot;
+            &quot;如果没有材料，明确说明无法核实，不要自行补来源。&quot;
+        ),
+        model=OPENAI_MODEL,
+    )
+    critic = Agent(
+        name=&quot;Critical Reviewer&quot;,
+        handoff_description=&quot;寻找结论的反例、假设、遗漏与可能的反方解释。&quot;,
+        instructions=(
+            &quot;你负责反方审查。基于用户给出的材料，列出最强反例、隐藏假设和仍待验证的问题。&quot;
+            &quot;把事实与推测分开。&quot;
+        ),
+        model=OPENAI_MODEL,
+    )
+    router = Agent(
+        name=&quot;Research Router&quot;,
+        instructions=(
+            &quot;判断请求主要需要证据核验还是反方审查，然后交给对应专家。&quot;
+            &quot;若请求同时包含两者，优先核验来源；不要假装专家之间并行协作。&quot;
+        ),
+        handoffs=[source_checker, critic],
+        model=OPENAI_MODEL,
+    )
+    assert len(router.handoffs) == 2
+    print(&quot;Router:&quot;, router.name, &quot;; specialists:&quot;, source_checker.name, &quot;and&quot;, critic.name)
+else:
+    print(&quot;SDK 未安装：配置单元仍可离线完成；安装后重跑以构造 handoff 对象。&quot;)</code></pre><div class="notebook-markdown">## 离线回放一次交接
+让测试模型固定选择来源核验员。两步模型输出是预设的，交接事件和最后接手的 Agent 由 SDK 实际执行产生。先预测事件顺序，再运行。</div><pre aria-label="Python 代码"><code class="language-python">from agents import Handoff, RunConfig, Runner
+from agents.testing import ScriptedModel, assistant_message, function_call
+
+tool_name = Handoff.default_tool_name(source_checker)
+model = ScriptedModel([
+    [function_call(tool_name, {}, call_id=&quot;route_1&quot;)],
+    [assistant_message(&quot;材料只给了一个例子，尚不足以支持普遍结论。&quot;)],
+])
+replay = await Runner.run(
+    router, &quot;材料只包含一次成功记录，可以推广到所有情况吗？&quot;,
+    run_config=RunConfig(model=model, tracing_disabled=True), max_turns=3,
+)
+print([item.type for item in replay.new_items])
+print(&quot;最终接手：&quot;, replay.last_agent.name)
+assert replay.last_agent is source_checker
+assert any(item.type == &quot;handoff_output_item&quot; for item in replay.new_items)</code></pre><div class="notebook-markdown">## 练习与验收
+
+1. 给两个专家各自补一条输入材料边界，防止它们把模型记忆当成本次研究证据。
+2. 设计两个请求：一个明显需要核验，一个明显需要找反例；预测路由器会交给谁，并写出判断依据。
+3. 再设计一个同时需要两种工作的问题。当前路由器指令规定先核验、不会并行；说明若要完成两步串联，应如何在应用逻辑中显式编排。
+
+**离线验收**：`RUN_LIVE` 类型断言通过；SDK 可用时能构造两个 Agent 和带两个 handoff 的 router；没有 API key 也能完成。**学习产出**：路由决策表（请求、预期专家、依据）和一段 handoff 与普通工具调用的区别说明。
+
+&gt; 多 Agent 是否值得，要用相同问题、模型与输入材料比较质量、遗漏、总耗时和所有 Agent 的 token 总量；多建几个 Agent 本身不算验收。</div><div class="notebook-markdown">## 可选：真实 API 路由
+
+配置好 `OPENAI_API_KEY` 后将 `RUN_LIVE=True` 并重跑配置单元。调用会产生 API 用量。输入刻意只包含自造的短材料，让专家判断其是否支持结论；这不是外部事实核验。</div><pre aria-label="Python 代码"><code class="language-python">if RUN_LIVE:
+    if not sdk_available:
+        raise RuntimeError(&quot;请先安装 openai-agents&quot;)
+    if not key_available:
+        raise RuntimeError(&quot;RUN_LIVE=True 需要先设置 OPENAI_API_KEY&quot;)
+    from agents import Runner
+    prompt = (
+        &quot;请核验这项主张是否被给定材料支持。\n&quot;
+        &quot;主张：纸质记录比电子记录更安全。\n&quot;
+        &quot;给定材料：一名受访者说他更喜欢纸质笔记。\n&quot;
+        &quot;只判断材料是否支持主张，并区分事实和推断。&quot;
+    )
+    result = await Runner.run(router, prompt, max_turns=5)
+    print(result.final_output)
+    print(&quot;Final agent:&quot;, result.last_agent.name)
+else:
+    print(&quot;RUN_LIVE=False：已跳过网络请求。&quot;)</code></pre><div class="notebook-markdown">### 复盘
+
+查看真实调用的最终 Agent 和 trace，回答：路由由谁决定？handoff 后控制权在哪里？哪些上下文会随交接传递？如果专家没有证据，系统如何避免把“不知道”包装成结论？</div><div class="notebook-markdown">## 固定取景地快照（离线实验夹具）
+
+以下是为练习构造的网页快照摘要，不是实时网页抓取。固定问题：**为一支 4 人剧组推荐适合拍摄“雨后、可步行、无需入场拍摄”的所有城市取景地点；每个地点须能从快照找到城市、步行条件和雨后氛围证据。** 每个地点标了唯一来源 ID，报告只能引用这些快照。</div><pre aria-label="Python 代码"><code class="language-python">QUESTION = &quot;推荐符合雨后氛围、可步行、无需入场拍摄的城市地点，并给出快照证据。&quot;
+SNAPSHOTS = [
+    {&quot;id&quot;:&quot;S1&quot;, &quot;place&quot;:&quot;南锣鼓巷胡同&quot;, &quot;city&quot;:&quot;北京&quot;, &quot;walk&quot;:&quot;街巷步行&quot;, &quot;mood&quot;:&quot;雨后石板路有反光&quot;, &quot;access&quot;:&quot;公共街巷；拍摄需遵守现场管理&quot;},
+    {&quot;id&quot;:&quot;S2&quot;, &quot;place&quot;:&quot;颐和园苏州街&quot;, &quot;city&quot;:&quot;北京&quot;, &quot;walk&quot;:&quot;园内步行&quot;, &quot;mood&quot;:&quot;湖面与雨雾&quot;, &quot;access&quot;:&quot;需购票入园；不符合无需入场条件&quot;},
+    {&quot;id&quot;:&quot;S3&quot;, &quot;place&quot;:&quot;武康路梧桐街区&quot;, &quot;city&quot;:&quot;上海&quot;, &quot;walk&quot;:&quot;人行道步行&quot;, &quot;mood&quot;:&quot;雨后梧桐与老建筑&quot;, &quot;access&quot;:&quot;公共道路；拍摄需遵守现场管理&quot;},
+    {&quot;id&quot;:&quot;S4&quot;, &quot;place&quot;:&quot;外滩滨江步道&quot;, &quot;city&quot;:&quot;上海&quot;, &quot;walk&quot;:&quot;滨江步道步行&quot;, &quot;mood&quot;:&quot;雨后江面与城市灯光&quot;, &quot;access&quot;:&quot;公共步道；拍摄需遵守现场管理&quot;},
+    {&quot;id&quot;:&quot;S5&quot;, &quot;place&quot;:&quot;宽窄巷子街区&quot;, &quot;city&quot;:&quot;成都&quot;, &quot;walk&quot;:&quot;街区步行&quot;, &quot;mood&quot;:&quot;雨后青砖与巷道&quot;, &quot;access&quot;:&quot;公共街区；商业院落另有入场限制&quot;},
+    {&quot;id&quot;:&quot;S6&quot;, &quot;place&quot;:&quot;锦里古街&quot;, &quot;city&quot;:&quot;成都&quot;, &quot;walk&quot;:&quot;街巷步行&quot;, &quot;mood&quot;:&quot;雨后灯笼倒影&quot;, &quot;access&quot;:&quot;公共街巷；拍摄需遵守现场管理&quot;},
+]
+ELIGIBLE = {s[&quot;place&quot;] for s in SNAPSHOTS if &quot;需购票&quot; not in s[&quot;access&quot;]}
+print(&quot;快照数:&quot;, len(SNAPSHOTS), &quot;符合快照条件的地点数:&quot;, len(ELIGIBLE))</code></pre><div class="notebook-markdown">## 离线模拟对照
+
+下面两份结果和计量值是预置教学样例，代码只计算指标，不调用模型。单 Agent 漏掉上海的外滩；委派版覆盖三个城市但也列入需购票的苏州街，体现覆盖面与筛选质量的权衡。延迟和 token 是模拟数值，真实结果请使用后面的可选实验并记录 trace 中所有 Agent 的用量。</div><pre aria-label="Python 代码"><code class="language-python">single_report = [
+    {&quot;place&quot;:&quot;南锣鼓巷胡同&quot;, &quot;source&quot;:&quot;S1&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;北京&quot;, &quot;walk&quot;:&quot;街巷步行&quot;, &quot;mood&quot;:&quot;雨后石板路有反光&quot;, &quot;access&quot;:&quot;公共街巷；拍摄需遵守现场管理&quot;}},
+    {&quot;place&quot;:&quot;武康路梧桐街区&quot;, &quot;source&quot;:&quot;S3&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;上海&quot;, &quot;walk&quot;:&quot;人行道步行&quot;, &quot;mood&quot;:&quot;雨后梧桐与老建筑&quot;, &quot;access&quot;:&quot;公共道路；拍摄需遵守现场管理&quot;}},
+    {&quot;place&quot;:&quot;宽窄巷子街区&quot;, &quot;source&quot;:&quot;S5&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;成都&quot;, &quot;walk&quot;:&quot;街区步行&quot;, &quot;mood&quot;:&quot;雨后青砖与巷道&quot;, &quot;access&quot;:&quot;公共街区；商业院落另有入场限制&quot;}},
+]
+delegated_report = [
+    {&quot;place&quot;:&quot;南锣鼓巷胡同&quot;, &quot;source&quot;:&quot;S1&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;北京&quot;, &quot;walk&quot;:&quot;街巷步行&quot;, &quot;mood&quot;:&quot;雨后石板路有反光&quot;, &quot;access&quot;:&quot;公共街巷；拍摄需遵守现场管理&quot;}},
+    {&quot;place&quot;:&quot;武康路梧桐街区&quot;, &quot;source&quot;:&quot;S3&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;上海&quot;, &quot;walk&quot;:&quot;人行道步行&quot;, &quot;mood&quot;:&quot;雨后梧桐与老建筑&quot;, &quot;access&quot;:&quot;公共道路；拍摄需遵守现场管理&quot;}},
+    {&quot;place&quot;:&quot;外滩滨江步道&quot;, &quot;source&quot;:&quot;S4&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;上海&quot;, &quot;walk&quot;:&quot;滨江步道步行&quot;, &quot;mood&quot;:&quot;雨后江面与城市灯光&quot;, &quot;access&quot;:&quot;公共步道；拍摄需遵守现场管理&quot;}},
+    {&quot;place&quot;:&quot;宽窄巷子街区&quot;, &quot;source&quot;:&quot;S5&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;成都&quot;, &quot;walk&quot;:&quot;街区步行&quot;, &quot;mood&quot;:&quot;雨后青砖与巷道&quot;, &quot;access&quot;:&quot;公共街区；商业院落另有入场限制&quot;}},
+    {&quot;place&quot;:&quot;锦里古街&quot;, &quot;source&quot;:&quot;S6&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;成都&quot;, &quot;walk&quot;:&quot;街巷步行&quot;, &quot;mood&quot;:&quot;雨后灯笼倒影&quot;, &quot;access&quot;:&quot;公共街巷；拍摄需遵守现场管理&quot;}},
+    {&quot;place&quot;:&quot;颐和园苏州街&quot;, &quot;source&quot;:&quot;S2&quot;, &quot;claims&quot;:{&quot;city&quot;:&quot;北京&quot;, &quot;walk&quot;:&quot;园内步行&quot;, &quot;mood&quot;:&quot;湖面与雨雾&quot;, &quot;access&quot;:&quot;需购票入园；不符合无需入场条件&quot;}},
+]
+SIMULATED_METRICS = {&quot;single&quot;: {&quot;latency_seconds&quot;:8.4,&quot;total_tokens&quot;:1180}, &quot;delegated&quot;: {&quot;latency_seconds&quot;:6.1,&quot;total_tokens&quot;:2140}}
+SNAPSHOT_BY_ID = {s[&quot;id&quot;]:s for s in SNAPSHOTS}
+def score(report):
+    supported, invalid, incomplete = [], [], []
+    for row in report:
+        snap = SNAPSHOT_BY_ID.get(row[&quot;source&quot;])
+        if not snap or snap[&quot;place&quot;] != row[&quot;place&quot;] or any(row[&quot;claims&quot;].get(k) != snap[k] for k in (&quot;city&quot;,&quot;walk&quot;,&quot;mood&quot;,&quot;access&quot;)):
+            incomplete.append(row[&quot;place&quot;]); continue
+        if &quot;需购票&quot; in snap[&quot;access&quot;]: invalid.append(row[&quot;place&quot;])
+        else: supported.append(row[&quot;place&quot;])
+    return {&quot;supported_places&quot;:sorted(supported), &quot;supported_count&quot;:len(supported),
+            &quot;omitted_eligible&quot;:sorted(ELIGIBLE-set(supported)), &quot;invalid_or_ineligible&quot;:sorted(invalid),
+            &quot;unsupported_or_incomplete&quot;:sorted(incomplete)}
+reports = {&quot;single&quot;:single_report,&quot;delegated&quot;:delegated_report}
+for name,report in reports.items():
+    print(&quot;\n&quot;,name,&quot;report:&quot;)
+    for row in report: print(f&quot;- {row[&#x27;place&#x27;]} [{row[&#x27;source&#x27;]}] claims={row[&#x27;claims&#x27;]}&quot;)
+    print({**score(report), **SIMULATED_METRICS[name], &quot;metrics_are_simulated&quot;:True})
+print(&quot;\n结论：委派样例覆盖 5 个合格地点，单 Agent 覆盖 3 个，但委派报告误纳入需购票地点；模拟 token 更多、延迟较低。不要把模拟延迟解释为并行提速证据。&quot;)</code></pre><div class="notebook-markdown">## 可选：OpenAI Agents SDK 真实对照
+
+已配置 `OPENAI_API_KEY` 并显式把 `RUN_LIVE=True` 后才会调用 API。将固定快照传给两种条件：一个单 Agent 直接研究；委派条件由应用使用 `asyncio.gather` 并发运行三个地区专家，再由汇总 Agent 生成报告。收集两份原始报告、所有 run 的 usage 与端到端时间；模型服务有波动，建议每种条件重复 3 次并报告中位数。快照文本、问题和 `OPENAI_MODEL` 必须保持不变。真实 token 从 SDK usage 读取，不可用时标注缺失，不以模拟数补齐。</div><pre aria-label="Python 代码"><code class="language-python">import asyncio, time, json
+from agents import Agent, Runner
+
+from pydantic import BaseModel
+
+class Evidence(BaseModel):
+    city: str
+    walk: str
+    mood: str
+    access: str
+
+class Location(BaseModel):
+    place: str
+    source: str
+    claims: Evidence
+
+class Report(BaseModel):
+    places: list[Location]
+
+def snapshot_text():
+    return &quot;\n&quot;.join(f&quot;[{s[&#x27;id&#x27;]}] {s[&#x27;place&#x27;]} | {s[&#x27;city&#x27;]} | {s[&#x27;walk&#x27;]} | {s[&#x27;mood&#x27;]} | {s[&#x27;access&#x27;]}&quot; for s in SNAPSHOTS)
+
+if RUN_LIVE:
+    if not sdk_available or not key_available:
+        raise RuntimeError(&quot;真实对照需要安装 openai-agents 并设置 OPENAI_API_KEY&quot;)
+    source_text = snapshot_text()
+    single = Agent(name=&quot;Single Researcher&quot;, output_type=Report, instructions=&quot;只根据给定快照回答，各证据字段逐字摘录。只输出 JSON 对象 {\&quot;places\&quot;:[{\&quot;place\&quot;:str,\&quot;source\&quot;:str,\&quot;claims\&quot;:{\&quot;city\&quot;:str,\&quot;walk\&quot;:str,\&quot;mood\&quot;:str,\&quot;access\&quot;:str}}]}。每项引用来源 ID；过滤需入场地点。&quot;, model=OPENAI_MODEL)
+    specialists = [Agent(name=f&quot;Researcher {city}&quot;, instructions=f&quot;只研究 {city}，只根据给定快照回答，各证据字段逐字摘录。输出 JSON 数组，元素包含 place/source/claims(city,walk,mood,access)。&quot;, model=OPENAI_MODEL) for city in [&quot;北京&quot;, &quot;上海&quot;, &quot;成都&quot;]]
+    # as_tool 的控制流定义可运行构造；并行基准则显式并发三个 specialist，以便计入各自用量。
+    as_tool_orchestrator = Agent(name=&quot;As-tool Orchestrator&quot;, instructions=&quot;调用研究工具并综合其结果。&quot;, tools=[a.as_tool(tool_name=f&quot;research_{i}&quot;, tool_description=f&quot;研究地区 {i}&quot;) for i,a in enumerate(specialists)], model=OPENAI_MODEL)
+    finalizer = Agent(name=&quot;Research Synthesizer&quot;, output_type=Report, instructions=&quot;合并子 Agent 的 JSON 结果，去重；按相同 JSON schema 输出，保留 source 与 claims。&quot;, model=OPENAI_MODEL)
+
+    def usage_fields(result):
+        usage = getattr(getattr(result, &quot;context_wrapper&quot;, None), &quot;usage&quot;, None)
+        return {&quot;input_tokens&quot;:getattr(usage,&quot;input_tokens&quot;,None), &quot;output_tokens&quot;:getattr(usage,&quot;output_tokens&quot;,None), &quot;total_tokens&quot;:getattr(usage,&quot;total_tokens&quot;,None)}
+    async def run_once(agent, prompt):
+        start=time.perf_counter(); result=await Runner.run(agent,prompt,max_turns=10)
+        output = result.final_output
+        return {&quot;text&quot;:output.model_dump_json() if isinstance(output, Report) else output,&quot;seconds&quot;:time.perf_counter()-start,**usage_fields(result)}
+    async def delegated_group():
+        # 委派条件单独计时；三个子 Agent 并发，随后计入汇总器耗时和用量。
+        t0=time.perf_counter()
+        async def research(agent, city): return await run_once(agent, f&quot;{QUESTION}\n仅输出 JSON。\n快照：\n&quot;+source_text+f&quot;\n只处理{city}。&quot;)
+        child_results=await asyncio.gather(*(research(a,city) for a,city in zip(specialists,[&quot;北京&quot;,&quot;上海&quot;,&quot;成都&quot;])))
+        synth_prompt=&quot;按 JSON schema 合并子 Agent 的 JSON 结果，不要补造信息：\n&quot;+json.dumps([r[&quot;text&quot;] for r in child_results],ensure_ascii=False)
+        synth=await run_once(finalizer,synth_prompt)
+        rows=child_results+[synth]
+        token_values=[r[&quot;total_tokens&quot;] for r in rows]
+        return {&quot;report_text&quot;:synth[&quot;text&quot;],&quot;seconds&quot;:time.perf_counter()-t0,
+                &quot;total_tokens&quot;:sum(token_values) if all(v is not None for v in token_values) else None,&quot;runs&quot;:rows}
+    async def compare_live():
+        # 顺序跑两种条件，避免彼此竞争；委派条件内部并行其三个子 Agent。
+        single_result=await run_once(single, QUESTION+&quot;\n固定网页快照：\n&quot;+source_text)
+        delegated_result=await delegated_group()
+        return {&quot;single&quot;:{&quot;report_text&quot;:single_result[&quot;text&quot;],&quot;seconds&quot;:single_result[&quot;seconds&quot;],&quot;total_tokens&quot;:single_result[&quot;total_tokens&quot;],&quot;runs&quot;:[single_result]},
+                &quot;delegated&quot;:delegated_result}
+    live=await compare_live()
+    # 与离线样例复用 score(report)；JSON 解析失败或结构不符会清晰失败，不做关键词兜底。
+    for key in [&quot;single&quot;, &quot;delegated&quot;]:
+        parsed=json.loads(live[key][&quot;report_text&quot;])
+        live[key][&quot;score&quot;]=score(parsed[&quot;places&quot;])
+        live[key][&quot;metrics_are_simulated&quot;]=False
+    print(json.dumps(live,ensure_ascii=False,indent=2))
+else:
+    print(&quot;RUN_LIVE=False：跳过 API；上面的对照结果均为明确标注的教学模拟数据。&quot;)</code></pre><div class="notebook-markdown">## 提交物与验收
+
+1. 保留两份完整报告及对照表：合格且有来源支持的地点数、遗漏地点、错误纳入、端到端耗时、所有 Agent token 合计。
+2. 用相同模型、问题、快照和输出格式比较；至少说明一个结果质量差异，并判断下次是否值得拆分。
+3. 解释 handoff 与 `as_tool` 的控制流差别：谁负责最终答复？子 Agent 返回后主 Agent 是否继续执行？
+4. 离线验收：运行模拟评分应显示 single 有 3 个合格地点并遗漏外滩/锦里，delegated 有 5 个合格地点并错误纳入颐和园；明确计量为模拟。真实实验验收：两份报告都引用快照 ID，真实耗时和 SDK 总 token 可追溯，失败或缺失用量不得用模拟数字冒充。</div><div class="notebook-markdown">## 延伸 · 同时核对表格和说明文档
+
+参照 [Building and Evaluating Data Agents](https://www.deeplearning.ai/courses/building-and-evaluating-data-agents) 的工作流和评估两节。把固定快照里的地点和步行条件拆成一张表，把入场限制保存到按 S1–S6 编号的说明文档。要求报告同时引用地点行和对应的入场说明。用同一问题比较只查表与同时查表、文档的两次运行；记录两次对 S2 的判断、工具调用顺序和遗漏证据。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

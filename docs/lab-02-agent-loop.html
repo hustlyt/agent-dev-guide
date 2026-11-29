@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手写循环 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html" class="on" aria-current="page"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 02</p><header class="pagehead"><h1>手写循环</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p1.html#chapter-labs">P1 · Agent 原理与经典范式</a><span>用同一问题比较预先规定步骤的 workflow 与根据工具结果选择下一步的 agent。</span></li><li><a href="phase-p2.html#chapter-labs">P2 · 从零手写 Agent Harness（核心阶段）</a><span>继续使用手写循环，分别记录拒绝操作前后的状态，以及子任务收到的输入和返回结果。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">本 notebook 分成两个阶段。P1 比较固定 workflow、ReAct 和 Plan-and-Solve；P2 将相同的工具循环加上权限门、失败记录和子代理。预计 60–90 分钟。所有模型行为由脚本回放，不需要 API Key。
+
+## 配读
+
+- [ReAct 论文](https://arxiv.org/abs/2210.03629)：关注 Thought / Action / Observation 如何交替，以及观察信息怎样改变下一步。
+- [Plan-and-Solve Prompting](https://arxiv.org/abs/2305.04091)：区分先拆解任务和逐项执行。
+- [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents)：读工具描述、输入设计与错误返回部分。
+- [learn-claude-code s01](https://github.com/shareAI-lab/learn-claude-code/tree/main/s01_agent_loop)、[s03 permission](https://github.com/shareAI-lab/learn-claude-code/tree/main/s03_permission)、[s06 subagent](https://github.com/shareAI-lab/learn-claude-code/tree/main/s06_subagent)：观察 loop、授权点、委派消息和返回结果。
+
+阅读时记录：下一动作由谁选？工具错误如何进入上下文？什么操作会改变外部状态？
+
+对应课程页：[P1 必读、选读与阶段目标](phase-p1.html) · [P2 必读、选读与阶段目标](phase-p2.html)</div><div class="notebook-markdown">## P1 · 同一任务的三种控制流
+
+任务输入固定为：“找出 P2 阶段的名称，并说明需要用户批准的危险操作。”本地提供三个工具：阶段查询、权限规则查询、证据来源查询。先预测每种模式的步骤数和分支位置。Workflow 顺序固定；ReAct 每次根据 observation 选下一动作；Plan-and-Solve 先列计划再逐项执行。</div><pre aria-label="Python 代码"><code class="language-python">import json
+DATA = {&quot;phase:P2&quot;: &quot;从零手写 Agent Harness（核心阶段）&quot;,
+        &quot;rule:dangerous&quot;: &quot;危险写操作必须先请求用户批准；拒绝时状态不变。&quot;,
+        &quot;source:rule&quot;: &quot;security.md §2&quot;}
+def lookup_phase(key): return DATA.get(&quot;phase:&quot; + key, {&quot;error&quot;: &quot;阶段不存在&quot;})
+def lookup_rule(key): return DATA.get(&quot;rule:&quot; + key, {&quot;error&quot;: &quot;规则不存在&quot;})
+def lookup_source(key): return DATA.get(&quot;source:&quot; + key, {&quot;error&quot;: &quot;来源不存在&quot;})
+TOOLS = {&quot;lookup_phase&quot;: lookup_phase, &quot;lookup_rule&quot;: lookup_rule, &quot;lookup_source&quot;: lookup_source}
+def workflow():
+    # 固定顺序执行；即使阶段查询失败也会继续查规则与来源
+    return [TOOLS[&quot;lookup_phase&quot;](&quot;P2&quot;), TOOLS[&quot;lookup_rule&quot;](&quot;dangerous&quot;), TOOLS[&quot;lookup_source&quot;](&quot;rule&quot;)]
+
+def react_policy(trace):
+    # 策略确实读取最后一次 observation；首次故意查错阶段，看到错误后纠正。
+    if not trace: return (&quot;lookup_phase&quot;, &quot;P9&quot;)
+    last = trace[-1][&quot;observation&quot;]
+    if isinstance(last, dict) and &quot;error&quot; in last: return (&quot;lookup_phase&quot;, &quot;P2&quot;)
+    if trace[-1][&quot;tool&quot;] == &quot;lookup_phase&quot;: return (&quot;lookup_rule&quot;, &quot;dangerous&quot;)
+    if trace[-1][&quot;tool&quot;] == &quot;lookup_rule&quot;: return (&quot;lookup_source&quot;, &quot;rule&quot;)
+    return (&quot;finish&quot;, &quot;已查到阶段、规则及来源&quot;)
+
+def run_react(max_steps=5):
+    trace = []
+    for step in range(max_steps):
+        tool, arg = react_policy(trace)
+        if tool == &quot;finish&quot;: return {&quot;status&quot;: &quot;done&quot;, &quot;answer&quot;: arg, &quot;trace&quot;: trace}
+        observation = TOOLS[tool](arg)
+        trace.append({&quot;step&quot;: step + 1, &quot;tool&quot;: tool, &quot;input&quot;: arg, &quot;observation&quot;: observation})
+    return {&quot;status&quot;: &quot;step_limit&quot;, &quot;trace&quot;: trace}
+def plan_and_solve():
+    plan = [(&quot;lookup_phase&quot;, &quot;P2&quot;), (&quot;lookup_rule&quot;, &quot;dangerous&quot;), (&quot;lookup_source&quot;, &quot;rule&quot;)]
+    return {&quot;plan&quot;: plan, &quot;observations&quot;: [TOOLS[name](arg) for name, arg in plan]}
+react = run_react()
+print(&quot;Workflow:&quot;, workflow())
+print(&quot;ReAct trace:&quot;, react)
+print(&quot;Plan-and-Solve:&quot;, plan_and_solve())
+assert react[&quot;status&quot;] == &quot;done&quot; and react[&quot;trace&quot;][0][&quot;observation&quot;][&quot;error&quot;] == &quot;阶段不存在&quot;
+assert react[&quot;trace&quot;][1][&quot;observation&quot;] == DATA[&quot;phase:P2&quot;]
+
+# Reflection：先按草稿与证据核对，发现缺少来源后修订，而非重复生成同一答案。
+def reflect_and_revise(draft, required, evidence):
+    missing = [item for item in required if item not in draft]
+    revised = draft + &quot;；来源：&quot; + evidence if missing else draft
+    return {&quot;missing&quot;: missing, &quot;revised&quot;: revised}
+reflection = reflect_and_revise(&quot;P2 是从零手写 Agent Harness；危险写入需用户批准。&quot;,
+                                [&quot;security.md §2&quot;], DATA[&quot;source:rule&quot;])
+print(&quot;Reflection:&quot;, reflection)
+assert reflection[&quot;missing&quot;] == [&quot;security.md §2&quot;] and &quot;来源：security.md §2&quot; in reflection[&quot;revised&quot;]</code></pre><div class="notebook-markdown">**观察问题**：Workflow 的第一项若查不到，仍会继续后两项吗？ReAct 哪个 observation 触发了重试？Plan-and-Solve 的计划若错了，当前实现会不会自行修订？Reflection 检查的具体缺口是什么？分别指出错误恢复和成本上限需要写在哪。</div><div class="notebook-markdown">## P2 · 工具输入、危险动作与权限门
+
+接下来复用任务输入：检查 `notes.txt` 当前内容，提出追加 `Reviewed: ready`；只有获准后才能写入。应用侧工具先检查路径，再检查授权。模型提出动作不等于同意执行。拒绝路径要验证文件状态未改变。</div><pre aria-label="Python 代码"><code class="language-python">from pathlib import PurePosixPath
+
+workspace = {&quot;notes.txt&quot;: &quot;Initial note\n&quot;}
+def read_note(path):
+    if PurePosixPath(path).name != path or path not in workspace:
+        return {&quot;ok&quot;: False, &quot;error&quot;: &quot;只允许读取工作区根目录中已存在的文件&quot;}
+    return {&quot;ok&quot;: True, &quot;content&quot;: workspace[path]}
+def propose_append(path, text, approved=False):
+    if PurePosixPath(path).name != path or path not in workspace:
+        return {&quot;ok&quot;: False, &quot;error&quot;: &quot;路径不在允许范围&quot;}
+    if not approved:
+        return {&quot;ok&quot;: False, &quot;status&quot;: &quot;denied&quot;, &quot;error&quot;: &quot;用户未批准，未执行写入&quot;}
+    workspace[path] += text
+    return {&quot;ok&quot;: True, &quot;status&quot;: &quot;written&quot;}
+original = workspace[&quot;notes.txt&quot;]
+read_result = read_note(&quot;notes.txt&quot;)
+write_result = propose_append(&quot;notes.txt&quot;, &quot;Reviewed: ready\n&quot;, approved=False)
+assert read_result[&quot;ok&quot;] and write_result[&quot;status&quot;] == &quot;denied&quot;
+assert workspace[&quot;notes.txt&quot;] == original
+print(read_result, write_result, &quot;最终文件:&quot;, repr(workspace[&quot;notes.txt&quot;]))</code></pre><div class="notebook-markdown">### 分步实操与失败边界
+
+1. 先运行只读工具，确认观察值是 `Initial note`。
+2. 运行未批准写入，核对拒绝错误回到轨迹，且文件逐字不变。
+3. 用 `../notes.txt` 试探路径边界；解释为什么只检查批准状态不够。
+4. 将 `approved=True` 仅作为模拟“用户已明确批准”的输入，再比较状态变化。生产系统必须由可信 UI/审批通道提供授权，不能让模型自己传入 `True`。
+
+失败模式：路径越界、文件不存在、审批拒绝、工具返回错误、模型重复写入。分别标注哪些由工具验证，哪些要由循环做停止/重试限制。</div><div class="notebook-markdown">## P2 · 子代理委派与可见上下文
+
+主代理把“找出安全规则所在资料并报告证据”委派给只读子代理。子代理仅收到明确任务与允许读取的资料快照，返回带来源 ID 的摘要。子代理不继承未声明的权限；其输出仍是待核验数据。</div><pre aria-label="Python 代码"><code class="language-python">SUBAGENT_SOURCES = {&quot;security.md&quot;: &quot;危险写操作必须先请求用户批准；拒绝后状态不变。&quot;}
+def run_subagent(task, allowed_sources):
+    # 可审计边界：输入任务、读取范围、实际读取、返回内容
+    read = {name: SUBAGENT_SOURCES[name] for name in allowed_sources if name in SUBAGENT_SOURCES}
+    answer = next((text for text in read.values() if &quot;批准&quot; in text), &quot;未找到证据&quot;)
+    return {&quot;task&quot;: task, &quot;allowed_sources&quot;: list(allowed_sources),
+            &quot;read&quot;: read, &quot;return_to_parent&quot;: {&quot;answer&quot;: answer, &quot;source&quot;: &quot;security.md&quot; if read else None}}
+delegation = run_subagent(&quot;查找危险写操作的批准规则并引用来源&quot;, [&quot;security.md&quot;])
+print(json.dumps(delegation, ensure_ascii=False, indent=2))
+assert delegation[&quot;return_to_parent&quot;][&quot;source&quot;] == &quot;security.md&quot;
+assert run_subagent(&quot;找任意文件&quot;, [&quot;secret.txt&quot;])[&quot;return_to_parent&quot;][&quot;source&quot;] is None</code></pre><div class="notebook-markdown">**子代理观察问题**：子代理收到的第一条任务是什么？哪些资料被允许读取？返回是否带来源？主代理怎样验证？如果子代理尝试写文件或请求未授权资料，拒绝点应放在哪一层？委派提高并行/隔离能力，但增加调用成本、上下文边界和结果校验责任。
+
+P2 后续还可扩展到 CLI/shell 工具、hooks、后台任务和更完整的上下文管理；本 notebook 不执行真实 shell 命令，也不实现完整 coding-agent CLI。下面的最小压缩仅演示上下文预算思路。</div><div class="notebook-markdown">## 最小上下文压缩
+
+长 trace 会占用后续模型输入预算。压缩时保留任务目标、关键事实和未完成项，移除重复的低价值细节；不能把猜测变成事实。</div><pre aria-label="Python 代码"><code class="language-python">def compact_context(goal, facts, pending, max_chars=90):
+    # 结构化摘要：优先保留目标、事实和待办；超预算则拒绝静默截断
+    summary = {&quot;goal&quot;: goal, &quot;facts&quot;: facts, &quot;pending&quot;: pending}
+    encoded = json.dumps(summary, ensure_ascii=False)
+    if len(encoded) &gt; max_chars:
+        raise ValueError(&quot;摘要超过预算：请合并事实或提高预算，不能静默丢信息&quot;)
+    return summary
+
+short = compact_context(&quot;查 P2 安全规则&quot;, [&quot;拒绝写入不改变文件&quot;], [&quot;引用来源&quot;], max_chars=120)
+assert short[&quot;goal&quot;] and short[&quot;pending&quot;] == [&quot;引用来源&quot;]
+try:
+    compact_context(&quot;查规则&quot;, [&quot;事实&quot;] * 10, [&quot;来源&quot;], max_chars=30)
+except ValueError as exc:
+    print(exc)
+else:
+    raise AssertionError(&quot;超预算摘要必须显式失败&quot;)
+print(&quot;压缩摘要:&quot;, short)</code></pre><div class="notebook-markdown">## 有界循环、错误轨迹与修复练习
+
+下面将工具错误写入 trace。遇到无效工具只返回观察结果，不执行副作用；循环在达到步数上限时停止。</div><pre aria-label="Python 代码"><code class="language-python">def run_loop(decide, tools, max_steps=4):
+    trace = []
+    for step in range(max_steps):
+        action, value = decide(trace)
+        if action == &quot;finish&quot;:
+            return {&quot;status&quot;: &quot;done&quot;, &quot;answer&quot;: value, &quot;trace&quot;: trace}
+        observation = tools[action](value) if action in tools else {&quot;error&quot;: &quot;未注册工具&quot;}
+        trace.append({&quot;step&quot;: step + 1, &quot;action&quot;: action, &quot;input&quot;: value, &quot;observation&quot;: observation})
+    return {&quot;status&quot;: &quot;step_limit&quot;, &quot;trace&quot;: trace}
+tools = {&quot;lookup&quot;: lambda key: lookup(key)}
+stuck = run_loop(lambda trace: (&quot;missing&quot;, &quot;P2&quot;), tools, max_steps=3)
+assert stuck[&quot;status&quot;] == &quot;step_limit&quot; and len(stuck[&quot;trace&quot;]) == 3
+for row in stuck[&quot;trace&quot;]: print(row)</code></pre><div class="notebook-markdown">### 练习与验收
+
+实现一个策略：先错误调用 `missing`，看到错误后改用 `lookup` 查 `phase:P2`，最后回答。再将 `max_steps` 从 3 改为 2。解释为什么工具已经给出数据但 Agent 仍可能没有机会结束。
+
+**P1 验收**：对比表写出三种控制流的决策位置、错误恢复方式、适用任务。
+
+**P2 验收**：留下拒绝写入前后的状态对照；路径越界被拒；trace 中有错误和停止原因；子代理记录 task、allowlist、读取证据和返回来源；完成一次修复错误后成功的循环。提交一段 5–8 句说明权限由谁授予、哪些上下文被委派、子代理结果怎样核验。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

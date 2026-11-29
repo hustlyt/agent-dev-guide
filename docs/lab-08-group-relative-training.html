@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFT 与组内相对奖励 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html" class="on" aria-current="page"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 08</p><header class="pagehead"><h1>SFT 与组内相对奖励</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p8.html#chapter-labs">P8 · 进阶：Agentic RL 与前沿（选修）</a><span class="tag">选做</span><span>在二动作策略上进行小规模训练，用三个随机种子与常数奖励对照并解释结果。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">P0 关心模型选的工具能否执行；P8 进一步问：能否从执行结果产生奖励，改变下一次选工具的概率？先用示范做监督微调（SFT），再让同一策略对同一请求采样多次，用组内相对奖励更新它。
+
+**配读顺序**　从 [P8 课程页](phase-p8.html) 的 Hello-Agents 第 11 章找出 SFT 与 GRPO 各自需要的数据。再读 [DeepSeekMath §4](https://arxiv.org/html/2402.03300)，在公式中标出旧策略、概率比、裁剪区间与参考策略。最后看 [Agent Lightning](https://github.com/microsoft/agent-lightning)，思考一次工具执行如何变成训练样本。
+
+**实验规模**　两个请求类型、两个候选工具、一次动作、CPU 上的两个可训练参数。我们实现组内标准化、旧策略概率比、裁剪与参考策略正则；KL 项对两个动作直接求和。这里复现论文中的更新机制，论文中的语言模型、数学数据集和成绩仍是独立的复现实验。</div><pre aria-label="Python 代码"><code class="language-python">import math
+import random
+from statistics import mean, pstdev
+
+tools = (&quot;lookup&quot;, &quot;calculate&quot;)
+# 请求类型来自应用分类器；实验只训练分类完成后的工具选择。
+questions = [(&quot;课程&quot;, &quot;P0 学什么？&quot;, 0), (&quot;算术&quot;, &quot;17 加 25 是多少？&quot;, 1)]
+held_out = [(&quot;课程&quot;, &quot;P3 的主题？&quot;, 0), (&quot;算术&quot;, &quot;3 乘 8 是多少？&quot;, 1)]
+
+def probability(logit):
+    &quot;&quot;&quot;选择 calculate 的概率，lookup 的概率是 1-p。&quot;&quot;&quot;
+    return 1 / (1 + math.exp(-logit))
+
+def success(policy, prompts):
+    return mean(probability(policy[kind]) if target else 1 - probability(policy[kind])
+                for kind, _, target in prompts)
+
+def sft():
+    policy = {&quot;课程&quot;: 0.0, &quot;算术&quot;: 0.0}
+    for kind, _, label in questions:
+        policy[kind] += 0.5 * (label - probability(policy[kind]))
+    return policy
+
+reference = sft()
+print(&quot;随机初始化、一次 SFT 后的期望命中率：&quot;, 0.5, round(success(reference, held_out), 3))</code></pre><div class="notebook-markdown">## 1 · 将一次执行变成奖励
+对“17 加 25”而言，calculate 命中目标得到 1，lookup 得到 0。本实验用已标注的正确工具给分。下面四次采样只有一个正确动作，猜猜哪条轨迹得到最大的相对优势。如果四条全对，它们还提供区分动作的信号吗？</div><pre aria-label="Python 代码"><code class="language-python">def advantages(rewards):
+    spread = pstdev(rewards)
+    return [(r - mean(rewards)) / spread if spread else 0.0 for r in rewards]
+
+group = [0, 0, 1, 0]
+print(list(zip(group, advantages(group))))
+assert abs(sum(advantages(group))) &lt; 1e-10
+assert advantages([1, 1, 1, 1]) == [0.0] * 4</code></pre><div class="notebook-markdown">## 2 · 固定采样时的旧策略，再更新当前策略
+每个请求采八个动作。采样后固定旧概率，多走三步梯度更新，使同一批数据也能观察到裁剪。正优势动作的概率比高于上限、或负优势动作低于下限时，目标进入平坦段，该项梯度为零。KL 正则始终参照 SFT 快照。</div><pre aria-label="Python 代码"><code class="language-python">def train(seed, constant_reward=False, reward_fn=None):
+    rng = random.Random(seed)
+    policy = reference.copy()
+    clipped = 0
+    for epoch in range(25):
+        for kind, _, target in questions:
+            old = probability(policy[kind])
+            actions = [int(rng.random() &lt; old) for _ in range(8)]
+            if reward_fn is not None:
+                rewards = [reward_fn(a, target) for a in actions]
+            else:
+                rewards = [1 if constant_reward else int(a == target) for a in actions]
+            adv = advantages(rewards)
+            for _ in range(3):
+                p = probability(policy[kind])
+                gradient = 0.0
+                for action, advantage in zip(actions, adv):
+                    ratio = p / old if action else (1 - p) / (1 - old)
+                    if (advantage &gt; 0 and ratio &gt; 1.2) or (advantage &lt; 0 and ratio &lt; 0.8):
+                        clipped += 1
+                        continue
+                    gradient += ratio * advantage * (action - p) / len(actions)
+                # Bernoulli KL(current || reference) 对 logit 的导数
+                kl_gradient = p * (1 - p) * (policy[kind] - reference[kind])
+                policy[kind] += 0.5 * (gradient - 0.04 * kl_gradient)
+    return policy, clipped</code></pre><div class="notebook-markdown">## 3 · 做一组消融实验
+固定初始化、随机种子、请求和更新次数，仅把奖励替换为常数。表中分数是策略按概率采样时选中正确工具的理论概率，避免两个测试样本都猜对时误读为 100% 稳定。留出的两道题使用已知类型；这些数据无法测试自然语言分类能力。</div><pre aria-label="Python 代码"><code class="language-python">for seed in (7, 19, 31):
+    learned, clipped = train(seed)
+    control, _ = train(seed, constant_reward=True)
+    before = success(reference, held_out)
+    after = success(learned, held_out)
+    print(f&quot;种子 {seed} | SFT {before:.3f} | 组内训练 {after:.3f} | 常数奖励 {success(control, held_out):.3f} | 裁剪 {clipped} 次&quot;)
+    assert after &gt; before
+    assert control == reference</code></pre><div class="notebook-markdown">**独立练习**　把组大小依次设为 1、4、16。固定三个种子，记录期望命中率、裁剪次数和总采样量。解释组大小为 1 时为什么没有策略改进。再把所有算术题的标注改成 lookup，比较训练奖励与原始留出题表现。
+
+**阶段交付**　写一页实验记录，列出研究问题、训练数据、奖励、对照组、种子、结果和局限。进一步复现论文小规模实验时，用真实 tokenizer 和可训练模型替换二动作策略，将一次工具调用的输出纳入轨迹，另设题目级留出集。保留原始结果，再讨论改动是否改善了泛化。</div><div class="notebook-markdown">## 延伸 · 奖励上涨，为什么任务表现反而下降？
+
+配读 [DeepLearning.AI 的 GRPO 短课](https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo) 中的奖励设计、奖励漏洞和损失计算。假设评审器把“调用计算工具”当成任务成功：无论是算术还是课程查询，调用 calculate 都得 1 分。仍然使用同一批题和同一随机种子，分别记录代理奖励与原题的期望命中率。运行前先预测哪类用户请求会受损。</div><pre aria-label="Python 代码"><code class="language-python">proxy_policy, _ = train(7, reward_fn=lambda action, target: int(action == 1))
+
+def proxy_score(policy):
+    return mean(probability(policy[kind]) for kind, _, _ in held_out)
+
+for label, policy in [(&quot;SFT&quot;, reference), (&quot;优化代理奖励后&quot;, proxy_policy)]:
+    print(label, &quot;代理奖励&quot;, round(proxy_score(policy), 3),
+          &quot;原题命中率&quot;, round(success(policy, held_out), 3))
+assert proxy_score(proxy_policy) &gt; proxy_score(reference)
+assert success(proxy_policy, held_out) &lt; success(reference, held_out)</code></pre></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

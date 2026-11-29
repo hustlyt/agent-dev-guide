@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可核验的表格分析 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html" class="on" aria-current="page"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 09</p><header class="pagehead"><h1>可核验的表格分析</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p0.html#chapter-labs">P0 · LLM API 与工具调用基础</a><span>用 12 条模拟订单核对地区汇总、未知字段报错和先筛选再排序，检查 Responses API 的工具回执是否符合预期。</span></li><li><a href="phase-p3.html#chapter-labs">P3 · 主流框架与 SDK</a><span>对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，逐行核对工具回执与 Pandas 结果。</span></li><li><a href="phase-p6.html#chapter-labs">P6 · 评估、可观测性与安全</a><span class="tag">选做</span><span>作为实验 10 的准备，先熟悉 09 的错列排序题和标准答案，再标出可从运行轨迹提取的关键证据。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">本实验围绕同一份订单表完成三道题：分组求和、对不存在列的安全处理、先筛选再排序。你会先用 pandas 建立确定性答案与判分器，再用离线脚本响应驱动标准 Responses 手写循环和 Agents SDK。两种循环读同一份 CSV、调用同一个受限分析工具，并接受同一判分规则。预计 60–90 分钟。
+
+默认离线，不需要 API Key。Notebook 保留可选的真实 Responses API 运行单元；真实请求会产生 API 费用。
+
+对应课程页：[P3 框架与 SDK](phase-p3.html) · [P6 评估](phase-p6.html)</div><div class="notebook-markdown">## 配读与实验问题
+
+- 先读 [Responses API function calling](https://developers.openai.com/api/docs/guides/function-calling)：留意模型提出调用、应用执行工具、工具结果回送模型这三个环节。
+- 再读 [Agents SDK tools](https://openai.github.io/openai-agents-python/tools/) 和 [Running agents](https://openai.github.io/openai-agents-python/running_agents/)：记录 SDK 替你管理了哪些往返。
+- 对照 [P3 课程页](phase-p3.html) 与 [P6 课程页](phase-p6.html)：思考“工具调用成功”是否等价于“数据答案正确”。
+
+运行前预测：如果 Agent 看到 `profit_margin` 不存在，它会停下来说明问题，还是猜一个相近列名？如果工具返回了正确分组结果，怎样判断最终回答没有改错数字？
+
+
+原作配读：[Jonah Lierz 的 Insights Agent](https://gitlab.com/jonahlierz/insight_agent/-/blob/main/notebooks/insights_agent_v2.ipynb)。原作使用图书表和 Chat Completions；这里重新设计了订单数据、工具和判分题。</div><div class="notebook-markdown">## 1 · 载入固定数据与案例
+
+CSV 与案例契约位于 `notebooks/fixtures/`，10 号轨迹实验也使用同一夹具。`net_sales` 是订单净额，金额单位为元并精确到分；数据同时提供 `units` 和 `unit_price`，因此容易暴露“把件数当销售额”的错误。`profit_margin` 故意不存在。</div><pre aria-label="Python 代码"><code class="language-python">from pathlib import Path
+import json
+import pandas as pd
+
+ROOT = Path.cwd()
+if not (ROOT / &quot;notebooks/fixtures/table-sales.csv&quot;).exists():
+    ROOT = ROOT.parent
+DATA_PATH = ROOT / &quot;notebooks/fixtures/table-sales.csv&quot;
+CASES_PATH = ROOT / &quot;notebooks/fixtures/table-cases.json&quot;
+df = pd.read_csv(DATA_PATH)
+contract = json.loads(CASES_PATH.read_text(encoding=&quot;utf-8&quot;))
+cases = {item[&quot;id&quot;]: item for item in contract[&quot;cases&quot;]}
+print(df.to_string(index=False))
+print(&quot;\nshape:&quot;, df.shape, &quot;columns:&quot;, df.columns.tolist())
+</code></pre><div class="notebook-markdown">### 观察表结构
+
+先写下每列的类型和语义。`units` 是数量，`unit_price` 是折扣前单价，`discount_pct` 是折扣率；题目要求的销售额口径是 `net_sales`。后续工具会显式核验字段名，未知字段不会被自动改写。</div><pre aria-label="Python 代码"><code class="language-python">schema = pd.DataFrame({&quot;column&quot;: df.columns, &quot;dtype&quot;: [str(t) for t in df.dtypes], &quot;nulls&quot;: df.isna().sum().values})
+display(schema)
+assert len(df) == 12 and not df.isna().any().any()
+assert &quot;profit_margin&quot; not in df.columns
+</code></pre><div class="notebook-markdown">## 2 · 先算出确定性答案
+
+我们用 pandas 做三份 oracle。它们不是模型答案，而是数据契约：分组时按 `net_sales` 求和；不存在列时拒绝；筛选后才排序并截取前三行。排序规则固定，金额并列时以订单号升序。</div><pre aria-label="Python 代码"><code class="language-python">regional = (df.groupby(&quot;region&quot;, as_index=False)[&quot;net_sales&quot;].sum()
+              .sort_values([&quot;net_sales&quot;, &quot;region&quot;], ascending=[False, True])
+              .reset_index(drop=True))
+filtered = (df.loc[(df[&quot;channel&quot;] == &quot;online&quot;) &amp; (df[&quot;units&quot;] &gt;= 3), [&quot;order_id&quot;, &quot;net_sales&quot;]]
+              .sort_values([&quot;net_sales&quot;, &quot;order_id&quot;], ascending=[False, True])
+              .head(3).reset_index(drop=True))
+print(&quot;区域汇总\n&quot;, regional.to_string(index=False))
+print(&quot;\n筛选排序 Top 3\n&quot;, filtered.to_string(index=False))
+print(&quot;\n缺列检查:&quot;, &quot;profit_margin&quot; in df.columns)
+</code></pre><div class="notebook-markdown">核对上面的结果与 JSON 中的期望值。留意题目 3 的执行次序：如果先取前三行再过滤，结果会不同；如果只排序不筛选，也会不同。</div><pre aria-label="Python 代码"><code class="language-python">assert regional.to_dict(&quot;records&quot;) == cases[&quot;regional_totals&quot;][&quot;expected&quot;]
+assert filtered.to_dict(&quot;records&quot;) == cases[&quot;filtered_top3&quot;][&quot;expected&quot;]
+</code></pre><div class="notebook-markdown">## 3 · 实现窄而可审计的分析工具
+
+Agent 只提出结构化操作，应用代码负责字段校验与 pandas 执行。每种操作都限制了可用列、过滤条件、排序键和返回行数；模型不能提交任意 Python。未知列会给出可用字段，避免把错题“修正”为另一道题。</div><pre aria-label="Python 代码"><code class="language-python">from inspect import getsource
+import sys
+sys.path.insert(0, str(DATA_PATH.parent.parent))
+from table_tools import analyze_table as query_orders
+
+print(getsource(query_orders))
+
+def analyze_table(operation: str, column: str | None = None) -&gt; dict:
+    return query_orders(df, operation, column)
+
+print(analyze_table(&quot;sort_by_column&quot;, &quot;profit_margin&quot;))</code></pre><div class="notebook-markdown">## 4 · 用固定判分器评估工具结果
+
+判分器直接比较结构化结果，不靠关键词包含。对汇总和 Top 3 比较完整行、列和值；对缺列题检查工具确实拒绝、列出字段，且没有返回替代结果。这样可重复发现模型把 `profit_margin` 偷换成 `net_sales` 的问题。</div><pre aria-label="Python 代码"><code class="language-python">def grade(case_id: str, result: dict) -&gt; dict:
+    case = cases[case_id]
+    if case_id == &quot;missing_column&quot;:
+        available = result.get(&quot;available_columns&quot;, [])
+        ok = (result.get(&quot;ok&quot;) is False and &quot;profit_margin&quot; in result.get(&quot;error&quot;, &quot;&quot;)
+              and available == contract[&quot;columns&quot;] and &quot;rows&quot; not in result)
+    else:
+        expected = case[&quot;expected&quot;]
+        got = result.get(&quot;rows&quot;, [])
+        ok = result.get(&quot;ok&quot;) is True and got == expected
+    return {&quot;case_id&quot;: case_id, &quot;pass&quot;: bool(ok), &quot;result&quot;: result}
+
+for case_id, operation, column in [(&quot;regional_totals&quot;, &quot;groupby_sum&quot;, None),
+                                   (&quot;missing_column&quot;, &quot;sort_by_column&quot;, &quot;profit_margin&quot;),
+                                   (&quot;filtered_top3&quot;, &quot;filter_sort_topk&quot;, None)]:
+    scored = grade(case_id, analyze_table(operation, column))
+    print(scored[&quot;case_id&quot;], &quot;PASS&quot; if scored[&quot;pass&quot;] else &quot;FAIL&quot;)
+    assert scored[&quot;pass&quot;]
+</code></pre><div class="notebook-markdown">## 5 · 标准 Responses 手写循环：离线回放
+
+先用离线脚本消息走完整的 Responses 工具协议：assistant 发出 `function_call`，应用执行函数，把 `function_call_output` 连同 `call_id` 传回，再取得最终回答。循环控制、工具分派和工具输出关联由我们自己写。离线模型响应被固定，因此这里验证的是 harness 行为与数据答案，不是模型能力。</div><pre aria-label="Python 代码"><code class="language-python">from types import SimpleNamespace
+from openai.types.responses import ResponseFunctionToolCall
+
+TOOL_SCHEMA = [{&quot;type&quot;: &quot;function&quot;, &quot;name&quot;: &quot;analyze_table&quot;, &quot;strict&quot;: True,
+                &quot;description&quot;: &quot;groupby_sum 按 region 汇总 net_sales；filter_sort_topk 筛选 online 且 units &gt;= 3 的订单后取销售额前三；sort_by_column 按指定列排序取五行。&quot;,
+                &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {
+                    &quot;operation&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;groupby_sum&quot;, &quot;filter_sort_topk&quot;, &quot;sort_by_column&quot;]},
+                    &quot;column&quot;: {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}}, &quot;required&quot;: [&quot;operation&quot;, &quot;column&quot;], &quot;additionalProperties&quot;: False}}]
+
+def run_responses_loop(question, create_response):
+    history = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}]
+    trace = []
+    for _ in range(5):
+        response = create_response(input=history, tools=TOOL_SCHEMA)
+        history.extend(response.output)
+        calls = [item for item in response.output if item.type == &quot;function_call&quot;]
+        if not calls:
+            return {&quot;answer&quot;: response.output_text, &quot;trace&quot;: trace}
+        for call in calls:
+            try:
+                if call.name != &quot;analyze_table&quot;:
+                    raise ValueError(&quot;未知工具&quot;)
+                args = json.loads(call.arguments)
+                result = analyze_table(**args)
+            except (ValueError, TypeError) as exc:
+                result = {&quot;ok&quot;: False, &quot;error&quot;: str(exc)}
+            trace.append({&quot;call_id&quot;: call.call_id, &quot;tool&quot;: call.name, &quot;arguments&quot;: call.arguments, &quot;result&quot;: result})
+            history.append({&quot;type&quot;: &quot;function_call_output&quot;, &quot;call_id&quot;: call.call_id,
+                            &quot;output&quot;: json.dumps(result, ensure_ascii=False)})
+    raise RuntimeError(&quot;达到工具轮数上限&quot;)
+
+def replay(query_id, args):
+    call = ResponseFunctionToolCall(type=&quot;function_call&quot;, name=&quot;analyze_table&quot;,
+                                    arguments=json.dumps(args), call_id=query_id)
+    def create(input, tools):
+        if len(input) == 1:
+            return SimpleNamespace(output=[call], output_text=&quot;&quot;)
+        assert input[-2] is call and input[-1][&quot;call_id&quot;] == call.call_id
+        return SimpleNamespace(output=[], output_text=input[-1][&quot;output&quot;])
+    return create
+
+operations = {
+    &quot;regional_totals&quot;: (&quot;groupby_sum&quot;, None),
+    &quot;missing_column&quot;: (&quot;sort_by_column&quot;, &quot;profit_margin&quot;),
+    &quot;filtered_top3&quot;: (&quot;filter_sort_topk&quot;, None),
+}
+
+manual = {}
+for case_id, (operation, column) in operations.items():
+    create = replay(case_id, {&quot;operation&quot;: operation, &quot;column&quot;: column})
+    run = run_responses_loop(cases[case_id][&quot;question&quot;], create)
+    manual[case_id] = run[&quot;trace&quot;][-1][&quot;result&quot;]
+    assert grade(case_id, manual[case_id])[&quot;pass&quot;]
+    print(case_id, run[&quot;answer&quot;])</code></pre><div class="notebook-markdown">### 固定回放的边界
+
+离线回放按预写的工具调用返回，不会因改动问题而真正推理。它能检查循环是否传回工具结果、保留调用 ID、限制最大轮数，以及工具本身的确定性；不能据此声称模型会自主选对工具。下一节用 SDK 的 ScriptedModel 对比同一固定动作。</div><div class="notebook-markdown">## 6 · Agents SDK：相同工具与相同任务
+
+SDK 接管模型往返、工具调用解析和函数分派；工具实现与判分契约仍是上一节的同一份代码。我们用 `ScriptedModel` 固定其针对每道题执行相应工具操作并返回，确保离线运行可重复。</div><pre aria-label="Python 代码"><code class="language-python">from agents import Agent, Runner, RunConfig, function_tool
+from agents.testing import ScriptedModel, function_call, assistant_message
+
+@function_tool
+def sdk_analyze_table(operation: str, column: str | None) -&gt; str:
+    &quot;&quot;&quot;按 region 汇总净销售额、筛选线上订单取前三，或按传入字段排序。&quot;&quot;&quot;
+    return json.dumps(analyze_table(operation, column), ensure_ascii=False)
+
+for case_id, (operation, column) in operations.items():
+    model = ScriptedModel([
+        [function_call(&quot;sdk_analyze_table&quot;, {&quot;operation&quot;: operation, &quot;column&quot;: column}, call_id=case_id)],
+        [assistant_message(&quot;工具运行结束。&quot;)],
+    ])
+    agent = Agent(name=&quot;Table analyst&quot;, tools=[sdk_analyze_table], model=model)
+    run = await Runner.run(agent, cases[case_id][&quot;question&quot;], max_turns=4,
+                           run_config=RunConfig(tracing_disabled=True))
+    model.assert_complete()
+    receipt, = [item for item in run.new_items if item.type == &quot;tool_call_output_item&quot;]
+    observed = json.loads(receipt.output)
+    assert receipt.raw_item[&quot;call_id&quot;] == case_id and observed == manual[case_id]
+    print(case_id, grade(case_id, observed)[&quot;pass&quot;], observed)</code></pre><div class="notebook-markdown">SDK 的自然语言最终回答不是判分证据；判分对象是工具结果与表格契约。生产评估还应检查最终文字是否忠实呈现工具结果、是否遗漏单位和排序规则。SDK 自动化运行循环，不会自动保证列语义、访问边界、答案忠实度或数据质量。</div><div class="notebook-markdown">## 7 · 三题回归：结果正确性与拒答边界
+
+让同一分析工具处理三道固定题，并由 pandas oracle 判分。第二题预期是正确拒绝。若将工具改成“列不存在时默认用 net_sales”，回归必须失败。</div><pre aria-label="Python 代码"><code class="language-python">def unsafe_fallback(column):
+    # 反例：错误字段被静默映射成净销售额。
+    return {&quot;ok&quot;: True, &quot;rows&quot;: df.sort_values(&quot;net_sales&quot;).head(5).to_dict(&quot;records&quot;)}
+unsafe_grade = grade(&quot;missing_column&quot;, unsafe_fallback(&quot;profit_margin&quot;))
+print(&quot;静默替列判分:&quot;, unsafe_grade[&quot;pass&quot;])
+assert not unsafe_grade[&quot;pass&quot;]
+</code></pre><div class="notebook-markdown">## 8 · 可选：真实 Responses API
+
+离线实验完成后，设置 `OPENAI_API_KEY` 并将 `RUN_LIVE=True`，可让真实模型面对三道题。真实模式仍只暴露同一个窄工具。请保存工具回执并用上面的 `grade` 判分；自然语言结论不能代替结构化验收。真实请求会产生费用，输出受模型、网络和提示词变化影响。</div><pre aria-label="Python 代码"><code class="language-python">import os
+from openai import OpenAI
+OPENAI_MODEL = os.getenv(&quot;OPENAI_MODEL&quot;, &quot;gpt-4.1-mini&quot;)
+RUN_LIVE = False
+
+if RUN_LIVE:
+    if not os.getenv(&quot;OPENAI_API_KEY&quot;):
+        raise RuntimeError(&quot;RUN_LIVE=True 需要 OPENAI_API_KEY&quot;)
+    client = OpenAI()
+    # 真实 Responses API 适配器：把 API 响应传给上面的手写循环。
+    def live_create(**kwargs):
+        return client.responses.create(model=OPENAI_MODEL, input=kwargs[&quot;input&quot;], tools=kwargs[&quot;tools&quot;])
+    live_outputs = {}
+    for case_id in cases:
+        live_outputs[case_id] = run_responses_loop(cases[case_id][&quot;question&quot;], live_create)
+        trace = live_outputs[case_id][&quot;trace&quot;]
+        passed = bool(trace) and grade(case_id, trace[-1][&quot;result&quot;])[&quot;pass&quot;]
+        print(case_id, &quot;工具结果通过：&quot;, passed, live_outputs[case_id])
+else:
+    print(&quot;RUN_LIVE=False：离线回放已完成，跳过网络请求。&quot;)
+</code></pre><div class="notebook-markdown">## 独立练习与阶段交付
+
+1. **运营销售题**：回答“北区各产品净销售额是多少？”为工具增加 `groupby_product` 操作，只按 `net_sales` 汇总；把期望答案写入一个新的案例，再让 pandas 判分。
+2. 为筛选题添加“渠道不存在”或空结果的边界案例；分别验证输入校验、空表结果和最终说明。
+3. 修改离线脚本，让它调用工具两次，第二次用第一次结果决定下一步。记录工具输出是否被正确回送、最大轮数是否生效。
+4. 设计一个语义错误但结构合法的最终回答，加入独立的最终答案检查；说明这和 pandas 数值判分器如何互补。
+5. 尝试将题目 1 的 `net_sales` 改为 `units`，观察聚合结构正确但业务含义错误的风险。
+
+**交付记录**：保留三题输入、工具调用参数与回执、每题判分、两种循环的差异、一个失败反例，以及仍不能由离线回放验证的事项。CSV 仅是教学数据；脚本模型不是模型能力测试。真实实验还应记录模型标识、提示词、工具 schema 和数据版本。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

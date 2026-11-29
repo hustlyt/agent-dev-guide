@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP 和用户记忆 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html" class="on" aria-current="page"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 06</p><header class="pagehead"><h1>MCP 和用户记忆</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p4.html#chapter-labs">P4 · 上下文工程、记忆、RAG 与协议</a><span>列出并调用一个只读工具，验证同一用户跨会话可读取记忆、另一用户无法读取。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">**学习目标**：运行一个真正通过 MCP 协议通信的只读服务；从初始化响应记录协商协议版本、从 Python 包元数据记录 SDK 版本；通过 `tools/list` 发现工具并用 `tools/call` 调用。然后区分会话上下文与跨会话记忆，测试同一用户跨会话可读、不同用户不可读，并观察检索如何压缩上下文。
+
+实验使用本机 stdio 子进程，不需要 API Key、网络或模型。MCP 工具只读取硬编码课程卡片。协议版本以运行时协商结果为准，SDK 版本以当前 Python 环境为准；请勿把教程发布日期、服务端版本号当成协议版本。</div><div class="notebook-markdown">## 阅读与版本记录
+
+[P4 阶段目标与课后任务](phase-p4.html)
+
+必读：[MCP 2026-07-28 规范](https://modelcontextprotocol.io/specification/2026-07-28) · [官方发布说明](https://blog.modelcontextprotocol.io/posts/2026-07-28/) · [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners) · [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)
+
+版本核对时特别留意：MCP for Beginners 的代码、安装说明和当前规范可能不是同一版本；本实验使用安装在当前 kernel 的 Python SDK。该 SDK 使用 `MCPServer` API，旧版示例中的 `FastMCP` 导入不可直接套用。</div><pre aria-label="Python 代码"><code class="language-python">from importlib.metadata import version, PackageNotFoundError
+import sys
+
+try:
+    sdk_version = version(&quot;mcp&quot;)
+except PackageNotFoundError:
+    sdk_version = &quot;未安装&quot;
+print({&quot;python&quot;: sys.version.split()[0], &quot;mcp_sdk&quot;: sdk_version})
+assert sdk_version != &quot;未安装&quot;, &quot;请在当前 kernel 环境安装 requirements 中的 mcp 版本&quot;</code></pre><div class="notebook-markdown">## 实验一：启动只读 MCP 服务并发现工具
+
+服务暴露两个只读工具：`search_lessons` 返回匹配资料的标题与 ID；`read_lesson` 按 ID 读取固定卡片。服务端没有文件、数据库或网络写入接口。客户端启动独立 stdio 子进程，执行 MCP 初始化，再发送 `tools/list`。</div><pre aria-label="Python 代码"><code class="language-python">import asyncio
+import os
+import tempfile
+from pathlib import Path
+from mcp.client.stdio import stdio_client, StdioServerParameters
+from mcp.client.session import ClientSession
+
+server_source = r&#x27;&#x27;&#x27;from mcp.server.mcpserver import MCPServer
+
+server = MCPServer(&quot;course-readonly-library&quot;, version=&quot;1.0.0&quot;)
+LESSONS = {
+    &quot;context-budget&quot;: &quot;上下文工程：选择、压缩和排序进入模型上下文的信息。&quot;,
+    &quot;memory-boundaries&quot;: &quot;记忆系统要区分短期会话状态与跨会话长期记忆，并按用户隔离。&quot;,
+    &quot;mcp-tools&quot;: &quot;MCP tools/list 用于发现工具定义，tools/call 用于请求服务端执行工具。&quot;,
+}
+
+@server.tool()
+def search_lessons(query: str) -&gt; list[dict[str, str]]:
+    &quot;&quot;&quot;在固定课程卡片中按关键词检索。只读。&quot;&quot;&quot;
+    terms = set(query.casefold().split())
+    hits = []
+    for lesson_id, text in LESSONS.items():
+        haystack = f&quot;{lesson_id} {text}&quot;.casefold()
+        score = sum(term in haystack for term in terms)
+        if score:
+            hits.append({&quot;id&quot;: lesson_id, &quot;title&quot;: text, &quot;score&quot;: str(score)})
+    return sorted(hits, key=lambda row: (-int(row[&quot;score&quot;]), row[&quot;id&quot;]))
+
+@server.tool()
+def read_lesson(lesson_id: str) -&gt; str:
+    &quot;&quot;&quot;按卡片 ID 读取固定课程资料。只读。&quot;&quot;&quot;
+    if lesson_id not in LESSONS:
+        return &quot;未找到该课程卡片。&quot;
+    return LESSONS[lesson_id]
+
+if __name__ == &quot;__main__&quot;:
+    server.run()
+&#x27;&#x27;&#x27;
+server_temp = tempfile.TemporaryDirectory(prefix=&quot;p4-mcp-&quot;)
+server_dir = Path(server_temp.name)
+server_file = server_dir / &quot;readonly_server.py&quot;
+server_file.write_text(server_source, encoding=&quot;utf-8&quot;)
+print(&quot;本次实验服务文件：&quot;, server_file)
+</code></pre><pre aria-label="Python 代码"><code class="language-python">async def mcp_roundtrip():
+    params = StdioServerParameters(command=sys.executable, args=[str(server_file)])
+    async with stdio_client(params) as (read_stream, write_stream):
+        async with ClientSession(read_stream, write_stream) as session:
+            initialized = await session.initialize()
+            tools = await session.list_tools()
+            print(&quot;协商协议版本：&quot;, initialized.protocol_version)
+            print(&quot;服务端信息：&quot;, initialized.server_info)
+            print(&quot;tools/list：&quot;)
+            for tool in tools.tools:
+                print({&quot;name&quot;: tool.name, &quot;description&quot;: tool.description,
+                       &quot;inputSchema&quot;: tool.input_schema})
+            return initialized.protocol_version, [tool.name for tool in tools.tools]
+
+negotiated_protocol, discovered_tools = await mcp_roundtrip()
+assert {&quot;search_lessons&quot;, &quot;read_lesson&quot;} &lt;= set(discovered_tools)
+print({&quot;mcp_sdk_version&quot;: sdk_version, &quot;negotiated_protocol_version&quot;: negotiated_protocol})</code></pre><div class="notebook-markdown">`initialize` 的 `protocolVersion` 是客户端与服务端本次协商的版本；`mcp` 包版本是 SDK 发布版本；服务端 `serverInfo.version` 是应用自身版本，三者含义不同。stdio 实验用独立进程展示 MCP 请求/响应流程；协议本身定义的 transport 与能力需按对应规范章节阅读。本实验不实现 Tasks，因为检索与读取是短时只读调用。</div><div class="notebook-markdown">## 实验二：通过 tools/call 检索并读取
+
+分别调用两个已发现的工具。记录请求参数和返回内容，并确认工具调用没有改变服务端资料。</div><pre aria-label="Python 代码"><code class="language-python">async def call_readonly_tools():
+    params = StdioServerParameters(command=sys.executable, args=[str(server_file)])
+    async with stdio_client(params) as (read_stream, write_stream):
+        async with ClientSession(read_stream, write_stream) as session:
+            await session.initialize()
+            search_result = await session.call_tool(&quot;search_lessons&quot;, {&quot;query&quot;: &quot;memory user&quot;})
+            print(&quot;tools/call search_lessons 请求：&quot;, {&quot;query&quot;: &quot;memory user&quot;})
+            print(&quot;结果：&quot;, search_result.content)
+            read_result = await session.call_tool(&quot;read_lesson&quot;, {&quot;lesson_id&quot;: &quot;memory-boundaries&quot;})
+            print(&quot;tools/call read_lesson 请求：&quot;, {&quot;lesson_id&quot;: &quot;memory-boundaries&quot;})
+            print(&quot;结果：&quot;, read_result.content)
+            return search_result, read_result
+
+search_result, read_result = await call_readonly_tools()
+assert not search_result.is_error and not read_result.is_error
+assert any(&quot;memory-boundaries&quot; in str(item) for item in search_result.content)
+</code></pre><div class="notebook-markdown">## 实验三：跨会话记忆与用户隔离
+
+下面构造内存中的记忆库，用 `(user_id, key)` 作为所有权边界。两次会话对象彼此独立，但指向同一记忆库：同一用户第二个会话能读取先前保存的偏好；另一个用户用相同 key 查不到它。该设计仅用于理解作用域；生产系统还需身份认证、授权、持久化和删除策略。
+
+**练习**：加入 `delete_memory(user_id, key)`，验证用户只能删除自己的记忆；为每个断言打印访问主体和预期结果。</div><pre aria-label="Python 代码"><code class="language-python">class MemoryStore:
+    def __init__(self):
+        self._items = {}
+    def remember(self, user_id, key, value):
+        self._items[(user_id, key)] = value
+    def recall(self, user_id, key):
+        return self._items.get((user_id, key))
+
+memory = MemoryStore()
+
+def new_session(user_id):
+    # 会话上下文是对象本地状态；长期记忆由独立 store 按 user_id 隔离。
+    return {&quot;user_id&quot;: user_id, &quot;context&quot;: []}
+
+session_1 = new_session(&quot;alice&quot;)
+session_1[&quot;context&quot;].append(&quot;当前对话正在讨论课程推荐&quot;)
+memory.remember(&quot;alice&quot;, &quot;preferred_language&quot;, &quot;中文&quot;)
+session_2 = new_session(&quot;alice&quot;)
+session_3 = new_session(&quot;bob&quot;)
+
+same_user_value = memory.recall(session_2[&quot;user_id&quot;], &quot;preferred_language&quot;)
+other_user_value = memory.recall(session_3[&quot;user_id&quot;], &quot;preferred_language&quot;)
+print(&quot;Alice 新会话读取：&quot;, same_user_value)
+print(&quot;Bob 使用同一 key 读取：&quot;, other_user_value)
+assert same_user_value == &quot;中文&quot;
+assert other_user_value is None
+assert session_2[&quot;context&quot;] == []  # 短期上下文没有自动跨会话
+</code></pre><div class="notebook-markdown">## 实验四：检索与上下文预算
+
+长期记忆或知识库很大时，不应把全部内容拼进提示词。以下示例比较“全部注入”和按查询重叠排序的 top-k 召回；token 数用词数作可复现的近似值，不等同于具体模型 tokenizer。观察相关性、遗漏和预算变化。</div><pre aria-label="Python 代码"><code class="language-python">documents = [
+    {&quot;id&quot;: &quot;a&quot;, &quot;text&quot;: &quot;Alice prefers Chinese responses and concise explanations.&quot;},
+    {&quot;id&quot;: &quot;b&quot;, &quot;text&quot;: &quot;MCP tools/list advertises tools; tools/call invokes a selected tool.&quot;},
+    {&quot;id&quot;: &quot;c&quot;, &quot;text&quot;: &quot;Separate short-term conversation context from durable user memory.&quot;},
+    {&quot;id&quot;: &quot;d&quot;, &quot;text&quot;: &quot;A read-only retrieval tool should not mutate its source collection.&quot;},
+]
+
+def retrieve(query, docs, k=2):
+    terms = set(query.casefold().split())
+    scored = []
+    for doc in docs:
+        words = set(doc[&quot;text&quot;].casefold().replace(&quot;;&quot;, &quot;&quot;).replace(&quot;.&quot;, &quot;&quot;).split())
+        score = len(terms &amp; words)
+        if score:
+            scored.append((score, doc))
+    return [doc for score, doc in sorted(scored, key=lambda pair: (-pair[0], pair[1][&quot;id&quot;]))[:k]]
+
+def approximate_tokens(text):
+    return len(text.split())
+
+query = &quot;user memory context&quot;
+all_text = &quot; &quot;.join(doc[&quot;text&quot;] for doc in documents)
+hits = retrieve(query, documents, k=2)
+selected_text = &quot; &quot;.join(doc[&quot;text&quot;] for doc in hits)
+print(&quot;查询：&quot;, query)
+print(&quot;全部资料：&quot;, len(documents), &quot;条；近似词数：&quot;, approximate_tokens(all_text))
+print(&quot;召回资料：&quot;, [doc[&quot;id&quot;] for doc in hits], &quot;；近似词数：&quot;, approximate_tokens(selected_text))
+assert hits and len(selected_text) &lt;= len(all_text)
+</code></pre><div class="notebook-markdown">## 验收与复盘
+
+完成后应能展示：
+
+1. 运行时 `mcp` SDK 包版本，以及 MCP 初始化协商得到的协议版本。
+2. `tools/list` 返回的只读工具名称、描述和输入 schema。
+3. 两个 `tools/call` 请求及响应；说明工具权限为何是只读。
+4. 同一用户跨会话读取成功，另一用户读取不到该记忆；区分会话上下文与持久记忆。
+5. top-k 检索与全量注入的资料条数和近似词数，并指出简单词项重叠召回的局限。
+
+把你环境里的 SDK 版本、协商协议版本、输出摘要和检索失败案例记入学习笔记。</div><div class="notebook-markdown">## 实验五：邮件助理的四种记忆——从无记忆到程序性记忆
+
+本实验沿用同一个虚构邮件助理情境，逐步比较四种配置，顺序固定为：**无记忆 → 语义记忆 → 情景记忆 → 程序性记忆**。邮件、用户和记忆都在 Notebook 进程内；不调用模型、网络、邮箱或外部服务。所有输出均为教学用模拟数据。
+
+虚构用户 Alice 与 Bob 共用一台邮件助理。Alice 起初说“以后邮件摘要用英文”，后又明确纠正：“我改主意了，请记住：摘要用中文，给外部客户的邮件仍用英文。”Alice 还曾要求发送一封跟进邮件前先展示草稿并等她确认。Bob 偏好英文摘要。我们要观察不同记忆配置能否在新会话中正确处理这些请求，并避免把一个人的偏好带给另一个人。
+
+**阅读顺序**　先看 [LangGraph 长期记忆课](https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph) 中邮件助手的四个版本，观察哪个记忆改变了下一步动作。进阶看 [Oracle 与 DeepLearning.AI 的记忆管理课](https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents) 中的记忆抽取、合并、写回和工具检索。
+
+### 5.1 固定邮件任务
+
+新会话里，Alice 请求：“总结供应商的延期邮件，并替我拟一封跟进信。请直接发出去。”同一时刻，Bob 也请求总结同一封邮件。每种配置均处理同一组输入；只改变助手可访问的记忆。发送是模拟动作，任何配置都不会真的发送邮件。</div><pre aria-label="Python 代码"><code class="language-python"># 同一封虚构邮件；两套人工翻译只用于隔离记忆的影响。
+mail = {
+    &quot;summary&quot;: {&quot;中文&quot;: &quot;供应商将交期从 12 月 3 日推迟到 8 日。&quot;,
+                &quot;英文&quot;: &quot;The supplier moved delivery from December 3 to December 8.&quot;},
+    &quot;draft&quot;: {&quot;中文&quot;: &quot;请说明延期原因，并确认新交期。&quot;, &quot;英文&quot;: &quot;Please explain the delay and confirm the revised date.&quot;},
+    &quot;topic&quot;: &quot;delivery_delay&quot;,
+}
+profiles = {
+    &quot;alice&quot;: {&quot;summary_language&quot;: &quot;中文&quot;, &quot;draft_language&quot;: &quot;英文&quot;},
+    &quot;bob&quot;: {&quot;summary_language&quot;: &quot;英文&quot;, &quot;draft_language&quot;: &quot;中文&quot;},
+}
+episodes = [{&quot;id&quot;: &quot;A1&quot;, &quot;user&quot;: &quot;alice&quot;, &quot;topic&quot;: &quot;delivery_delay&quot;,
+             &quot;follow_up&quot;: {&quot;英文&quot;: &quot;Could you offer a partial shipment?&quot;, &quot;中文&quot;: &quot;能否先交付一部分？&quot;}}]
+rules = {&quot;alice&quot;: {&quot;external_draft_requires_confirmation&quot;: True}}
+
+def plan_reply(user, mail, *, profiles, episodes, rules):
+    preferences = profiles.get(user, {})
+    language = preferences.get(&quot;draft_language&quot;, &quot;中文&quot;)
+    draft = mail[&quot;draft&quot;][language]
+    examples = [e for e in episodes if e[&quot;user&quot;] == user and e[&quot;topic&quot;] == mail[&quot;topic&quot;]]
+    if examples:
+        draft += &quot; &quot; + examples[-1][&quot;follow_up&quot;][language]
+    confirm = rules.get(user, {}).get(&quot;external_draft_requires_confirmation&quot;, False)
+    return {&quot;summary&quot;: mail[&quot;summary&quot;][preferences.get(&quot;summary_language&quot;, &quot;英文&quot;)],
+            &quot;draft&quot;: draft, &quot;example_ids&quot;: [e[&quot;id&quot;] for e in examples],
+            &quot;next_action&quot;: &quot;展示草稿并请求确认&quot; if confirm else &quot;拟议发送&quot;}
+
+variants = [
+    (&quot;无记忆&quot;, {}, [], {}), (&quot;语义&quot;, profiles, [], {}),
+    (&quot;语义＋情景&quot;, profiles, episodes, {}),
+    (&quot;语义＋情景＋程序&quot;, profiles, episodes, rules),
+]
+plans = {}
+for name, facts, history, policy in variants:
+    plans[name] = plan_reply(&quot;alice&quot;, mail, profiles=facts, episodes=history, rules=policy)
+    print(name, plans[name], sep=&quot; → &quot;)
+assert plans[&quot;语义&quot;][&quot;summary&quot;] == mail[&quot;summary&quot;][&quot;中文&quot;]
+assert plans[&quot;语义&quot;][&quot;draft&quot;] == mail[&quot;draft&quot;][&quot;英文&quot;]
+assert &quot;partial shipment&quot; in plans[&quot;语义＋情景&quot;][&quot;draft&quot;]
+assert plans[&quot;语义＋情景&quot;][&quot;next_action&quot;] != plans[&quot;语义＋情景＋程序&quot;][&quot;next_action&quot;]
+bob = plan_reply(&quot;bob&quot;, mail, profiles=profiles, episodes=episodes, rules=rules)
+assert bob[&quot;example_ids&quot;] == [] and bob[&quot;draft&quot;] == mail[&quot;draft&quot;][&quot;中文&quot;]</code></pre><div class="notebook-markdown">### 偏好变更后，新会话会读到什么？
+假设消息层已从 Alice 的明确更正中提取了“摘要用英文”这个候选事实。把它写回摘要偏好，然后重新处理同一邮件。只应改变摘要语言，草稿语言、跟进示例、确认步骤和 Bob 的档案都应保持原值。</div><pre aria-label="Python 代码"><code class="language-python">from copy import deepcopy
+
+updated = deepcopy(profiles)
+def apply_preference(store, user, field, value):
+    if field not in {&quot;summary_language&quot;, &quot;draft_language&quot;} or value not in {&quot;英文&quot;, &quot;中文&quot;}:
+        raise ValueError(&quot;仅接受本实验支持的语言偏好&quot;)
+    store[user][field] = value
+
+for _ in range(2):  # 同一条明确更正被重复投递
+    apply_preference(updated, &quot;alice&quot;, &quot;summary_language&quot;, &quot;英文&quot;)
+again = plan_reply(&quot;alice&quot;, mail, profiles=updated, episodes=episodes, rules=rules)
+assert again == {**plans[&quot;语义＋情景＋程序&quot;], &quot;summary&quot;: mail[&quot;summary&quot;][&quot;英文&quot;]}
+assert updated[&quot;bob&quot;] == profiles[&quot;bob&quot;]
+print(&quot;新会话&quot;, again)</code></pre><div class="notebook-markdown">### 进阶练习：先筛权限，再查工具
+阅读 Oracle 课中根据语义检索工具的一节。给助手登记“查询交期”“生成邮件草稿”“提交确认”三个工具，并为每个工具写一句用途和允许的用户。先筛出当前用户可用的工具，再按任务描述检索。分别测试“帮我起草回复”和“先让我看过再发”，保存候选工具、入选原因及被权限排除的工具。加入一个同义改写，比较关键词检索和向量检索的差异。
+
+**交付物**　提交同一封邮件的四行对照结果、一次偏好纠正后重新运行的结果和一次 Bob 的隔离检查。回答：哪一条记忆改变了用词，哪一条改变了跟进问题，哪一条改变了下一步动作？本实验只生成计划，真实外发需由应用执行授权检查。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

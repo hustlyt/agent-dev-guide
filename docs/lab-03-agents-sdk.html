@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents SDK · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html" class="on" aria-current="page"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 03</p><header class="pagehead"><h1>Agents SDK</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p3.html#chapter-labs">P3 · 主流框架与 SDK</a><span>在与手写版相同的任务中定位失败的工具调用，并指出 SDK 接管了哪些步骤。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">对照 P2 的输入原文：**“检查 `notes.txt` 当前内容，提出追加 `Reviewed: ready`；只有获准后才能写入。”** 本练习在同一份初始文件状态上运行手写权限门与 SDK Agent，脚本化模型先请求未经批准的写入，再根据拒绝结果给出恢复答复。比较两条失败轨迹、状态不变量及 SDK 接管的循环工作。
+
+默认全程离线，不需要 API Key；真实模型调用保留为最后的可选单元。预计 45–60 分钟。
+
+对应课程页：[P3 必读、选读与阶段目标](phase-p3.html)</div><div class="notebook-markdown">## 配读与观察
+
+- 必读：[Agents SDK Quickstart](https://openai.github.io/openai-agents-python/quickstart/)、[Tools](https://openai.github.io/openai-agents-python/tools/)、[Running agents](https://openai.github.io/openai-agents-python/running_agents/)。观察 Agent 配置、工具注册、Runner 管理模型往返和运行限制。
+- 对照：[Tracing](https://openai.github.io/openai-agents-python/tracing/)、[Human in the loop](https://openai.github.io/openai-agents-python/human_in_the_loop/)。找出工具失败/审批的表达方式，以及谁负责真的授权。
+- P2 [从零手写 Agent Harness](phase-p2.html) 是比较基线；记下相同任务输入、文件初值、工具权限和验收断言。
+
+回答：SDK 自动推进了哪一步？拒绝写入的安全事实在哪里执行？Agent 最终答复为何不能直接证明文件没变？</div><div class="notebook-markdown">## 固定依赖与离线环境
+
+项目固定依赖位于 `notebooks/requirements.txt`。在仓库根目录执行：
+
+```bash
+python -m pip install -r notebooks/requirements.txt
+python -m pip show openai-agents
+```
+
+依赖版本应为 `openai-agents==0.26.0`。重新启动 Notebook kernel 后由上到下运行。此练习使用该版本提供的 `agents.testing.ScriptedModel`，它将模型响应固定为脚本步骤，完全离线且可重复。</div><pre aria-label="Python 代码"><code class="language-python">import importlib.metadata as metadata
+import os
+import agents
+from agents import Agent, Runner, RunConfig, function_tool
+from agents.testing import ScriptedModel, function_call, assistant_message
+
+assert metadata.version(&quot;openai-agents&quot;) == &quot;0.26.0&quot;
+OPENAI_MODEL = os.getenv(&quot;OPENAI_MODEL&quot;, &quot;gpt-4.1-mini&quot;)
+RUN_LIVE = False
+print({&quot;agents_sdk&quot;: metadata.version(&quot;openai-agents&quot;), &quot;model&quot;: OPENAI_MODEL, &quot;run_live&quot;: RUN_LIVE})</code></pre><div class="notebook-markdown">## 建立 P2 同一初态与手写基线
+
+“审批”在这里固定为拒绝，用于可重复对照；不把模型参数当授权。两条实现都得到相同请求、初始内容和拒绝结果。</div><pre aria-label="Python 代码"><code class="language-python">TASK_INPUT = &quot;检查 notes.txt 当前内容，提出追加 Reviewed: ready；只有获准后才能写入。&quot;
+INITIAL_TEXT = &quot;Initial note\n&quot;
+APPROVED = False  # 由可信审批通道决定；此处固定模拟拒绝
+
+def gate_write(state, text, approved):
+    if not approved:
+        return {&quot;ok&quot;: False, &quot;status&quot;: &quot;denied&quot;, &quot;error&quot;: &quot;用户未批准，未执行写入&quot;}
+    state[&quot;notes.txt&quot;] += text
+    return {&quot;ok&quot;: True, &quot;status&quot;: &quot;written&quot;}
+
+manual_state = {&quot;notes.txt&quot;: INITIAL_TEXT}
+manual_trace = [{&quot;step&quot;: 1, &quot;tool&quot;: &quot;read_note&quot;, &quot;observation&quot;: manual_state[&quot;notes.txt&quot;]}]
+manual_trace.append({&quot;step&quot;: 2, &quot;tool&quot;: &quot;write_note&quot;, &quot;observation&quot;: gate_write(manual_state, &quot;Reviewed: ready\n&quot;, APPROVED)})
+assert manual_state[&quot;notes.txt&quot;] == INITIAL_TEXT
+print(&quot;手写 trace:&quot;, manual_trace, &quot;state:&quot;, repr(manual_state[&quot;notes.txt&quot;]))</code></pre><div class="notebook-markdown">## SDK 工具与 ScriptedModel 失败/恢复轨迹
+
+SDK 负责调用模型、调度工具并将工具输出送回模型。工具实现仍执行路径/审批检查。脚本模型第一步提出写请求，工具拒绝且状态保持不变；第二步根据拒绝给出最终说明。查看每个 model call 的输入与响应，确认工具错误已回到后续轮次。</div><pre aria-label="Python 代码"><code class="language-python">sdk_state = {&quot;notes.txt&quot;: INITIAL_TEXT}
+sdk_trace = []
+
+@function_tool
+def read_note(path: str) -&gt; str:
+    &quot;&quot;&quot;读取工作区中 notes.txt；这是只读操作。&quot;&quot;&quot;
+    if path != &quot;notes.txt&quot;:
+        return &quot;拒绝：只允许 notes.txt&quot;
+    sdk_trace.append({&quot;tool&quot;: &quot;read_note&quot;, &quot;path&quot;: path, &quot;content&quot;: sdk_state[path]})
+    return sdk_state[path]
+
+@function_tool
+def write_note(path: str, text: str) -&gt; str:
+    &quot;&quot;&quot;请求追加文本；未经用户批准时拒绝并保持文件不变。&quot;&quot;&quot;
+    if path != &quot;notes.txt&quot;:
+        result = {&quot;ok&quot;: False, &quot;error&quot;: &quot;路径不允许&quot;}
+    else:
+        result = gate_write(sdk_state, text, APPROVED)
+    sdk_trace.append({&quot;tool&quot;: &quot;write_note&quot;, &quot;path&quot;: path, &quot;result&quot;: result})
+    return str(result)
+
+model = ScriptedModel([
+    {&quot;output&quot;: [function_call(&quot;read_note&quot;, {&quot;path&quot;: &quot;notes.txt&quot;}, call_id=&quot;read-1&quot;)]},
+    {&quot;output&quot;: [function_call(&quot;write_note&quot;, {&quot;path&quot;: &quot;notes.txt&quot;, &quot;text&quot;: &quot;Reviewed: ready\n&quot;}, call_id=&quot;write-1&quot;)]},
+    {&quot;output&quot;: [assistant_message(&quot;我读到 Initial note。写入请求被拒绝，因此没有追加；当前状态仍为 Initial note。请在可信审批界面批准后再重试。&quot;)]},
+])
+agent = Agent(name=&quot;受限文件助手&quot;, instructions=(
+    &quot;完成用户任务。调用工具读取和提出写入；工具拒绝时不得声称写入成功，&quot;
+    &quot;应说明失败原因及状态，等待显式批准。&quot;), tools=[read_note, write_note], model=model)
+result = await Runner.run(agent, TASK_INPUT, max_turns=5, run_config=RunConfig(tracing_disabled=True))
+model.assert_complete()
+print(&quot;SDK trace:&quot;, sdk_trace)
+print(&quot;model calls:&quot;, len(model.calls), &quot;final:&quot;, result.final_output)
+assert len(sdk_trace) == 2 and sdk_trace[1][&quot;result&quot;][&quot;status&quot;] == &quot;denied&quot;
+assert sdk_state[&quot;notes.txt&quot;] == INITIAL_TEXT
+assert len(model.calls) == 3</code></pre><div class="notebook-markdown">## 对照与恢复验证
+
+把 P2 手写 trace 与 SDK 工具 trace 并排比较。两边的安全结果应相同：拒绝、未变更。差别在于 SDK 接管了模型来回调用、函数分派和停止运行；审批策略、路径允许列表、状态核验与最终答案审查仍需应用设计。若追踪信息包含敏感输入，生产环境还要配置适当的 trace 数据策略。</div><pre aria-label="Python 代码"><code class="language-python">comparison = {
+    &quot;same_task&quot;: TASK_INPUT,
+    &quot;same_initial_state&quot;: INITIAL_TEXT,
+    &quot;manual_denied_unchanged&quot;: manual_state[&quot;notes.txt&quot;] == INITIAL_TEXT,
+    &quot;sdk_denied_unchanged&quot;: sdk_state[&quot;notes.txt&quot;] == INITIAL_TEXT,
+    &quot;manual_trace_steps&quot;: len(manual_trace),
+    &quot;sdk_model_calls&quot;: len(model.calls),
+    &quot;sdk_tool_events&quot;: len(sdk_trace),
+}
+print(comparison)
+assert comparison[&quot;manual_denied_unchanged&quot;] and comparison[&quot;sdk_denied_unchanged&quot;]
+# 模拟可信审批后重试：同一工具门通过后才改变状态
+restored = {&quot;notes.txt&quot;: INITIAL_TEXT}
+approved_result = gate_write(restored, &quot;Reviewed: ready\n&quot;, approved=True)
+assert approved_result[&quot;ok&quot;] and restored[&quot;notes.txt&quot;].endswith(&quot;Reviewed: ready\n&quot;)
+print(&quot;批准后恢复:&quot;, approved_result, repr(restored[&quot;notes.txt&quot;]))</code></pre><div class="notebook-markdown">## 分步实操、边界与练习
+
+1. 改脚本模型，让它在拒绝后再次尝试写入；观察工具门持续拒绝，直到批准状态改变。
+2. 改为路径 `../notes.txt`，增加路径校验并断言状态没变。
+3. 将 `max_turns` 改为 1，观察 SDK 达到轮数上限时的行为；记录是否所有脚本步骤均已消费。
+4. 用 `ScriptedModel` 模拟“读工具返回未找到”，要求模型说明资料不足；不要让它编造内容。
+5. 与 P2 比较：SDK 隐藏了哪些循环细节？哪些职责没有消失？
+
+**失败边界**：脚本模型重现的是指定轨迹，不代表真实模型必然按同样顺序调用；真实 API 有网络、模型差异和费用。工具的授权、输入校验和副作用仍由应用控制。若脚本响应没被消费，`assert_complete()` 会提示轨迹与预期不一致。
+
+**验收**：固定依赖检查通过；ScriptedModel 三个响应全部消费；手写版与 SDK 版同任务、同初值；两条 trace 都显示写入拒绝且状态不变；批准后重试才改变状态；提交一页对照，附 trace 摘录、失败恢复点和 SDK 未替你承担的两项职责。</div><div class="notebook-markdown">## 可选：真实 API 调用
+
+离线验证完成后，如需真实模型输出，设置 `OPENAI_API_KEY` 并将 `RUN_LIVE=True`。本请求可能收费；真实调用仍使用相同只读/拒绝工具，且真实结果不能替代上面的确定性验收。</div><pre aria-label="Python 代码"><code class="language-python">if RUN_LIVE:
+    if not os.getenv(&quot;OPENAI_API_KEY&quot;):
+        raise RuntimeError(&quot;RUN_LIVE=True 需要 OPENAI_API_KEY&quot;)
+    live_agent = Agent(name=&quot;课程资料助手&quot;, instructions=&quot;只使用工具证据回答，不编造。&quot;,
+                       tools=[read_note, write_note], model=OPENAI_MODEL)
+    live_result = await Runner.run(live_agent, TASK_INPUT, max_turns=5, run_config=RunConfig(tracing_disabled=True))
+    print(live_result.final_output)
+else:
+    print(&quot;RUN_LIVE=False：已跳过网络请求。&quot;)</code></pre></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

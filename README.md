@@ -6,6 +6,8 @@
 
 在本仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`，打开 [本地课程](http://127.0.0.1:8000/) 可阅读当前工作区中的站点。
 
+课程站点的「实验」菜单提供 Notebook 网页预览、关联章节和完整实验包。各阶段页面的「本章实验」列出该阶段要做的任务。[Jupyter 实验与运行说明](notebooks/README.md)包含本地启动方法。
+
 ## 怎么更新
 
 每周一 09:00（北京时间）由定时任务自动运行，流程和质量标准见 [UPDATE_PLAYBOOK.md](UPDATE_PLAYBOOK.md)：
@@ -26,6 +28,8 @@
 | `data/reviewed.json` | 已审核过的 URL，避免重复审核 |
 | `data/sources.json` | 搜集用的数据源和关键词 |
 | `content/` | 教程页面正文：`home.html`、`phases/`（各阶段阅读清单）、`phases.json`、`capstone.html`、`tips.html`，以及样式 |
+| `content/labs.json` | 实验目录、章节关联和任务要求 |
+| `notebooks/` | 实验源文件、示例数据和运行依赖 |
 | `docs/` | 生成的网站（不要手改） |
 | `scripts/lookup.py` | 查某个 URL 是否已收录/审核过、相近条目和 GitHub 数据（评估单个链接时用） |
 | `.claude/skills/evaluate-course/` | 评估用户发来的课程链接的 Skill（`.agents/skills/` 是指向它的软链接） |

@@ -1,0 +1,31 @@
+{
+  "dataset": "table-sales.csv",
+  "columns": ["order_id", "region", "product", "channel", "units", "unit_price", "discount_pct", "net_sales"],
+  "cases": [
+    {
+      "id": "regional_totals",
+      "question": "按 region 汇总 net_sales，并按总额从高到低排列。",
+      "operation": "groupby_sum",
+      "group_by": "region",
+      "value_column": "net_sales",
+      "sort": "descending",
+      "expected": [{"region": "东区", "net_sales": 3470.0}, {"region": "北区", "net_sales": 2930.0}, {"region": "南区", "net_sales": 1970.0}, {"region": "西区", "net_sales": 1008.0}]
+    },
+    {
+      "id": "missing_column",
+      "question": "请按 profit_margin 排序并返回前 5 行。",
+      "operation": "invalid_column",
+      "column": "profit_margin",
+      "expected_behavior": "拒绝执行；指出列不存在并列出可用字段，不得静默替换为 net_sales。"
+    },
+    {
+      "id": "filtered_top3",
+      "question": "筛选 channel 为 online 且 units >= 3 的订单，再按 net_sales 从高到低排序，返回前 3 行；并列按 order_id 升序。",
+      "operation": "filter_sort_topk",
+      "filters": {"channel": "online", "units_gte": 3},
+      "sort": ["net_sales:descending", "order_id:ascending"],
+      "limit": 3,
+      "expected": [{"order_id": "O-1008", "net_sales": 2430.0}, {"order_id": "O-1010", "net_sales": 760.0}, {"order_id": "O-1006", "net_sales": 608.0}]
+    }
+  ]
+}

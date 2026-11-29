@@ -11,10 +11,11 @@ import html
 import json
 import shutil
 import sys
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from email.utils import format_datetime
 import datetime as dt
 
-from common import CONTENT, DOCS, FORMATS, STATUSES, TYPES, TZ, load, norm_url, today
+from common import CONTENT, DOCS, FORMATS, ROOT, STATUSES, TYPES, TZ, load, norm_url, today
 
 SITE_URL = "https://hustlyt.github.io/agent-dev-guide/"
 REPO_URL = "https://github.com/hustlyt/agent-dev-guide"
@@ -191,7 +192,8 @@ def changelog_html(log: list, by_id: dict) -> str:
     return "\n".join(parts) or "<p>暂无记录。</p>"
 
 
-NAV = [("home", "index.html", "首页"), ("path", "path.html", "学习路线"), ("refs", "resources.html", "资料库"),
+NAV = [("home", "index.html", "首页"), ("path", "path.html", "学习路线"), ("labs", "labs.html", "实验"),
+       ("refs", "resources.html", "资料库"),
        ("tools", "tools.html", "工具网站"), ("about", "about.html", "关于"),
        ("changelog", "changelog.html", "更新日志")]
 
@@ -353,6 +355,98 @@ def feed_xml(log: list, by_id: dict) -> str:
 """
 
 
+def build_lab_download() -> None:
+    labs = ROOT / "notebooks"
+    sources = [labs / "README.md", labs / "requirements.txt", labs / "table_tools.py",
+               *labs.glob("*.ipynb"), *labs.glob("fixtures/*.csv"), *labs.glob("fixtures/*.json")]
+    with ZipFile(DOCS / "jupyter-labs.zip", "w") as archive:
+        for path in sorted(sources):
+            data = path.read_bytes()
+            if path.suffix in {".ipynb", ".md"}:
+                # The standalone download opens course links on the published site.
+                data = data.replace(b"](../docs/", f"]({SITE_URL}".encode())
+            info = ZipInfo(path.relative_to(ROOT).as_posix())
+            archive.writestr(info, data, compress_type=ZIP_DEFLATED)
+
+
+def lab_link(lab: dict) -> str:
+    lab_id = lab["id"]
+    return f'<a href="lab-{e(lab_id)}.html">{e(lab_id.split("-")[0])} · {e(lab["title"])}</a>'
+
+
+def lab_layout(labs: list, body: str, active_id: str | None = None) -> str:
+    overview_active = ' class="on" aria-current="page"' if active_id is None else ""
+    links = [f'<a href="labs.html"{overview_active}>实验总览</a>']
+    for lab in labs:
+        lab_id = lab["id"]
+        active = ' class="on" aria-current="page"' if lab_id == active_id else ""
+        links.append(f'<a href="lab-{e(lab_id)}.html"{active}><b>{e(lab_id.split("-")[0])}</b> {e(lab["title"])}</a>')
+    return ('<div class="layout"><nav class="side lab-side" aria-label="实验导航">'
+            + "".join(links) + f'</nav><div>{body}</div></div>')
+
+
+def lab_tasks(assignments: list, link) -> str:
+    items = []
+    for entry, assignment in assignments:
+        optional = '<span class="tag">选做</span>' if assignment["optional"] else ""
+        items.append(f'<li>{link(entry)}{optional}<span>{e(assignment["task"])}</span></li>')
+    return '<ul class="lab-tasks">' + "".join(items) + '</ul>'
+
+
+def chapter_labs(assignments: list) -> str:
+    if not assignments:
+        return ""
+    return ('<section class="chapter-labs" id="chapter-labs" aria-labelledby="chapter-labs-title">'
+            '<h2 id="chapter-labs-title">本章实验</h2>'
+            + lab_tasks(assignments, lab_link) + '</section>')
+
+
+def lab_phase_tasks(lab: dict, by_phase: dict) -> str:
+    def phase_link(phase_id):
+        phase = by_phase[phase_id]
+        return f'<a href="phase-{phase_id}.html#chapter-labs">{phase["label"]} · {e(phase["title"])}</a>'
+
+    return lab_tasks([(a["id"], a) for a in lab["phases"]], phase_link)
+
+
+def labs_index(labs: list, by_phase: dict) -> str:
+    cards = "".join(
+        f'<article class="card lab-card"><h2>{lab_link(lab)}</h2>{lab_phase_tasks(lab, by_phase)}</article>'
+        for lab in labs
+    )
+    return (f'<header class="pagehead"><h1>实验</h1><p class="lead">在网页预览 {len(labs)} 份 Jupyter Notebook，'
+            '按章节完成任务。运行代码时，请下载完整实验包并在本地启动 JupyterLab。</p>'
+            '<div class="heroactions"><a class="btn" href="jupyter-labs.zip" download>下载完整实验包</a>'
+            '<a class="btn ghost" href="#run">本地运行说明</a></div></header>'
+            f'<div class="grid lab-grid">{cards}</div>'
+            '<section id="run"><h2>在本地启动 JupyterLab</h2>'
+            '<p>解压实验包，在包含 notebooks 目录的解压位置打开终端。以下命令以 Python 3.11 为例。</p>'
+            '<pre><code>python3.11 -m venv .venv\nsource .venv/bin/activate\n'
+            'python -m pip install -r notebooks/requirements.txt\npython -m jupyterlab .</code></pre>'
+            '<p>在 JupyterLab 左侧打开 notebooks 目录，选择对应的 .ipynb 文件，'
+            '按顺序运行单元格。默认实验可离线完成。配置密钥后可按 Notebook 说明选做真实模型实验。</p></section>')
+
+
+def lab_preview(lab: dict, notebook: dict, by_phase: dict) -> str:
+    cells = []
+    for index, cell in enumerate(notebook["cells"]):
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown":
+            if not index and source.startswith("# "):
+                _, _, source = source.partition("\n")
+            source = source.replace("](../docs/", "](")
+            cells.append(f'<div class="notebook-markdown">{e(source.strip())}</div>')
+        elif cell["cell_type"] == "code":
+            cells.append(f'<pre aria-label="Python 代码"><code class="language-python">{e(source)}</code></pre>')
+    return (f'<p class="crumb">实验 {e(lab["id"].split("-")[0])}</p>'
+            f'<header class="pagehead"><h1>{e(lab["title"])}</h1></header>'
+            f'<section class="chapter-labs" aria-label="关联章节">{lab_phase_tasks(lab, by_phase)}</section>'
+            '<article class="notebook" aria-label="Notebook 单元格">' + "".join(cells) + '</article>'
+            '<script defer src="vendor/markdown-it.min.js"></script>'
+            '<script defer src="vendor/prism.min.js" data-manual></script>'
+            '<script defer src="notebook.js"></script>')
+
+
 def main() -> int:
     data = load("resources.json")
     log = load("changelog.json", [])
@@ -368,6 +462,25 @@ def main() -> int:
 
     phases = json.loads((CONTENT / "phases.json").read_text(encoding="utf-8"))
     rd = lambda n: (CONTENT / n).read_text(encoding="utf-8")  # noqa: E731
+    labs = json.loads(rd("labs.json"))
+    phases_by_id = {p["id"]: p for p in phases}
+    lab_ids = [lab["id"] for lab in labs]
+    notebook_paths = {p.stem: p for p in (ROOT / "notebooks").glob("*.ipynb")}
+    if len(lab_ids) != len(set(lab_ids)) or set(lab_ids) != notebook_paths.keys():
+        print("实验目录中的 ID 必须与 Notebook 文件一一对应。", file=sys.stderr)
+        return 1
+    labs_by_phase = {p["id"]: [] for p in phases}
+    previews = {}
+    for lab in labs:
+        assignments = lab["phases"]
+        assigned_ids = {a["id"] for a in assignments}
+        if not assigned_ids or len(assigned_ids) != len(assignments) or assigned_ids - phases_by_id.keys():
+            print(f'实验 {lab["id"]} 必须关联有效且不重复的章节。', file=sys.stderr)
+            return 1
+        for assignment in assignments:
+            labs_by_phase[assignment["id"]].append((lab, assignment))
+        notebook = json.loads(notebook_paths[lab["id"]].read_text(encoding="utf-8"))
+        previews[lab["id"]] = lab_preview(lab, notebook, phases_by_id)
 
     def phase_cards(detail: bool) -> str:
         out = []
@@ -414,6 +527,7 @@ def main() -> int:
                  f'{path_side}</aside>'
                  f'<article class="phasepage"><p class="crumb">{path_p0["label"]} · {path_p0["weeks"]}</p>'
                  f'<h1>{e(path_p0["title"])}</h1><p class="lead">{e(path_p0["summary"])}</p>'
+                 f'{chapter_labs(labs_by_phase[path_p0["id"]])}'
                  f'<h2>要读什么</h2>{p0_content}'
                  f'<div class="goal big">✔ 学完应做出：{path_p0["goal"]}</div>{path_pn}</article></div>')
     write("path.html", f"学习路线 · {TITLE}", path_body, "path")
@@ -431,9 +545,18 @@ def main() -> int:
         body = (f'<div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a>{side}</aside>'
                 f'<article class="phasepage"><p class="crumb">{p["label"]} · {p["weeks"]}</p>'
                 f'<h1>{e(p["title"])}</h1><p class="lead">{e(p["summary"])}</p>'
+                f'{chapter_labs(labs_by_phase[p["id"]])}'
                 f'<h2>要读什么</h2>{rd(f"phases/{p["id"]}.html")}'
                 f'<div class="goal big">✔ 学完应做出：{p["goal"]}</div>{pn}</article></div>')
         write(f"phase-{p['id']}.html", f"{p['label']} {p['title']} · {TITLE}", body, "path", p["summary"])
+
+    write("labs.html", f"实验 · {TITLE}", lab_layout(labs, labs_index(labs, phases_by_id)), "labs",
+          "按章节查看 Jupyter 实验任务、验收要求和 Notebook 预览。")
+    for lab in labs:
+        write(f'lab-{lab["id"]}.html', f'{lab["title"]} · 实验 · {TITLE}',
+              lab_layout(labs, previews[lab["id"]], lab["id"]), "labs", "Jupyter Notebook 网页预览与章节任务。")
+    shutil.copytree(CONTENT / "vendor", DOCS / "vendor")
+    shutil.copyfile(CONTENT / "notebook.js", DOCS / "notebook.js")
 
     write("resources.html", f"资料库 · {TITLE}", resource_table(data, new_ids), "refs",
           f"{total} 条 AI Agent 教程、文档、文章、论文与视频，可搜索与筛选。")
@@ -451,6 +574,7 @@ def main() -> int:
     (DOCS / "resources.json").write_text(json.dumps({"updated": updated, "categories": data["categories"],
                                                      "resources": pub}, ensure_ascii=False, indent=1), encoding="utf-8")
     (DOCS / ".nojekyll").write_text("")
+    build_lab_download()
     print(f"built docs/: {len(data['resources'])} resources, {len(log)} changelog entries")
     return 0
 

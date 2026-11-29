@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook 与重试 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html" class="on" aria-current="page"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 07</p><header class="pagehead"><h1>Webhook 与重试</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p7.html#chapter-labs">P7 · 生产部署</a><span>模拟写入成功但回执丢失，重启本机服务并重放请求，用数据库行数验证幂等。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">P3 的只读查询可以放心重跑。如果它要把一份学习计划存入数据库，客户端遇到超时后还能直接再发一次吗？本实验用本机 HTTP 服务运行一个确定性的课程助手。你会在业务写入之后故意中断一次请求，再根据数据库记录决定如何恢复。
+
+**先读** [P7 阶段说明](phase-p7.html) 和 [Temporal Activity 的幂等设计](https://docs.temporal.io/activity-definition#idempotency)。找出“同一个业务请求”和“第几次尝试”分别应当用什么标识。读 [OpenAI 实践指南](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) 时，找出人工批准应放在工具写入之前的理由。
+
+**交付物**　一份四次请求的运行记录、一条持久化的学习计划，以及一段说明：如果将数据库写入换成发送邮件，哪里还需要幂等支持？</div><pre aria-label="Python 代码"><code class="language-python">import json
+import sqlite3
+import threading
+import time
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen</code></pre><div class="notebook-markdown">## 1 · 先找出副作用的边界
+同一 request_id 标识同一份计划。SQLite 的唯一约束与业务写入处于同一个事务，阶段冲突必须显式报告。模拟故障的位置在 commit 之后，因此第一次返回错误时计划已经存在。审批字段代表测试夹具提供的决定，真实部署应从可信的审批记录读取。</div><pre aria-label="Python 代码"><code class="language-python">def save_plan(db, event):
+    if event.get(&quot;approved&quot;) is not True:
+        return 403, &quot;等待审批&quot;
+    key, phase = event.get(&quot;request_id&quot;), event.get(&quot;phase&quot;)
+    if not isinstance(key, str) or not key or phase not in (&quot;P2&quot;, &quot;P3&quot;):
+        return 400, &quot;需要请求 ID 和有效阶段&quot;
+    with sqlite3.connect(db) as conn:
+        conn.execute(&quot;CREATE TABLE IF NOT EXISTS plans (id TEXT PRIMARY KEY, phase TEXT NOT NULL)&quot;)
+        cursor = conn.execute(&quot;INSERT INTO plans VALUES (?, ?) ON CONFLICT(id) DO NOTHING&quot;, (key, phase))
+        created = cursor.rowcount == 1
+        stored = conn.execute(&quot;SELECT phase FROM plans WHERE id = ?&quot;, (key,)).fetchone()[0]
+    if stored != phase:
+        return 409, &quot;同一个请求 ID 对应了不同计划&quot;
+    if created and event.get(&quot;simulate_failure&quot;):
+        return 503, &quot;已提交，模拟回执丢失&quot;
+    return 200, &quot;已创建&quot; if created else &quot;读回已有计划&quot;</code></pre><div class="notebook-markdown">## 2 · 从 HTTP 入口发送事件
+本机服务监听随机端口，用后台线程接收请求。客户端只能根据 HTTP 回执判断是否重试，无法直接知道服务器在哪一步停了。上下文管理器在单元格结束后关闭监听。</div><pre aria-label="Python 代码"><code class="language-python">@contextmanager
+def serve(db):
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            if self.path != &quot;/plans&quot;:
+                self.send_error(404)
+                return
+            try:
+                size = int(self.headers.get(&quot;Content-Length&quot;, 0))
+                if not 0 &lt; size &lt;= 8192:
+                    self.send_error(400)
+                    return
+                event = json.loads(self.rfile.read(size))
+                if not isinstance(event, dict):
+                    self.send_error(400)
+                    return
+            except (ValueError, UnicodeDecodeError):
+                self.send_error(400)
+                return
+            code, message = save_plan(db, event)
+            self.send_response(code)
+            self.end_headers()
+            self.wfile.write(message.encode())
+
+        def log_message(self, *args):
+            pass
+
+    with HTTPServer((&quot;127.0.0.1&quot;, 0), Handler) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f&quot;http://127.0.0.1:{server.server_port}/plans&quot;
+        finally:
+            server.shutdown()
+            thread.join()
+
+def send(url, event):
+    start = time.perf_counter()
+    req = Request(url, data=json.dumps(event).encode(), headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+    try:
+        response = urlopen(req, timeout=5)
+    except HTTPError as error:
+        response = error
+    with response:
+        return {&quot;id&quot;: event[&quot;request_id&quot;], &quot;http&quot;: response.status, &quot;message&quot;: response.read().decode(),
+                &quot;ms&quot;: round(1000 * (time.perf_counter() - start), 2)}</code></pre><div class="notebook-markdown">## 3 · 重启服务，再重放同一个请求
+先预测第二次请求之后数据库的行数。尤其注意：收到 503 后主动关掉服务并重新打开，内存中的状态会消失。最后一条请求刻意复用相同 ID 修改计划，观察系统如何处理。</div><pre aria-label="Python 代码"><code class="language-python">with TemporaryDirectory() as folder:
+    db = Path(folder) / &quot;plans.db&quot;
+    event = {&quot;request_id&quot;: &quot;plan-17&quot;, &quot;phase&quot;: &quot;P2&quot;, &quot;approved&quot;: True}
+    with serve(db) as url:
+        denied = send(url, {**event, &quot;approved&quot;: False})
+        assert not db.exists()
+        failed = send(url, {**event, &quot;simulate_failure&quot;: True})
+    with serve(db) as url:
+        recovered = send(url, event)
+        conflict = send(url, {**event, &quot;phase&quot;: &quot;P3&quot;})
+    with sqlite3.connect(db) as conn:
+        rows = conn.execute(&quot;SELECT id, phase FROM plans&quot;).fetchall()
+
+for attempt, entry in enumerate([denied, failed, recovered, conflict], 1):
+    print(attempt, entry)
+print(&quot;持久化记录&quot;, rows)
+assert [denied[&quot;http&quot;], failed[&quot;http&quot;], recovered[&quot;http&quot;], conflict[&quot;http&quot;]] == [403, 503, 200, 409]
+assert rows == [(&quot;plan-17&quot;, &quot;P2&quot;)]</code></pre><div class="notebook-markdown">## 4 · 费用与发布门槛
+以上处理器只使用 SQLite，本次真实模型调用为零。下面练习如何将 SDK 返回的用量转为成本。输入用量和单价均是算术示例；运行真实服务时应按模型、日期、缓存类别记录账单口径。对每次实际调用都计费，包括最终失败的尝试。</div><pre aria-label="Python 代码"><code class="language-python">example_usage = [(1200, 200), (800, 100)]  # 两次模拟调用的输入、输出 token
+example_rates = (1.0, 4.0)               # 假设每百万 token 的输入、输出美元价
+cost = sum(i * example_rates[0] + o * example_rates[1] for i, o in example_usage) / 1_000_000
+print(f&quot;示例费用 ${cost:.6f}&quot;)
+assert abs(cost - 0.0032) &lt; 1e-12</code></pre><div class="notebook-markdown">**独立练习**　在两次重试之间更换 request_id，记录现在有几条计划，再说明为什么不能把 HTTP 尝试编号当作幂等键。把 P6 报告中的任务通过率与本实验中的冲突数分别列成指标，给两者各写出一个阻止发布的条件。
+
+**向课程项目迁移**　把处理器接到自己的 Agent 后，用 webhook 或 cron 投递同一业务 ID 两次。提交两份回执、业务表行数、各次工具调用耗时和实际模型用量。本 Notebook 的验证范围是本机 webhook、服务重启和持久化重试；公网部署、身份验证和监控接入属于阶段项目。</div><div class="notebook-markdown">## 延伸 · 从一次异常请求追到工具
+
+配读 [NeMo Agent Toolkit: Making Agents Reliable](https://www.deeplearning.ai/courses/nvidia-nat-making-agents-reliable) 的 Phoenix Tracing、NAT Eval 和 Production Deployment 三节。用同一 request_id 关联本实验的两次尝试，在轨迹中分别标出业务提交和响应失败，写出应该修复的步骤。将重试用例加入评估集，重新运行并保存前后记录。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

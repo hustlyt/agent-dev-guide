@@ -1,0 +1,7 @@
+jupyterlab==4.6.6
+ipykernel==7.4.0
+openai==3.60.0
+openai-agents==0.26.0
+socksio==1.0.0
+mcp==2.3.0
+pandas==3.1.1

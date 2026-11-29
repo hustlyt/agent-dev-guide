@@ -95,7 +95,7 @@ li.del{color:var(--muted);text-decoration:line-through}
 .pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .pcard .goal{font-size:12px;margin:6px 0 0}
 .cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
 .side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
 .side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
 .side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
@@ -112,14 +112,14 @@ li.del{color:var(--muted);text-decoration:line-through}
 .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .empty{text-align:center;color:var(--muted);padding:32px 0}
 @media (max-width:760px){
-  .layout{grid-template-columns:1fr} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
   .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
   .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
 }
 .tbl td:nth-child(2){white-space:nowrap}
 .tbl td:first-child{min-width:200px}
 @media (max-width:640px){
-  .topbar nav{overflow-x:auto;white-space:nowrap;width:100%;gap:16px;padding-bottom:2px}
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
   .wrap-top{padding:8px 16px}
 }
 
@@ -138,14 +138,49 @@ li.del{color:var(--muted);text-decoration:line-through}
 .tool-links{font-size:12px;color:var(--muted);word-break:break-all}
 .stat{font-size:12px;color:var(--muted)}
 .muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
 </style></head>
 <body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
-<nav><a href="index.html">首页</a><a href="path.html" class=on>学习路线</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<nav><a href="index.html">首页</a><a href="path.html" class=on>学习路线</a><a href="labs.html">实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
 <div class="wrap">
-<div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html" class=on><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html"><b>P5</b> 多智能体系统</a><a href="phase-p6.html"><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P3 · 第 5–6 周</p><h1>主流框架与 SDK</h1><p class="lead">LangGraph 与各家 SDK，弄清框架替你做了什么、藏了什么</p><h2>要读什么</h2><h3>必做</h3>
+<div class="layout"><aside class="side"><a class="back" href="path.html">学习路线</a><a href="phase-p0.html"><b>P0</b> LLM API 与工具调用基础</a><a href="phase-p1.html"><b>P1</b> Agent 原理与经典范式</a><a href="phase-p2.html"><b>P2</b> 从零手写 Agent Harness（核心阶段）</a><a href="phase-p3.html" class=on><b>P3</b> 主流框架与 SDK</a><a href="phase-p4.html"><b>P4</b> 上下文工程、记忆、RAG 与协议</a><a href="phase-p5.html"><b>P5</b> 多智能体系统</a><a href="phase-p6.html"><b>P6</b> 评估、可观测性与安全</a><a href="phase-p7.html"><b>P7</b> 生产部署</a><a href="phase-p8.html"><b>P8</b> 进阶：Agentic RL 与前沿（选修）</a></aside><article class="phasepage"><p class="crumb">P3 · 第 5–6 周</p><h1>主流框架与 SDK</h1><p class="lead">LangGraph 与各家 SDK，弄清框架替你做了什么、藏了什么</p><section class="chapter-labs" id="chapter-labs" aria-labelledby="chapter-labs-title"><h2 id="chapter-labs-title">本章实验</h2><ul class="lab-tasks"><li><a href="lab-03-agents-sdk.html">03 · Agents SDK</a><span>在与手写版相同的任务中定位失败的工具调用，并指出 SDK 接管了哪些步骤。</span></li><li><a href="lab-09-table-agent.html">09 · 可核验的表格分析</a><span>对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，逐行核对工具回执与 Pandas 结果。</span></li></ul></section><h2>要读什么</h2><h3>必做</h3>
 <ul>
       <li><a href="https://github.com/langchain-ai/langchain-academy">LangChain Academy</a> module 0–6（LangGraph 状态图、持久化、人在回路）</li>
-      <li>复用 P2 的一项任务和测试输入，选一个 SDK 重写。用 <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> 从 trace 找出失败的工具调用；用 <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 验证拒绝写入后文件内容不变；或用 <a href="https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling">Vercel AI SDK</a> 在 TypeScript 中记录每步的工具结果和停止条件，再将调用进度与最终回复流式传给页面。对照手写版，指出原来的哪段逻辑交给了 SDK。</li>
+      <li>复用 P2 的一项任务和测试输入，选一个 SDK 重写。用 <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> 从 trace 找出失败的工具调用；用 <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 验证拒绝写入后文件内容不变；或用 <a href="https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling">Vercel AI SDK</a> 在 TypeScript 中记录每步的工具结果和停止条件，再将调用进度与最终回复流式传给页面。对照手写版，指出原来的哪段逻辑交给了 SDK。 在<a href="lab-09-table-agent.html">实验 09</a>中对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，将工具回执与 Pandas 结果逐行核对。</li>
     </ul>
 <h3>选读</h3>
 <ul>

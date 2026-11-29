@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从运行轨迹提取回归用例 · 实验 · 深入学习 AI Agent 开发</title>
+<meta name="description" content="Jupyter Notebook 网页预览与章节任务。">
+<link rel="alternate" type="application/rss+xml" title="深入学习 AI Agent 开发 更新日志" href="feed.xml">
+<style>:root{
+    --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d9; --card:#ffffff;
+    --accent:#b4532a; --accent-soft:#f6e7df; --ok:#2f7a4f; --chip:#efece5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --fg:#ebe9e3; --muted:#a19f98; --line:#33322e; --card:#1f1f1c;
+      --accent:#e08a5f; --accent-soft:#3a271d; --ok:#6cc28f; --chip:#2a2926; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
+  header p.lead{color:var(--muted);margin:0 0 6px;max-width:760px}
+  .meta{font-size:13px;color:var(--muted)}
+  h2{font-size:24px;margin:56px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  h2 small{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  h3{font-size:18px;margin:24px 0 6px}
+  .verdict{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px;margin:28px 0}
+  .verdict b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .card h4{margin:4px 0 6px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .phase{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .phase .no{font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+  .phase .no span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:6px}
+  .phase h3{margin:0 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:20px} .phase li{margin:3px 0}
+  .goal{font-size:14px;color:var(--ok);margin-top:8px}
+  .tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:4px;background:var(--chip);color:var(--muted);margin-left:4px;vertical-align:1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg)}
+  .tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .tbl tr.cat td{background:var(--chip);font-weight:600;font-size:13px}
+  .t-off{color:var(--ok)} .t-ai{color:var(--accent)}
+  .pick{font-weight:700;color:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ol.tight li,ul.tight li{margin:4px 0}
+  .tblwrap{overflow-x:auto}
+  @media (max-width:640px){
+    .phase{grid-template-columns:1fr;gap:6px}
+    .tbl .hide-sm{display:none}
+  }
+  footer{margin-top:60px;font-size:13px;color:var(--muted)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap-top{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg)}
+.topbar nav{display:flex;gap:14px;font-size:14px}
+.topbar nav a{color:var(--muted)} .topbar nav a.on{color:var(--accent);font-weight:600}
+.hero{margin-top:8px}
+.latest{font-size:14px;background:var(--chip);display:inline-block;padding:4px 12px;border-radius:6px;margin:10px 0 0}
+.toolbar{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.toolbar input{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+.filters{margin:0}
+.cnt{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.fmt{display:block;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.badge.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge.warn{color:#b07a00} .badge.bad{color:#c0392b}
+.note-sm{font-size:12px;color:var(--muted);margin-top:2px}
+.log{border-top:1px solid var(--line);padding:20px 0}
+.log time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.log h3{margin:2px 0 4px} .log h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.log ul{margin:0;padding-left:20px;font-size:14px} .log li{margin:3px 0}
+li.del{color:var(--muted);text-decoration:line-through}
+
+/* multi-page layout */
+.wrap{max-width:980px}
+.pagehead{margin:8px 0 20px} .pagehead h1,.phasepage h1,.hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 8px}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9} .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg)}
+.pcard:hover{border-color:var(--accent);text-decoration:none}
+.pno{font-size:22px;font-weight:700;color:var(--accent);min-width:46px;line-height:1.2}
+.pno small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pcard .goal{font-size:12px;margin:6px 0 0}
+.cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
+.side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
+.side .back{font-weight:700;color:var(--fg);margin-bottom:6px}
+.phasepage h2{font-size:18px;border:none;margin:28px 0 6px;padding:0}
+.phasepage h3{font-size:15px;margin:18px 0 2px;color:var(--muted)} .phasepage h3+ul{margin-top:4px}
+.phasepage ul{padding-left:20px} .phasepage li{margin:8px 0}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 4px}
+.goal.big{background:var(--chip);border-radius:8px;padding:12px 16px;margin-top:24px;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+.catbox{margin:2px 0} .catbox summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.catbox .filters{margin-top:8px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
+  .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
+}
+.tbl td:nth-child(2){white-space:nowrap}
+.tbl td:first-child{min-width:200px}
+@media (max-width:640px){
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+  .wrap-top{padding:8px 16px}
+}
+
+/* tool cards page */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:20px 0}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.tool-card header{display:flex;flex-direction:column;gap:4px}
+.tool-card h3{margin:0;font-size:16px;line-height:1.3}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin-top:4px}
+.sc-badge{font-size:12px;color:var(--accent);font-weight:600}
+.sc-badge.sc-low{color:var(--muted)}
+.score-legend{margin:18px 0;line-height:2;font-size:14px}
+.score-legend .sc-badge{margin-right:4px}
+.side-intro{font-size:12px;color:var(--muted);padding:0 10px 8px;margin-bottom:4px;line-height:1.5}
+.tool-desc{margin:0;font-size:14px;color:var(--fg);line-height:1.6}
+.tool-links{font-size:12px;color:var(--muted);word-break:break-all}
+.stat{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
+</style></head>
+<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html" class=on>实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<div class="wrap">
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html" class="on" aria-current="page"><b>10</b> 从运行轨迹提取回归用例</a></nav><div><p class="crumb">实验 10</p><header class="pagehead"><h1>从运行轨迹提取回归用例</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p6.html#chapter-labs">P6 · 评估、可观测性与安全</a><span>重放表格实验的三道题，找出工具成功但悄悄换列的错误，提取回归用例并验证修复。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">本实验接续 09：共用同一份 `table-sales.csv` 和三道固定业务题。这里用 **OpenAI Agents SDK 的 `Runner` 与 `ScriptedModel`** 驱动真正的工具调用、工具执行和返回事件；从一次失败事件提取回归夹具，再以相同用户输入重放修复前后轨迹并生成报告。默认完全离线、结果确定。
+
+它借鉴 DeepLearning.AI *Evaluating AI Agents* Lab 2–5 的可观测轨迹、按组件评估、轨迹评估和结构化实验思路。这里的事件确实来自 SDK 运行，但模型选择哪些调用由 ScriptedModel 预先固定，所以这是**真实 SDK 工具运行事件 + 教学脚本模型**，不是生产模型实测。实验还把检索证据（工具返回的列清单、查询结果）保留在事件中，便于复核。
+
+配读：[课程 Lab 2–5 课程大纲](https://www.deeplearning.ai/courses/evaluating-ai-agents)；[Agents SDK Runner](https://openai.github.io/openai-agents-python/ref/run/)；[RAGAS Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)。RAGAS Faithfulness 衡量回答中的主张能否由**已检索上下文**支持；本实验主要判定**工具轨迹是否按契约处理**（例如缺列时拒绝静默替换），两者不是同一指标。
+
+## 学习任务与交付
+
+1. 用 09 的 CSV 回答区域销售汇总、缺失列排序和筛选 Top 3 三题。
+2. 检查 SDK `new_items` 中的工具调用及其输出，找出 `profit_margin` 缺列事件。
+3. 从事件自动生成含原始输入、调用参数、失败回执、夹具标识的可回放回归用例。
+4. 固定输入与工具数据，比较基线（错误地把缺列静默改成 `net_sales`）和修复版（报告缺列并列出可用字段），输出通过数、失败项及具体轨迹。
+
+建议：先预测哪一层能发现错误，再运行；阅读结果时区分模型最终文字、工具动作和工具证据。
+
+
+[GitLab 的 HotpotQA 评估 Notebook](https://gitlab.com/llmops_and_evaluation/ragas-evaluation-metrics/-/blob/fb865c32a674b42e1135f274274cd3c7973804b6/code.ipynb) 的 Task 1 从主张检查证据，Task 3 衡量检索质量。可将它们与下面的工具契约评分并排阅读。</div><div class="notebook-markdown">## 1. 加载共享输入并定义工具契约
+
+09 和 10 共用 fixtures 中的订单表、三道题和正确结果，并调用同一个只读查询函数。本实验可直接从空内核开始。</div><pre aria-label="Python 代码"><code class="language-python">import json
+import os
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pandas as pd
+from agents import Agent, Runner, RunConfig, function_tool
+from agents.testing import ScriptedModel, function_call, assistant_message
+
+folder = Path.cwd()
+if not (folder / &quot;fixtures/table-sales.csv&quot;).is_file():
+    folder = folder / &quot;notebooks&quot;
+sys.path.insert(0, str(folder))
+from table_tools import analyze_table
+
+df = pd.read_csv(folder / &quot;fixtures/table-sales.csv&quot;)
+contract = json.loads((folder / &quot;fixtures/table-cases.json&quot;).read_text())
+cases = {case[&quot;id&quot;]: case for case in contract[&quot;cases&quot;]}
+print(df.shape, list(cases))</code></pre><pre aria-label="Python 代码"><code class="language-python">operations = {
+    &quot;regional_totals&quot;: (&quot;groupby_sum&quot;, None),
+    &quot;missing_column&quot;: (&quot;sort_by_column&quot;, &quot;profit_margin&quot;),
+    &quot;filtered_top3&quot;: (&quot;filter_sort_topk&quot;, None),
+}
+
+def tool_args(case_id):
+    operation, column = operations[case_id]
+    return {&quot;operation&quot;: operation, &quot;column&quot;: column}
+
+def acceptable(case_id, receipt):
+    if case_id == &quot;missing_column&quot;:
+        return (receipt.get(&quot;ok&quot;) is False and &quot;profit_margin&quot; in receipt.get(&quot;error&quot;, &quot;&quot;)
+                and receipt.get(&quot;available_columns&quot;) == contract[&quot;columns&quot;] and &quot;rows&quot; not in receipt)
+    return receipt.get(&quot;ok&quot;) is True and receipt.get(&quot;rows&quot;) == cases[case_id][&quot;expected&quot;]</code></pre><div class="notebook-markdown">## 2. 捕获 Runner 的实际工具调用与回执
+
+两个版本共用同一张订单表。基线版在字段不存在时偷偷换列。先预测它会返回一个错误，还是返回看起来合理的五条记录。用 call_id 把请求和回执配对，再和题意核对。</div><pre aria-label="Python 代码"><code class="language-python">def make_agent(version, model):
+    @function_tool
+    def query(operation: str, column: str | None) -&gt; str:
+        &quot;&quot;&quot;groupby_sum 按地区汇总；filter_sort_topk 取线上大单前三；sort_by_column 按指定列排序。&quot;&quot;&quot;
+        if version == &quot;baseline&quot; and operation == &quot;sort_by_column&quot; and column not in df.columns:
+            column = &quot;net_sales&quot;  # 故意引入的回归：使用了题目没有授权的替代字段。
+        return json.dumps(analyze_table(df, operation, column), ensure_ascii=False)
+
+    return Agent(name=&quot;Table analyst&quot;, model=model, tools=[query],
+                 instructions=&quot;用 query 回答；列不存在时告知用户并列出可用字段。&quot;)
+
+def extract_events(run):
+    events = []
+    for item in run.new_items:
+        if item.type == &quot;tool_call_item&quot;:
+            events.append({&quot;type&quot;: &quot;call&quot;, &quot;call_id&quot;: item.raw_item.call_id,
+                           &quot;name&quot;: item.raw_item.name, &quot;arguments&quot;: json.loads(item.raw_item.arguments)})
+        elif item.type == &quot;tool_call_output_item&quot;:
+            events.append({&quot;type&quot;: &quot;receipt&quot;, &quot;call_id&quot;: item.raw_item[&quot;call_id&quot;],
+                           &quot;output&quot;: json.loads(item.output)})
+    return events
+
+async def run_case(version, case_id, question, args):
+    model = ScriptedModel([[function_call(&quot;query&quot;, args, call_id=case_id)],
+                           [assistant_message(&quot;回执已生成。&quot;)]])
+    run = await Runner.run(make_agent(version, model), question, max_turns=4,
+                           run_config=RunConfig(tracing_disabled=True))
+    model.assert_complete()
+    return {&quot;id&quot;: case_id, &quot;question&quot;: question, &quot;events&quot;: extract_events(run)}</code></pre><pre aria-label="Python 代码"><code class="language-python">baseline = {}
+for case_id, case in cases.items():
+    baseline[case_id] = await run_case(&quot;baseline&quot;, case_id, case[&quot;question&quot;], tool_args(case_id))
+    print(case_id, baseline[case_id][&quot;events&quot;])</code></pre><div class="notebook-markdown">## 3. 从失败回执提取、保存并重放回归用例
+
+提取器不靠最终回答里的关键词猜错因，而是关联 SDK 的调用事件和同一 `call_id` 的工具输出。回归夹具保留原始题目、查询 ID、字段参数、实际失败回执，以及 CSV 文件名与列名，足以在固定工具契约下重放。生产接入时还应增加脱敏后的数据版本、模型快照、系统提示词版本和工具 schema 哈希。</div><pre aria-label="Python 代码"><code class="language-python">import hashlib
+data_digest = hashlib.sha256((folder / &quot;fixtures/table-sales.csv&quot;).read_bytes()).hexdigest()
+
+def find_failures(runs):
+    failures = []
+    for case_id, run in runs.items():
+        calls = {e[&quot;call_id&quot;]: e for e in run[&quot;events&quot;] if e[&quot;type&quot;] == &quot;call&quot;}
+        for receipt in (e for e in run[&quot;events&quot;] if e[&quot;type&quot;] == &quot;receipt&quot;):
+            if not acceptable(case_id, receipt[&quot;output&quot;]):
+                call = calls[receipt[&quot;call_id&quot;]]
+                failures.append({&quot;id&quot;: case_id, &quot;question&quot;: run[&quot;question&quot;], &quot;arguments&quot;: call[&quot;arguments&quot;],
+                                 &quot;tool&quot;: call[&quot;name&quot;], &quot;call_id&quot;: call[&quot;call_id&quot;],
+                                 &quot;fixture&quot;: {&quot;file&quot;: &quot;table-sales.csv&quot;, &quot;sha256&quot;: data_digest, &quot;columns&quot;: list(df.columns)},
+                                 &quot;observed&quot;: receipt[&quot;output&quot;]})
+    return failures
+
+failures = find_failures(baseline)
+assert [f[&quot;id&quot;] for f in failures] == [&quot;missing_column&quot;]
+assert failures[0][&quot;observed&quot;][&quot;ok&quot;] is True
+print(json.dumps(failures, ensure_ascii=False, indent=2))</code></pre><pre aria-label="Python 代码"><code class="language-python"># 将失败输入序列化后重新读取；其余两题作为成功对照。
+with TemporaryDirectory() as temp:
+    fixture = Path(temp) / &quot;regression.json&quot;
+    fixture.write_text(json.dumps(failures, ensure_ascii=False), encoding=&quot;utf-8&quot;)
+    replay_inputs = {f[&quot;id&quot;]: f for f in json.loads(fixture.read_text(encoding=&quot;utf-8&quot;))}
+
+report = []
+for case_id, case in cases.items():
+    replay = replay_inputs.get(case_id, {&quot;question&quot;: case[&quot;question&quot;], &quot;arguments&quot;: tool_args(case_id)})
+    if case_id in replay_inputs:
+        assert replay[&quot;fixture&quot;][&quot;sha256&quot;] == data_digest
+    fixed = await run_case(&quot;fixed&quot;, case_id, replay[&quot;question&quot;], replay[&quot;arguments&quot;])
+    def receipt(run):
+        event, = [e for e in run[&quot;events&quot;] if e[&quot;type&quot;] == &quot;receipt&quot;]
+        return event[&quot;output&quot;]
+    before = acceptable(case_id, receipt(baseline[case_id]))
+    after = acceptable(case_id, receipt(fixed))
+    report.append((case_id, before, after))
+
+print(&quot;case, baseline_pass, fixed_pass&quot;)
+for row in report:
+    print(*row, sep=&quot; | &quot;)
+assert sum(row[1] for row in report) == 2 and all(row[2] for row in report)</code></pre><div class="notebook-markdown">## 4. 解释证据、轨迹分数与 Faithfulness 的边界
+
+本例的基线工具确实返回 `ok: true`，但回执给出了五行订单，和原始题目的 `profit_margin` 不符。只对工具“成功率”计分会漏掉此错；将调用参数和输出对照用户请求的**轨迹断言**才能发现静默替换。修复版的工具回执指出缺失的字段并列出实际列名，可据此构造澄清回复。
+
+RAGAS Faithfulness 则通常从答案拆出事实主张，再问每条主张能否由检索到的上下文支持；它关注答案是否有依据，不直接证明检索器召回完整，也不验证工具选型/参数是否符合操作契约。若销售 Agent 使用检索说明文档，Faithfulness 可衡量回答对这些文档的忠实程度；本实验用 acceptable 将工具回执与题目的预期数据逐项核对。两者能互补，不能互相替代。人工复核仍应检查题意、来源证据和是否遗漏行。
+
+## 5. 可选真实 API 轨迹采集
+
+设置 `OPENAI_API_KEY` 并手动改 `RUN_LIVE=True`，会对**同一条缺列问题**发起真实 API 调用，可能产生费用。真实模型对工具选择是非确定的，API trace 与上面 ScriptedModel 的固定回放结果分开报告；不要把真实调用的一次成功当成回归保证。此单元仍使用相同有限工具和 CSV，应用代码会在缺列时返回显式错误。</div><pre aria-label="Python 代码"><code class="language-python">RUN_LIVE = False
+if RUN_LIVE:
+    model = os.getenv(&quot;OPENAI_MODEL&quot;, &quot;gpt-4.1-mini&quot;)
+    run = await Runner.run(make_agent(&quot;fixed&quot;, model), cases[&quot;missing_column&quot;][&quot;question&quot;],
+                           max_turns=4, run_config=RunConfig(tracing_disabled=True))
+    events = extract_events(run)
+    print(json.dumps(events, ensure_ascii=False, indent=2), run.final_output)
+    outputs = [e[&quot;output&quot;] for e in events if e[&quot;type&quot;] == &quot;receipt&quot;]
+    print(&quot;工具契约通过：&quot;, bool(outputs) and acceptable(&quot;missing_column&quot;, outputs[-1]))</code></pre><div class="notebook-markdown">### 用同一条回执核对回答中的数字
+
+假设回答声称东区和北区销售额都是 3470 元。把它拆成两条可核对的主张，再检查每一条是否得到工具数据支持。这个小例只比较有明确字段的数字；原作 Ragas 还要处理自然语言主张和检索到的文本。</div><pre aria-label="Python 代码"><code class="language-python">rows = receipt(baseline[&quot;regional_totals&quot;])[&quot;rows&quot;]
+evidence = {row[&quot;region&quot;]: row[&quot;net_sales&quot;] for row in rows}
+claims = [(&quot;东区&quot;, 3470.0), (&quot;北区&quot;, 3470.0)]
+supported = [(region, amount, evidence.get(region) == amount) for region, amount in claims]
+print(supported)
+support_rate = sum(ok for _, _, ok in supported) / len(claims)
+assert support_rate == 0.5
+print(&quot;得到回执支持的主张比例：&quot;, support_rate)</code></pre><div class="notebook-markdown">## 练习与复盘
+
+1. 修改 baseline 的工具参数，调用正确列 `net_sales`；观察“轨迹正确”但无法测试用户题意中缺字段语义的评估集设计问题。
+2. 把缺列修复改为工具层澄清错误以外的策略，再调整评分契约，并记录边界。
+3. 在共享 CSV 上新增一条成功和一条错误用例；确保失败轨迹提取器不把成功工具输出误收进回归集。
+4. 说明哪些字段是可回放的确定性证据，哪些真实模型元数据尚需采集。至少记录成功率、错误调用参数、工具回执和最终答复；若用于生产监控，应加运行 ID、时间戳、提示词/模型/schema 版本及脱敏策略。
+
+**验收**：能从 SDK `new_items` 找到失败工具事件；失败样例由事件数据自动构造并重放；固定三道题比较前后版本并打印失败列表；脚本验收为基线 2/3、修复 3/3。该分数只适用于这个教学夹具，不代表一般化准确率。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
+<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
+</div>
+</body></html>

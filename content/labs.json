@@ -1,0 +1,12 @@
+[
+  {"id":"01-responses-tools","title":"Responses API 工具调用","phases":[{"id":"p0","task":"分别运行零次、多次和错误参数三种工具调用；确认每条工具回执都能关联到原始请求。","optional":false}]},
+  {"id":"02-agent-loop","title":"手写循环","phases":[{"id":"p1","task":"用同一问题比较预先规定步骤的 workflow 与根据工具结果选择下一步的 agent。","optional":false},{"id":"p2","task":"继续使用手写循环，分别记录拒绝操作前后的状态，以及子任务收到的输入和返回结果。","optional":false}]},
+  {"id":"03-agents-sdk","title":"Agents SDK","phases":[{"id":"p3","task":"在与手写版相同的任务中定位失败的工具调用，并指出 SDK 接管了哪些步骤。","optional":false}]},
+  {"id":"06-context-memory-mcp","title":"MCP 和用户记忆","phases":[{"id":"p4","task":"列出并调用一个只读工具，验证同一用户跨会话可读取记忆、另一用户无法读取。","optional":false}]},
+  {"id":"04-handoffs","title":"交接与研究任务","phases":[{"id":"p5","task":"用同一组取景地材料分别生成单 Agent 与委派版报告，并比较新增证据和额外成本。","optional":false}]},
+  {"id":"05-evaluate-traces","title":"失败轨迹与回归集","phases":[{"id":"p6","task":"找出失败步骤并固定用例比较两个版本，记录退化样例及原因。","optional":false}]},
+  {"id":"07-webhook-recovery","title":"Webhook 与重试","phases":[{"id":"p7","task":"模拟写入成功但回执丢失，重启本机服务并重放请求，用数据库行数验证幂等。","optional":false}]},
+  {"id":"08-group-relative-training","title":"SFT 与组内相对奖励","phases":[{"id":"p8","task":"在二动作策略上进行小规模训练，用三个随机种子与常数奖励对照并解释结果。","optional":true}]},
+  {"id":"09-table-agent","title":"可核验的表格分析","phases":[{"id":"p0","task":"用 12 条模拟订单核对地区汇总、未知字段报错和先筛选再排序，检查 Responses API 的工具回执是否符合预期。","optional":false},{"id":"p3","task":"对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，逐行核对工具回执与 Pandas 结果。","optional":false},{"id":"p6","task":"作为实验 10 的准备，先熟悉 09 的错列排序题和标准答案，再标出可从运行轨迹提取的关键证据。","optional":true}]},
+  {"id":"10-trace-regression","title":"从运行轨迹提取回归用例","phases":[{"id":"p6","task":"重放表格实验的三道题，找出工具成功但悄悄换列的错误，提取回归用例并验证修复。","optional":false}]}
+]

@@ -95,7 +95,7 @@ li.del{color:var(--muted);text-decoration:line-through}
 .pcard b{display:block;font-size:15px} .ps{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .pcard .goal{font-size:12px;margin:6px 0 0}
 .cta{background:var(--accent-soft);border-radius:10px;padding:6px 22px 14px;margin-top:36px}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
 .side{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px;font-size:13px}
 .side a{padding:5px 10px;border-radius:6px;color:var(--muted)} .side a b{color:var(--accent);margin-right:4px}
 .side a.on{background:var(--chip);color:var(--fg);font-weight:600} .side a:hover{text-decoration:none;background:var(--chip)}
@@ -112,14 +112,14 @@ li.del{color:var(--muted);text-decoration:line-through}
 .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .empty{text-align:center;color:var(--muted);padding:32px 0}
 @media (max-width:760px){
-  .layout{grid-template-columns:1fr} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .layout{grid-template-columns:minmax(0,1fr)} .side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
   .side .back{width:100%} .side a{background:var(--chip)} .side a:not(.back){font-size:12px}
   .pn{flex-direction:column} .pn a:last-child{text-align:left;margin:0}
 }
 .tbl td:nth-child(2){white-space:nowrap}
 .tbl td:first-child{min-width:200px}
 @media (max-width:640px){
-  .topbar nav{overflow-x:auto;white-space:nowrap;width:100%;gap:16px;padding-bottom:2px}
+  .topbar nav{flex-wrap:wrap;gap:4px 10px;font-size:13px}
   .wrap-top{padding:8px 16px}
 }
 
@@ -138,9 +138,44 @@ li.del{color:var(--muted);text-decoration:line-through}
 .tool-links{font-size:12px;color:var(--muted);word-break:break-all}
 .stat{font-size:12px;color:var(--muted)}
 .muted{color:var(--muted)}
+
+/* experiments and notebook previews */
+@media (max-width:760px){
+  .lab-side a.on{background:var(--accent-soft);color:var(--accent)}
+}
+.lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.lab-card h2{border:0;padding:0;margin:0;font-size:18px}
+.lab-card h2 a{color:var(--accent)}
+.lab-tasks,.phasepage .lab-tasks{list-style:none;margin:0;padding:0}
+.lab-tasks li,.phasepage .lab-tasks li{margin:0;padding:9px 0}
+.lab-tasks li+li{border-top:1px solid var(--line)}
+.lab-tasks li>span:last-child{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapter-labs{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phasepage .chapter-labs{margin-top:20px}
+.phasepage .chapter-labs h2{margin:0}
+#chapter-labs,#run{scroll-margin-top:110px}
+.notebook{margin-top:28px;overflow-wrap:anywhere}
+.notebook h2{font-size:21px;margin-top:30px}
+.notebook-markdown:not(.rendered){white-space:pre-wrap}
+.notebook pre,#run pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);font-size:13px;line-height:1.55;overflow-wrap:normal;tab-size:4}
+.notebook :not(pre)>code{background:var(--chip);border-radius:4px;padding:2px 4px}
+.notebook blockquote{margin-left:0;padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+.notebook img{max-width:100%}
+.notebook .token.comment{color:var(--muted)}
+.notebook .token.keyword,.notebook .token.boolean{color:#8343a4}
+.notebook .token.string{color:#236b46}
+.notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#155d92}
+.notebook .token.number,.notebook .token.operator{color:#9c451f}
+@media (prefers-color-scheme:dark){
+  .notebook .token.keyword,.notebook .token.boolean{color:#d8a2f1}
+  .notebook .token.string{color:#a7d6ac}
+  .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:#90c6fc}
+  .notebook .token.number,.notebook .token.operator{color:#f1aa7e}
+}
 </style></head>
 <body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
-<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html" class=on>关于</a><a href="changelog.html">更新日志</a></nav></div></div>
+<nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="labs.html">实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html" class=on>关于</a><a href="changelog.html">更新日志</a></nav></div></div>
 <div class="wrap">
 <header class="pagehead"><h1>关于</h1><p class="lead">毕业项目建议、学习建议，以及资料库与工具网站的评分标准。</p></header><section id="capstone">
 <h2>毕业项目建议</h2>
