@@ -1,14 +1,15 @@
 [
   {
     "date": "2026-11-29",
-    "summary": "本周两次运行共检查 313 条脚本候选与 21 条补充检索候选，收录 23 条新资料：既补入长任务循环、中文 Deep Agents 课程、Agent RL 复现实验与上下文自管理论文，也合并了本地已审的评测、记忆与 Harness 资料。复核时 Pi 可视化练习出现间歇性 TLS 失败，复查已恢复，保留观察。",
+    "summary": "本周两次运行共检查 313 条脚本候选与 21 条补充检索候选，收录 23 条新资料：既补入长任务循环、中文 Deep Agents 课程、Agent RL 复现实验与上下文自管理论文，也合并了本地已审的评测、记忆与 Harness 资料。复核时 Pi 可视化练习出现间歇性 TLS 失败，复查已恢复，保留观察。另按读者推荐补收 4 篇关于上下文工程、Claude Code 记忆和 Claude Agent SDK 的原文。补收 Pi 上下文压缩文章，附中文译文。",
     "stats": {
       "脚本候选": 313,
       "补充检索候选（去重后）": 21,
-      "新增": 23,
+      "新增": 28,
       "移除": 0,
       "近三周候选原文评分": 33,
-      "本地差异复核": 17
+      "本地差异复核": 17,
+      "读者推荐原文复核": 6
     },
     "added": [
       "dlai-evaluating-ai-agents",
@@ -33,7 +34,12 @@
       "datawhalechina-agentic-rl-lab",
       "decoding-ai-durable-long-running-agents",
       "arxiv-letting-models-manage-own-context",
-      "dlai-spec-driven-development-with-coding-agents"
+      "dlai-spec-driven-development-with-coding-agents",
+      "lance-martin-context-engineering-for-agents",
+      "claude-code-project-memory",
+      "anthropic-managing-context-on-claude-platform",
+      "anthropic-building-agents-with-claude-agent-sdk",
+      "earendil-how-compaction-works-in-pi"
     ],
     "changed": [],
     "removed": [],
@@ -41,7 +47,9 @@
       "P2 补上 Pi 双队列源码链接，P3 必读 DeepSeek Harness 文件工具，P5 选读子代理委派与结果交付。",
       "P0、P3 和 P6 串联同一份表格的工具调用、数值核对与失败回归。",
       "P4 增加邮件助手记忆对照与记忆写回，P5–P7 增加多数据源研究、评估和服务追踪配读，P8 增加奖励漏洞练习。",
-      "P8 选读加入 Hugging Face 多智能体通信训练实验，关注团队奖励和重试基线。"
+      "P8 选读加入 Hugging Face 多智能体通信训练实验，关注团队奖励和重试基线。",
+      "P3 增加 Claude Agent SDK 邮件助手案例，P4 增加上下文工程图解、Claude Code 自动记忆和上下文编辑选读。",
+      "P4 增加 Pi 上下文压缩的中英文配读和手动压缩检查。"
     ]
   },
   {

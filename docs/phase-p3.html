@@ -64,7 +64,7 @@
 
 /* site chrome */
 body{--page-width:1120px}
-.labs-page{--page-width:1520px}
+.wide-page{--page-width:1520px}
 .topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .wrap-top{padding-block:10px;display:grid;align-items:center;
   grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px}
@@ -181,7 +181,7 @@ li.del{color:var(--muted);text-decoration:line-through}
 .notebook .token.function,.notebook .token.class-name,.notebook .token.builtin{color:light-dark(#155d92,#90c6fc)}
 .notebook .token.number,.notebook .token.operator{color:light-dark(#9c451f,#f1aa7e)}
 </style></head>
-<body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
+<body class="wide-page"><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">Agent 开发指南</a>
 <nav><a href="index.html">首页</a><a href="path.html" class=on>学习路线</a><a href="labs.html">实验</a><a href="resources.html">资料库</a><a href="tools.html">工具网站</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a></nav>
 <label class="theme-control" hidden>主题 <select id="theme" aria-label="页面主题">
 <option value="auto">跟随系统</option><option value="light">亮色</option><option value="dark">暗色</option>
@@ -199,6 +199,7 @@ li.del{color:var(--muted);text-decoration:line-through}
       <li>横向对比：<a href="https://huggingface.co/learn/agents-course">HF Agents Course</a> Unit 2（<a href="https://github.com/huggingface/smolagents">smolagents</a> / LlamaIndex / LangGraph 同一问题三种写法）。其他框架可查 <a href="https://adk.dev/">Google ADK</a>、<a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a> 或 <a href="https://github.com/mastra-ai/mastra">Mastra</a>；可读 <a href="https://github.com/The-Pocket/PocketFlow">PocketFlow</a> 的 100 行骨架对照实现。</li>
       <li>给已有 Agent 加页面，任选一条。Python 路线用 <a href="https://github.com/gradio-app/gradio#chatbots-with-grchatinterface">Gradio ChatInterface</a> 包装只读资料查询工具，在浏览器里连续追问两轮，核对答案引用的文档。业务页面路线用 <a href="https://docs.copilotkit.ai/">CopilotKit</a> 把当前选中的工单传给助手，让用户修改回复草稿后确认保存；切换工单，检查保存的是哪一条。</li>
       <li>自定义聊天界面：选读 <a href="https://www.assistant-ui.com/docs/tools/tool-ui">assistant-ui 的 Tool UI</a>，将一次资料检索的等待、命中和失败分别渲染出来。已有 Python 服务端可选 <a href="https://developers.openai.com/api/docs/guides/custom-chatkit">OpenAI ChatKit 自托管集成</a>，给查询结果加一个选择按钮，验证点击后服务端收到所选记录的 ID。</li>
+      <li><a href="https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk">Building agents with the Claude Agent SDK</a>：重点读 Gather context 与 Verify your work，并跟着邮件助手例子梳理“收集上下文—采取行动—验证结果”的循环；把其中的工具与验证步骤和本阶段的 SDK 对比任务对照。</li>
     </ul>
 <div class="goal big">✔ 学完应做出：把 P2 的 agent 用一个框架重写，写一页笔记对比“框架帮你做了什么、藏了什么”。</div><nav class="pn"><a href="phase-p2.html">← P2 从零手写 Agent Harness（核心阶段）</a><a href="phase-p4.html">P4 上下文工程、记忆、RAG 与协议 →</a></nav></article></div>
 <footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·

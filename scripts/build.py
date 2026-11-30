@@ -319,7 +319,7 @@ def page(title: str, body: str, active: str, updated: str, desc: str = "") -> st
     desc = desc or "AI Agent 开发深入学习路线与持续更新的资料库：官方教程、社区课程、工程文章、论文与视频。"
     script = f"<script>{SEARCH_JS}</script>" if active == "refs" else (
              f"<script>{TOOLS_SEARCH_JS}</script>" if active == "tools" else "")
-    body_class = ' class="labs-page"' if active == "labs" else ""
+    body_class = ' class="wide-page"' if active in ("labs", "path", "refs") else ""
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
