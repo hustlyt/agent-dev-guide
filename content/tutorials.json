@@ -1,0 +1,7 @@
+[
+  {
+    "file": "codex-sandbox-tutorial.html",
+    "title": "Codex 沙箱原理详解",
+    "summary": "从一条命令理解沙箱与审批的分工，比较 Linux、macOS 和 Windows 的实现，附 seccomp 模拟器和可直接运行的实验。"
+  }
+]

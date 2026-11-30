@@ -8,6 +8,8 @@
 
 课程站点的「实验」菜单提供 Notebook 网页预览、关联章节和完整实验包。各阶段页面的「本章实验」列出该阶段要做的任务。[Jupyter 实验与运行说明](notebooks/README.md)包含本地启动方法。
 
+「专题教程」收录按学习需求生成的独立教程。新增时，将自包含的 HTML 放入 `documents/`，在 `content/tutorials.json` 登记文件名、标题和简介，再运行构建。
+
 ## 怎么更新
 
 每周一 09:00（北京时间）由定时任务自动运行，流程和质量标准见 [UPDATE_PLAYBOOK.md](UPDATE_PLAYBOOK.md)：

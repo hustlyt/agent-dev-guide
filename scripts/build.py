@@ -193,6 +193,7 @@ def changelog_html(log: list, by_id: dict) -> str:
 
 
 NAV = [("home", "index.html", "首页"), ("path", "path.html", "学习路线"), ("labs", "labs.html", "实验"),
+       ("tutorials", "tutorials.html", "专题教程"),
        ("refs", "resources.html", "资料库"),
        ("tools", "tools.html", "工具网站"), ("about", "about.html", "关于"),
        ("changelog", "changelog.html", "更新日志")]
@@ -467,6 +468,12 @@ def main() -> int:
 
     phases = json.loads((CONTENT / "phases.json").read_text(encoding="utf-8"))
     rd = lambda n: (CONTENT / n).read_text(encoding="utf-8")  # noqa: E731
+    tutorials = json.loads(rd("tutorials.json"))
+    tutorial_sources = {path.name: path for path in (ROOT / "documents").glob("*.html") if path.is_file()}
+    for tutorial in tutorials:
+        if tutorial["file"] not in tutorial_sources:
+            print(f'专题教程源文件不存在：documents/{tutorial["file"]}', file=sys.stderr)
+            return 1
     labs = json.loads(rd("labs.json"))
     phases_by_id = {p["id"]: p for p in phases}
     lab_ids = [lab["id"] for lab in labs]
@@ -516,6 +523,21 @@ def main() -> int:
             + f'<section class="cta"><h2>资料库</h2><p>{total} 条精选教程、文章、论文与视频，支持搜索与筛选。'
               '<a href="resources.html">打开资料库 →</a></p></section>')
     write("index.html", f"{TITLE}：学习路线与资料库", home, "home")
+
+    if tutorials:
+        (DOCS / "documents").mkdir()
+    tutorial_cards = []
+    for tutorial in tutorials:
+        filename = tutorial["file"]
+        shutil.copyfile(tutorial_sources[filename], DOCS / "documents" / filename)
+        tutorial_cards.append(
+            f'<article class="card"><h2><a href="documents/{e(filename)}">{e(tutorial["title"])}</a></h2>'
+            f'<p>{e(tutorial["summary"])}</p></article>'
+        )
+    tutorial_intro = "按学习需求生成的独立教程，集中收在这里，方便回看。"
+    write("tutorials.html", f"专题教程 · {TITLE}",
+          f'<header class="pagehead"><h1>专题教程</h1><p class="lead">{tutorial_intro}</p></header>'
+          + '<div class="grid">' + "".join(tutorial_cards) + "</div>", "tutorials", tutorial_intro)
 
     path_p0 = phases[0]
     path_p1 = phases[1]

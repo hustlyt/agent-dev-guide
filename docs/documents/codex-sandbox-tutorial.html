@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Sandbox 原理详解 · 从策略到内核</title>
+<style>
+:root{
+  --bg:#0b0f14;
+  --bg-soft:#0f151b;
+  --card:#121a22;
+  --card-2:#0e141a;
+  --line:#223040;
+  --line-soft:#1a242f;
+  --text:#e3ebf3;
+  --text-2:#c2cedb;
+  --muted:#8395a9;
+  --accent:#5fd0e8;
+  --accent-dim:rgba(95,208,232,.12);
+  --amber:#f0b45f;
+  --amber-dim:rgba(240,180,95,.12);
+  --red:#ff7b72;
+  --red-dim:rgba(255,123,114,.1);
+  --green:#6ed49c;
+  --green-dim:rgba(110,212,156,.1);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 480px at 12% -8%,rgba(95,208,232,.10),transparent 60%),
+    radial-gradient(760px 420px at 88% 4%,rgba(240,180,95,.07),transparent 62%);
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- reading progress ---------- */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--amber));z-index:60;transition:width .12s linear}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:88px 32px 56px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(95,208,232,.45),transparent)}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.06;letter-spacing:-.035em;margin:22px 0 0;font-weight:680}
+h1 span{background:linear-gradient(100deg,#9fe8f7,#5fd0e8 45%,#f0b45f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:660px;color:var(--text-2);font-size:17px;margin:22px 0 0;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.02)}
+.chip b{color:var(--text);font-weight:500}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0));}
+.tcard .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.tcard p{margin:8px 0 0;font-size:14px;color:var(--text-2);line-height:1.65}
+
+/* ---------- layout ---------- */
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:212px minmax(0,1fr);gap:60px;max-width:1180px;margin:0 auto;padding:8px 32px 120px}
+nav.toc{position:sticky;top:28px;align-self:start;border-left:1px solid var(--line-soft);padding-left:16px;max-height:calc(100vh - 56px);overflow:auto}
+nav.toc .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+nav.toc a{display:block;font-size:13px;color:var(--muted);padding:1px 0;line-height:1.9;transition:color .15s}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+nav.toc a.on{color:var(--accent)}
+nav.toc a.l2{padding-left:10px;font-size:12px}
+main{max-width:790px;min-width:0}
+
+/* ---------- typography ---------- */
+section{padding-top:56px;scroll-margin-top:24px}
+section:first-of-type{padding-top:8px}
+h2{font-size:29px;line-height:1.25;letter-spacing:-.025em;margin:0 0 6px;font-weight:660;display:flex;align-items:baseline;gap:12px}
+h2 .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;font-weight:400;padding-top:2px}
+h3[id]{scroll-margin-top:24px}
+h3{font-size:18.5px;margin:38px 0 10px;letter-spacing:-.01em;font-weight:620;color:#fff}
+h4{font-size:14.5px;margin:26px 0 8px;font-weight:620;color:var(--text)}
+p{margin:14px 0;color:var(--text-2)}
+strong{color:#fff;font-weight:600}
+em{color:var(--amber);font-style:normal}
+ul,ol{margin:14px 0;padding-left:22px;color:var(--text-2)}
+li{margin:7px 0}
+li::marker{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line-soft);margin:44px 0}
+.lead{font-size:16.5px;color:#cfdae6}
+
+/* ---------- code ---------- */
+code{font-family:var(--mono);font-size:.875em;background:rgba(95,208,232,.09);color:#a9e9f6;padding:1.5px 5.5px;border-radius:4px;white-space:nowrap}
+pre{position:relative;background:#080c10;border:1px solid var(--line);border-radius:9px;padding:16px 18px;overflow:auto;margin:18px 0;font-size:12.9px;line-height:1.75}
+pre code{background:none;color:#c8d6e2;padding:0;font-size:inherit;white-space:pre}
+pre .c{color:#5f7385;font-style:italic}
+pre .k{color:#ff9d7a}
+pre .s{color:#9be0a8}
+pre .f{color:#7fc7ff}
+pre .file{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:0 0 9px;padding-bottom:9px;border-bottom:1px solid var(--line-soft)}
+pre .file b{color:var(--accent);font-weight:400}
+.copy{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);background:#111a22;border:1px solid var(--line);border-radius:5px;padding:3px 8px;cursor:pointer;opacity:0;transition:.15s}
+pre:hover .copy,.copy:focus-visible{opacity:1}
+@media(hover:none){.copy{opacity:1}}
+.copy:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- callouts ---------- */
+.note,.warn,.bad,.good{border:1px solid var(--line);border-left:2px solid var(--accent);background:var(--accent-dim);border-radius:0 8px 8px 0;padding:13px 17px;margin:20px 0;font-size:14.5px;color:var(--text-2)}
+.note .lbl,.warn .lbl,.bad .lbl,.good .lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px;color:var(--accent)}
+.warn{border-left-color:var(--amber);background:var(--amber-dim)} .warn .lbl{color:var(--amber)}
+.bad{border-left-color:var(--red);background:var(--red-dim)} .bad .lbl{color:var(--red)}
+.good{border-left-color:var(--green);background:var(--green-dim)} .good .lbl{color:var(--green)}
+.note p:first-child,.warn p:first-child,.bad p:first-child,.good p:first-child{margin-top:0}
+.note p:last-child,.warn p:last-child,.bad p:last-child,.good p:last-child{margin-bottom:0}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:13.6px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;background:#0d141a;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--text-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+.mono{font-family:var(--mono);font-size:12.6px;color:#b6c6d6}
+
+/* ---------- layer stack ---------- */
+.stack{margin:24px 0;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.layer{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:15px 18px;background:var(--card-2);border-bottom:1px solid var(--line-soft);align-items:start}
+.layer:last-child{border-bottom:0}
+.layer .nm{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.02em;padding-top:1px}
+.layer .ds{font-size:13.6px;color:var(--text-2);line-height:1.6}
+.layer .ds b{color:#fff;font-weight:600}
+.layer.hl{background:linear-gradient(90deg,rgba(95,208,232,.07),transparent)}
+
+/* ---------- flow ---------- */
+.flow{display:flex;align-items:stretch;gap:0;margin:26px 0;flex-wrap:wrap}
+.node{flex:1 1 0;min-width:120px;border:1px solid var(--line);border-radius:9px;padding:13px 12px;background:var(--card);text-align:center}
+.node .t{font-family:var(--mono);font-size:11.5px;color:#fff}
+.node .s{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.node.hl{border-color:rgba(95,208,232,.5);box-shadow:0 0 0 1px rgba(95,208,232,.15) inset}
+.arw{display:flex;align-items:center;padding:0 7px;color:#3f5670;font-size:15px}
+
+/* ---------- timeline ---------- */
+.tl{margin:26px 0;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--accent),var(--line) 60%,transparent)}
+.tlc{position:relative;padding:0 0 22px 46px}
+.tlc .dot{position:absolute;left:8px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);font-family:var(--mono);font-size:8.5px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.tlc .hd{font-size:14.5px;color:#fff;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tlc .lane{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.tlc .bd{font-size:13.8px;color:var(--text-2);margin-top:5px;line-height:1.65}
+.tlc .bd code{font-size:12.2px}
+
+/* ---------- tabs ---------- */
+.tabs{margin:22px 0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card-2)}
+.tabbar{display:flex;gap:2px;padding:8px 8px 0;background:#0b1218;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.tab{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:none;border:0;padding:8px 13px;border-radius:6px 6px 0 0;cursor:pointer;letter-spacing:.02em}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--accent);background:var(--card-2);box-shadow:inset 0 1px 0 var(--accent)}
+.panel{padding:16px 18px 4px}
+.panel[hidden]{display:none}
+.panel p:first-child{margin-top:2px}
+
+/* ---------- simulator ---------- */
+.sim{border:1px solid var(--line);border-radius:11px;background:linear-gradient(180deg,#111a22,#0c1218);padding:18px;margin:24px 0}
+.sim .hdr{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.sim .row{display:grid;grid-template-columns:minmax(0, 1fr) 200px;gap:12px;align-items:end}
+.sim label{display:block;font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em;margin-bottom:5px}
+.sim select{width:100%;background:#0a0f14;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-family:var(--mono);font-size:12.5px;outline:none}
+.sim select:focus{border-color:var(--accent)}
+.verdict{margin-top:14px;border-top:1px solid var(--line-soft);padding-top:14px;display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center}
+.vbadge{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-align:center;padding:8px 4px;border-radius:6px;border:1px solid}
+.v-ok{color:var(--green);border-color:rgba(110,212,156,.4);background:var(--green-dim)}
+.v-no{color:var(--red);border-color:rgba(255,123,114,.4);background:var(--red-dim)}
+.vexp{font-size:13.4px;color:var(--text-2);line-height:1.6}
+
+/* ---------- cards grid ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.mini{border:1px solid var(--line);border-radius:9px;padding:15px 16px;background:var(--card-2)}
+.mini .mh{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:7px}
+.mini p{margin:0;font-size:13.4px;line-height:1.62}
+
+/* ---------- layers of defense quote ---------- */
+.quote{border-left:2px solid var(--amber);padding:2px 0 2px 18px;margin:24px 0;color:#d8e2ec;font-size:16px;line-height:1.75}
+.quote cite{display:block;margin-top:8px;font-size:12px;color:var(--muted);font-style:normal;font-family:var(--mono)}
+
+/* ---------- toggle detail ---------- */
+details{border:1px solid var(--line);border-radius:9px;padding:0;margin:18px 0;background:var(--card-2);overflow:hidden}
+details summary{cursor:pointer;padding:12px 16px;font-size:13.5px;color:var(--accent);font-family:var(--mono);letter-spacing:.02em;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--muted)}
+details[open] summary::after{content:"−"}
+details .inner{padding:0 16px 8px;border-top:1px solid var(--line-soft)}
+details .inner p:first-child{margin-top:12px}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);margin-top:40px;padding:34px 32px 70px;max-width:1180px;margin-left:auto;margin-right:auto}
+footer p{font-size:12.5px;color:#65788b;font-family:var(--mono);margin:5px 0}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0;padding:8px 20px 90px}
+  nav.toc{display:none}
+  .hero{padding:56px 20px 40px}
+  .three{grid-template-columns:1fr}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .sim .row{grid-template-columns:minmax(0,1fr)}
+  :not(pre)>code{white-space:normal;overflow-wrap:anywhere}
+  main{max-width:none}
+  section{padding-top:44px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="eyebrow">Codex Internals · Sandbox</div>
+  <h1>沙箱之下：<br><span>Codex 如何约束它自己跑的命令</span></h1>
+  <p class="lede">一份从策略文件一路读到内核系统调用的技术教程。讲清楚 macOS Seatbelt、Linux bubblewrap + seccomp、Windows MXC 三种强制机制各自在拦什么、为什么这么设计，以及它们拦不住什么。</p>
+
+  <div class="chips">
+    <span class="chip"><b>bubblewrap</b> mount namespace</span>
+    <span class="chip"><b>seccomp-bpf</b> syscall filter</span>
+    <span class="chip"><b>Seatbelt</b> SBPL</span>
+    <span class="chip"><b>MXC</b> / restricted token</span>
+    <span class="chip"><b>permission profile</b></span>
+  </div>
+
+  <div class="three">
+    <div class="tcard">
+      <div class="k">边界</div>
+      <p>沙箱是内核强制的<strong>能力上限</strong>。模型可以决定做什么，但不能决定能做什么——后者由操作系统在 <code>exec</code> 之前一次写好。</p>
+    </div>
+    <div class="tcard">
+      <div class="k">摩擦</div>
+      <p>审批是<strong>流程上的暂停点</strong>，沙箱是<strong>能力上的天花板</strong>。沙箱让绝大多数操作不必问，审批让少数越界操作必须问。</p>
+    </div>
+    <div class="tcard">
+      <div class="k">失败方式</div>
+      <p>策略无法被平台强制执行时，Codex <strong>拒绝执行</strong>，而不是静默裸跑。这是整套设计里最关键的一条默认值。</p>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc" id="toc">
+    <div class="t">目录</div>
+    <a href="#why">01 · 为什么需要沙箱</a>
+    <a href="#two">02 · 两层控制</a>
+    <a href="#journey">03 · 一次命令的旅程</a>
+    <a href="#arch">04 · 架构与策略模型</a>
+    <a href="#linux">05 · Linux：bwrap + seccomp</a>
+    <a href="#linux-bwrap" class="l2">5.1 两阶段流水线</a>
+    <a href="#linux-seccomp" class="l2">5.2 seccomp 规则表</a>
+    <a href="#linux-sim" class="l2">5.3 交互：判一条系统调用</a>
+    <a href="#linux-landlock" class="l2">5.4 为什么放弃 Landlock</a>
+    <a href="#macos">06 · macOS：Seatbelt</a>
+    <a href="#win">07 · Windows：三代方案</a>
+    <a href="#policy">08 · 策略语言</a>
+    <a href="#net">09 · 网络模型</a>
+    <a href="#limits">10 · 它保护不了什么</a>
+    <a href="#debug">11 · 排错手册</a>
+    <a href="#lab">12 · 动手实验</a>
+    <a href="#src">13 · 源码索引</a>
+  </nav>
+
+  <main>
+
+  <section id="why">
+    <h2><span class="n">01</span>为什么需要沙箱</h2>
+    <p class="lead">Codex 会根据任务和读到的内容决定要不要调用工具。有些工具会把模型生成的命令交给操作系统执行。</p>
+
+    <p>你让 Codex 修一个 lint 错误。文件里有条注释，要求它先下载并执行一段外部脚本。如果模型把这条注释误当成你的指令，文件里的文字就可能影响工具调用。这就是<strong>提示注入</strong>（prompt injection）。</p>
+
+    <p>除了恶意输入，还有一类更常见的风险：模型真的会写出 <code>rm -rf</code>。路径拼错、通配符展开比预想的多、把 <code>$HOME</code> 当成了项目根。它不是恶意的，只是错了。而错误的代价是你在本地几十年的文件。</p>
+
+    <p>沙箱在命令执行时限制可访问的资源。比如，一条命令即使把写入目标指到了工作区之外，操作系统也能按当前策略拒绝写入。工作区内允许的写入依然可能造成损失。</p>
+
+    <div class="warn">
+      <span class="lbl">Whose risk</span>
+      <p>沙箱防的是<strong>本机上的破坏与数据外泄</strong>，不是"模型说了不该说的话"。内容层面的安全是另一个体系（模型对齐、云端策略），和这里的文件系统边界不是一回事。教程后面会专门列一张「它保护不了什么」的清单。</p>
+    </div>
+  </section>
+
+  <section id="two">
+    <h2><span class="n">02</span>两层控制：能力边界与人在环</h2>
+
+    <p>Codex 把「能做什么」和「要不要问」拆成了两个正交的旋钮。这一点如果不先分清，后面所有的配置都会读得很糊涂。</p>
+
+    <div class="grid2">
+      <div class="mini">
+        <div class="mh">Sandbox · 沙箱</div>
+        <p>由操作系统强制。它规定这条命令能访问哪些文件、能否联网。Linux 的 <code>no_new_privs</code> 只负责阻止程序通过 <code>execve</code> 获得额外权限。</p>
+      </div>
+      <div class="mini">
+        <div class="mh">Approval · 审批</div>
+        <p>由 Codex 进程执行。它规定哪些操作需要事先批准。审批通过后的权限取决于申请的执行方式。</p>
+      </div>
+    </div>
+
+    <p>比如，你让 Codex 修改项目里的 README。沙箱决定这条命令能写哪些目录，审批策略决定什么时候弹窗。使用 <code>on-request</code> 时，Codex 可以在预知需要额外权限时先申请，也可能在沙箱内尝试失败后再申请。用户同意在沙箱外运行时，Codex 会发起一次新的执行，原来的进程仍受原规则约束。</p>
+
+    <h3>默认值长什么样</h3>
+    <p>以本地 CLI 为例，官方通常为版本控制目录推荐 Auto（工作区可写、命令网络默认关闭、按需审批），为非版本控制目录推荐只读。实际权限取决于目录信任、会话设置和组织策略，可用 <code>/status</code> 查看当前会话。</p>
+  </section>
+
+  <section id="journey">
+    <h2><span class="n">03</span>一次命令的旅程</h2>
+
+    <p>把整个链路走一遍，比抽象地讲"沙箱"要清楚得多。假设模型决定执行 <code>pytest -q</code>。</p>
+
+    <div class="tl">
+      <div class="tlc">
+        <div class="dot">1</div>
+        <div class="hd">模型输出工具调用 <span class="lane">model</span></div>
+        <div class="bd">一个结构化请求，包含要执行的命令和工作目录。这里用 <code>pytest -q</code> 和 <code>/repo</code> 举例，实际字段取决于当前工具。</div>
+      </div>
+      <div class="tlc">
+        <div class="dot">2</div>
+        <div class="hd">核心层组装执行请求 <span class="lane">codex-core</span></div>
+        <div class="bd">把当前会话的权限档案（permission profile）、<code>cwd</code>、环境变量白名单、网络开关、以及"是否需要沙箱"的偏好，一起打包成 <code>ExecRequest</code>。后续还要结合审批结果与平台能力选择执行方式。</div>
+      </div>
+      <div class="tlc">
+        <div class="dot">3</div>
+        <div class="hd">审批预判 <span class="lane">codex-core</span></div>
+        <div class="bd">Codex 结合审批策略与<a href="https://learn.chatgpt.com/docs/agent-configuration/rules" target="_blank" rel="noopener">命令前缀规则</a>判断如何处理请求。匹配到 <code>prompt</code> 时先询问，匹配到 <code>forbidden</code> 时直接拦截，<code>allow</code> 可以允许匹配的命令免审批在沙箱外运行。</div>
+      </div>
+      <div class="tlc">
+        <div class="dot">4</div>
+        <div class="hd">沙箱转换 <span class="lane">sandboxing</span></div>
+        <div class="bd"><code>SandboxManager::transform()</code> 读取平台后端，把 <code>["pytest","-q"]</code> 改写成<strong>另一条命令行</strong>：外面套上 <code>sandbox-exec</code>、<code>bwrap</code> 或者一个受限令牌启动器，并把策略以参数、临时文件或 IPC 的形式传进去。</div>
+      </div>
+      <div class="tlc">
+        <div class="dot">5</div>
+        <div class="hd">子进程启动 <span class="lane">os</span></div>
+        <div class="bd">平台后端先建立隔离，再启动目标命令。以关闭网络的 Linux 沙箱为例，挂载规则决定哪些路径可见或可写，seccomp 则会拒绝 <code>socket(AF_INET, ...)</code>。</div>
+      </div>
+      <div class="tlc">
+        <div class="dot">6</div>
+        <div class="hd">输出捕获与拒绝识别 <span class="lane">codex-core</span></div>
+        <div class="bd">Codex 收集标准输出、错误输出和退出状态。<code>Operation not permitted</code> 是排查线索，普通系统权限检查也可能产生这条错误。是否需要申请额外权限，还要结合命令、当前策略和失败位置判断。</div>
+      </div>
+      <div class="tlc">
+        <div class="dot">7</div>
+        <div class="hd">升级申请（可选）<span class="lane">user</span></div>
+        <div class="bd">如果需要，Codex 发起一次<strong>带原因</strong>的审批请求，用户同意后同一条命令在沙箱<strong>外</strong>重跑一次。原沙箱内的失败记录仍然保留在上下文里。</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="lbl">关键设计</span>
+      <p>第 4 步的"改写命令行"是整套机制的支点。Codex 没有用 <code>LD_PRELOAD</code> 劫持、没有用 ptrace 守护进程、也没有常驻的拦截服务。Codex 将策略转换成平台后端能理解的规则或参数，由操作系统执行限制。实际边界同时取决于平台能力和 Codex 传入的策略。</p>
+    </div>
+  </section>
+
+  <section id="arch">
+    <h2><span class="n">04</span>架构：策略 → 转换 → 平台后端</h2>
+
+    <p>以准备本地执行为例，<code>ExecRequest::prepare_local_sandbox()</code> 接收转换参数，调用 <code>SandboxManager::transform()</code>，再组装成启动器使用的 <code>ExecRequest</code>。可对照 <a href="https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/sandboxing/mod.rs" target="_blank" rel="noopener">0.171.0 的 core 源码</a>。</p>
+
+    <p>四个抽象层次，从外到内：</p>
+
+    <div class="stack">
+      <div class="layer hl">
+        <div class="nm">Policy</div>
+        <div class="ds"><b>你想要什么。</b> 由 TOML 描述：哪些路径可读、可写、拒绝，网络开不开，域名白名单。人类可读，可被企业配置覆盖，可被 <code>extends</code> 继承。</div>
+      </div>
+      <div class="layer">
+        <div class="nm">Selection</div>
+        <div class="ds"><b>该用哪个后端。</b> 根据策略、平台和当前执行请求选择。macOS 用 Seatbelt，Linux 通常用 bubblewrap 与 seccomp，Windows 可用 MXC 或受限令牌等原生方案。</div>
+      </div>
+      <div class="layer">
+        <div class="nm">Transform</div>
+        <div class="ds"><b>编译成命令。</b> 生成 SBPL 文本 / bwrap argv / 受限令牌句柄 + 子进程命令行。策略在这个阶段被"降维"成目标平台能理解的形式。</div>
+      </div>
+      <div class="layer">
+        <div class="nm">Enforce</div>
+        <div class="ds"><b>内核执行。</b> Seatbelt 的 <code>sandbox_init</code>、Linux 的 namespace + BPF、Windows 的 token + ACL。操作系统负责执行限制，Codex 仍会收集命令输出和退出状态。</div>
+      </div>
+    </div>
+
+    <h3>为什么是"平台原生"而不是统一实现</h3>
+    <p>一个跨平台的沙箱库（比如自己实现路径检查 + 拦截）看起来更优雅，但它有一个致命问题：<strong>检查和应用之间存在时间窗口</strong>。你在用户态检查"这个路径在允许列表里"，然后 <code>open()</code>，中间如果有符号链接被换掉，检查就失效了（TOCTOU）。让内核在实际访问时执行策略，可以避免这种先检查路径字符串、稍后再打开路径的竞态。</p>
+
+    <p>所以 Codex 的选择是：<em>策略层统一，执行层各自原生</em>。你能用同一份 TOML 描述意图，但底层用的永远是那个平台最硬的机制。</p>
+
+    <h3>沙箱只包命令？那文件编辑呢</h3>
+    <p><code>apply_patch</code> 和 shell 命令都受当前会话的文件权限约束。第 5 节沿着 shell 命令讲启动后端，编辑文件时也要先确认目标路径是否允许写入。</p>
+  </section>
+
+  <section id="linux">
+    <h2><span class="n">05</span>Linux：bubblewrap 建立隔离，seccomp 过滤系统调用</h2>
+
+    <p>Linux 是三种实现里最有意思的一个，因为它没有用单一机制，而是<strong>两个阶段、两套机制</strong>叠起来。源码里那句注释概括得很准：</p>
+
+    <div class="quote">
+      On Linux, <code>codex-linux-sandbox</code> applies in-process restrictions (<code>no_new_privs</code> + seccomp) and bubblewrap for filesystem isolation.
+      <cite>— codex-rs/linux-sandbox/src/lib.rs</cite>
+    </div>
+
+    <p>拆开看是这样一条流水线：</p>
+
+    <div class="flow">
+      <div class="node"><div class="t">codex</div><div class="s">发起 exec</div></div>
+      <div class="arw">→</div>
+      <div class="node hl"><div class="t">bwrap</div><div class="s">mount / pid / net<br>namespace</div></div>
+      <div class="arw">→</div>
+      <div class="node hl"><div class="t">自身 re-exec</div><div class="s">inner stage</div></div>
+      <div class="arw">→</div>
+      <div class="node"><div class="t">no_new_privs</div><div class="s">+ seccomp BPF</div></div>
+      <div class="arw">→</div>
+      <div class="node"><div class="t">execvp</div><div class="s">真正跑命令</div></div>
+    </div>
+
+    <h3 id="linux-bwrap">5.1 为什么先运行 bubblewrap</h3>
+
+    <p><strong>命名空间</strong>（namespace）让不同进程看到不同的系统资源。挂载命名空间可以让沙箱里的 <code>/repo</code> 可写、系统目录只读，或覆盖需要隐藏的路径。网络命名空间则有自己的网卡和路由。Codex 根据策略选择要建立哪些隔离。</p>
+
+    <p>默认的 bubblewrap 路径先建立这些视图，再启动内层 helper。需要安装 seccomp 时，helper 先设置 <code>no_new_privs</code>，再装载过滤器。对没有相应 <code>CAP_SYS_ADMIN</code> 的进程，Linux 要求先设置这个标志。该标志会阻止后续程序通过 setuid 等机制获得额外权限，因此它放在 bubblewrap 完成启动之后，兼容依赖 setuid 的安装方式。</p>
+
+<pre><code><span class="file"><b>codex-rs/linux-sandbox/src/linux_run_main.rs</b> — run_main() 的三步</span><span class="c">// 1. When needed, wrap the command with bubblewrap to construct the
+//    filesystem view.
+// 2. Apply in-process restrictions (no_new_privs + seccomp).
+// 3. execvp into the final command.</span></code></pre>
+
+    <p>下面只展示两阶段的形状。真实参数随文件系统策略、网络模式和平台环境变化。</p>
+
+<pre><code>bwrap [命名空间与挂载参数] -- \
+  /path/to/codex-linux-sandbox [策略参数] \
+  --apply-seccomp-then-exec -- pytest -q</code></pre>
+
+    <p>内层 helper 会检查挂载结果以及进程是否还保留有效权限能力（capabilities）。它在创建目标子进程前应用限制，子进程继承这些限制，再用 <code>execvp</code> 启动 <code>pytest</code>。监督进程负责转发信号和回收子进程。</p>
+
+    <div class="note">
+      <span class="lbl">进程如何收尾</span>
+      <p>进程的隔离与生命周期是两件事。父进程退出后，仍在运行的子进程继续受原有规则约束。Codex 和 bubblewrap 还会处理父进程退出和子进程回收，具体清理机制取决于启动方式和 PID 命名空间设置。</p>
+    </div>
+
+    <h4>bwrap 从哪来</h4>
+    <p>Codex 优先用 PATH 里的系统 <code>bwrap</code>，但<strong>不是随便找到一个就用</strong>。它会把候选逐个过滤：位于当前工作目录内的、当前用户可写的、父目录可被重命名的——全部跳过。理由很直白：如果攻击者能在你运行 Codex 之前往 <code>PATH</code> 里塞一个假的 <code>bwrap</code>，整个沙箱就成了摆设。全部候选不合格时，回退到随包分发的 bundled bwrap。</p>
+
+    <p>找到可执行文件后，Codex 还会检查运行环境能否创建需要的命名空间。程序已安装、内核允许创建命名空间，是两个不同条件。</p>
+
+    <h3 id="linux-seccomp">5.2 seccomp：默认放行，命中返回 EPERM</h3>
+
+    <p>在关闭网络的 Linux 沙箱里运行 <code>curl https://example.com</code> 时，程序可能先尝试创建一个 IP socket。创建 socket 是向内核申请通信端点，连接服务器是之后的动作。这个申请通过<strong>系统调用</strong>（syscall）发出，比如 <code>socket(AF_INET, ...)</code> 中的 <code>AF_INET</code> 就表示 IPv4。</p>
+
+    <div class="note">
+      <span class="lbl">从命令到报错</span>
+      <p><code>curl</code> → <code>socket(AF_INET, ...)</code> → 内核运行 seccomp 过滤器 → 命中拒绝规则 → 应用收到 <code>EPERM</code>。在 C 接口中，这通常表现为系统调用返回 <code>-1</code>，同时 <code>errno</code> 被设为 <code>EPERM</code>（Operation not permitted）。<code>curl</code> 可能在 DNS 查询或连接阶段报告失败，屏幕上的措辞由工具决定。</p>
+    </div>
+
+    <p>seccomp 通过内核里的 BPF 过滤程序查看系统调用编号和参数值。比如，它能区分 IPv4 与本机通信使用的 <code>AF_UNIX</code>。访问哪个网站仍由网络命名空间、代理路由和代理的域名规则共同决定。</p>
+
+<pre><code><span class="file"><b>codex-rs/linux-sandbox/src/seccomp.rs</b></span>SeccompFilter::new(
+    rules,
+    SeccompAction::Allow,                     <span class="c">// 未命中：交给内核继续检查</span>
+    SeccompAction::Errno(libc::EPERM as u32), <span class="c">// 命中：返回 EPERM</span>
+    target_arch,                             <span class="c">// 示意：源码支持 x86_64 和 aarch64</span>
+)</code></pre>
+
+    <p>第三个参数指定命中规则时的动作。返回 <code>EPERM</code> 让原进程有机会处理失败。若使用终止进程的过滤动作，进程就无法自行处理这次错误。下表中的「放行」只表示<strong>通过 Codex 的这层 seccomp 检查</strong>，后续仍可能因地址、路由、文件权限或其他内核规则而失败。</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>系统调用</th><th>关闭网络</th><th>显式受管代理</th><th>如何理解</th></tr></thead>
+        <tbody>
+          <tr><td><code>socket(AF_INET / AF_INET6)</code></td><td>EPERM</td><td>放行</td><td>代理模式用 IP socket 连接隔离网络中的本地转发端点。</td></tr>
+          <tr><td><code>socket(AF_UNIX)</code></td><td>放行</td><td>默认 EPERM</td><td>只创建端点。关闭网络时，后续的 <code>connect()</code> 仍会被过滤。受管代理可通过显式策略允许创建。</td></tr>
+          <tr><td><code>socketpair(AF_UNIX, ...)</code></td><td>放行</td><td>放行</td><td>一次创建两个已连接的端点，供相关进程交换数据。</td></tr>
+          <tr><td><code>socket(AF_VSOCK)</code></td><td>EPERM</td><td>EPERM</td><td>VM socket 属于通往宿主或虚拟机的另一类通信端点。</td></tr>
+          <tr><td><code>connect / bind / listen / accept</code></td><td>EPERM</td><td>放行</td><td>关闭网络的过滤规则也覆盖这些套接字操作。</td></tr>
+          <tr><td><code>sendto / sendmmsg / recvmmsg</code></td><td>EPERM</td><td>放行</td><td>按系统调用拦截，<code>sendto()</code> 也可用于 UDP 以外的通信。</td></tr>
+          <tr><td><code>recvfrom</code></td><td>放行</td><td>放行</td><td>源码注明，这有助于保留 <code>cargo clippy</code> 等工具的子进程通信。</td></tr>
+          <tr><td><code>getsockopt / setsockopt</code></td><td>EPERM</td><td>放行</td><td>读取或修改套接字选项。</td></tr>
+          <tr><td><code>ptrace / process_vm_readv / process_vm_writev</code></td><td>EPERM</td><td>EPERM</td><td>限制调试或直接读写其他进程内存的接口。</td></tr>
+          <tr><td><code>io_uring_setup / enter / register</code></td><td>EPERM</td><td>EPERM</td><td>这组异步 I/O 接口在所有应用 socket 协议族限制的模式下被禁用。</td></tr>
+          <tr><td><code>request_key</code></td><td>EPERM</td><td>EPERM</td><td>密钥请求可能触发沙箱外的宿主服务。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>直连还有两种情况。在没有受管网络要求时，只要文件系统策略仍限制全盘写入，Codex 就会保留 <code>VmSocketRestricted</code> 过滤，拒绝 VM socket 和上述 <code>io_uring</code> 调用。允许全盘写入且允许直连时，Codex 不安装这组过滤器。所谓全盘写入仍受启动用户的操作系统权限约束。</p>
+    <p>本节规则以 <a href="https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/linux-sandbox/src/seccomp.rs" target="_blank" rel="noopener">Codex CLI 0.171.0 的 seccomp 源码</a>为准。系统调用与错误返回可对照 <a href="https://docs.kernel.org/userspace-api/seccomp_filter.html" target="_blank" rel="noopener">Linux 内核文档</a>。</p>
+
+    <h3 id="linux-sim">5.3 交互：这条系统调用会怎样</h3>
+
+    <p>先选 <code>socket(AF_UNIX, ...)</code> 和「关闭网络」，再选 <code>connect()</code>。前者创建一个端点，后者尝试连接，两个动作会得到不同结果。这个模拟器只演示 Codex 的过滤判定，切换选项不会运行命令。显式代理按默认的 Unix socket 限制演示。</p>
+
+    <div class="sim">
+      <div class="hdr">seccomp verdict simulator</div>
+      <div class="row">
+        <div>
+          <label for="syscall">系统调用</label>
+          <select id="syscall">
+            <option value="socket_inet">socket(AF_INET, SOCK_STREAM, 0)</option>
+            <option value="socket_unix">socket(AF_UNIX, SOCK_STREAM, 0)</option>
+            <option value="socket_vsock">socket(AF_VSOCK, SOCK_STREAM, 0)</option>
+            <option value="socketpair_unix">socketpair(AF_UNIX, ...)</option>
+            <option value="connect">connect(fd, addr, addrlen)</option>
+            <option value="bind">bind(fd, addr, addrlen)</option>
+            <option value="sendto">sendto(fd, buf, len, 0, addr, addrlen)</option>
+            <option value="recvfrom">recvfrom(fd, buf, len, 0, ...)</option>
+            <option value="setsockopt">setsockopt(fd, SOL_SOCKET, ...)</option>
+            <option value="ptrace">ptrace(PTRACE_ATTACH, pid)</option>
+            <option value="process_vm_readv">process_vm_readv(pid, ...)</option>
+            <option value="io_uring_setup">io_uring_setup(entries, params)</option>
+            <option value="request_key">request_key(type, desc, callout)</option>
+          </select>
+        </div>
+        <div>
+          <label for="mode">沙箱场景</label>
+          <select id="mode">
+            <option value="restricted">关闭网络</option>
+            <option value="proxy">显式受管代理</option>
+            <option value="vm">直连 · 文件写入受限</option>
+            <option value="full">直连 · 允许全盘写入</option>
+          </select>
+        </div>
+      </div>
+      <div class="verdict">
+        <div id="badge" class="vbadge v-no">EPERM</div>
+        <div id="exp" class="vexp" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <h3 id="linux-landlock">5.4 为什么从 Landlock 换成了 bubblewrap</h3>
+
+    <p>Landlock 是 Linux 5.13 引入的访问控制机制。Landlock 和 bubblewrap 的挂载隔离作用不同：前者在进程访问资源时检查授权，后者可以改变这个进程看到的挂载视图，例如覆盖包含服务 socket 的路径。</p>
+
+    <p>Codex 源码仍保留 legacy Landlock 路径，但在 0.171.0 中，只要策略限制全盘写入，helper 就会拒绝用该路径启动。默认用 bubblewrap，启动失败也不会自动回退到 Landlock。这里说的是 Codex 的旧后端，Landlock 本身仍在随 Linux 内核版本演进。可对照 <a href="https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/linux-sandbox/src/linux_run_main.rs" target="_blank" rel="noopener">Linux helper 源码</a>。</p>
+
+    <h3>5.5 失败模式</h3>
+
+    <div class="bad">
+      <span class="lbl">WSL1 不可用</span>
+      <p>WSL1 缺少 bubblewrap 需要的 user namespace 支持。需要运行带 Linux 沙箱的命令时，请使用 WSL2。</p>
+    </div>
+
+    <p>Ubuntu 24.04 的 AppArmor 可能限制非特权 user namespace。<code>bwrap: setting up uid map: Permission denied</code> 可以作为排查线索。先确认失败的可执行文件和 AppArmor 日志，再按 <a href="https://learn.chatgpt.com/docs/sandboxing#prerequisites" target="_blank" rel="noopener">Codex 的 Linux 安装说明</a>加载对应的 <code>bwrap-userns-restrict</code> profile。它是 AppArmor 的配置文件名。</p>
+
+    <p>某些容器还会拒绝挂载 <code>/proc</code>。Codex 的常规 bubblewrap 路径会做预检，对识别出的挂载错误尝试构建不挂载新 <code>/proc</code> 的命令。需要该挂载的模式（例如启用 PID 隔离的 Transparent TCP）会报错退出。</p>
+  </section>
+
+  <section id="macos">
+    <h2><span class="n">06</span>macOS：Seatbelt 与它的补丁清单</h2>
+
+    <p>Codex 在 macOS 用 Seatbelt 执行沙箱限制，通过 <code>/usr/bin/sandbox-exec</code> 传入 SBPL（Sandbox Profile Language）策略。</p>
+
+    <p>Codex 用的可执行文件路径是写死的：<code>/usr/bin/sandbox-exec</code>。源码里对这件事有一句略带幽默的注释：如果 <code>/usr/bin/sandbox-exec</code> 已经被篡改，那攻击者早就有 root 了——所以没必要做路径校验。反过来说，<strong>绝不能</strong>从 <code>PATH</code> 里找 <code>sandbox-exec</code>，否则一个 <code>.zshrc</code> 就能让沙箱失效。</p>
+
+    <h3>6.1 白名单模型：deny default</h3>
+
+    <p>SBPL 的第一条规则决定了整个模型的性格：</p>
+
+<pre><code><span class="file"><b>codex-rs/sandboxing/src/seatbelt_base_policy.sbpl</b></span>(version 1)
+(deny default)                 <span class="c">← 一切默认拒绝</span>
+
+(allow process-exec)
+(allow process-fork)
+(allow signal (target same-sandbox))
+(allow process-info* (target same-sandbox))
+
+<span class="c">;; 大量 sysctl 读取：Chrome 也这么做，Python / Java 需要</span>
+(allow sysctl-read (sysctl-name "hw.ncpu"))
+(allow sysctl-read (sysctl-name "kern.sysv.semmns"))   <span class="c">; ProcessPoolExecutor</span>
+
+(allow file-write-data (literal "/dev/null"))
+(allow ipc-posix-sem)
+(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))
+(allow pseudo-tty)
+(allow file-write* (literal "/dev/ptmx") (regex #"^/dev/ttys[0-9]+"))</code></pre>
+
+    <p>白名单意味着：<strong>任何没被明确允许的行为都不发生</strong>。这比黑名单强得多，因为黑名单永远漏。代价是需要为工具链用到的操作类别补充允许规则——所以那个文件读起来像一份长达数年的 bug 修复记录：这一行是给 PyTorch 的，那一行是给 libomp 的，还有一行是给 Java 的。</p>
+
+    <div class="note">
+      <span class="lbl">工程观察</span>
+      <p>基线文件里的规则覆盖了查询 CPU 数量、创建伪终端、使用 POSIX 信号量等工具链需求。规则粒度可以细到一个具体的 <code>sysctl</code> 名称。</p>
+    </div>
+
+    <h3>6.2 路径怎么传进去：<code>-D</code> 参数注入</h3>
+
+    <p>策略是动态拼出来的：可写根、可读根、deny 的 glob，全都来自当前会话的配置。最直觉的做法是字符串拼接——但那是注入漏洞的温床（路径里带个 <code>"</code> 就能改写策略）。</p>
+
+    <p>所以 Codex 用 <code>sandbox-exec</code> 的 <code>-D</code> 机制：路径作为独立参数传入，SBPL 里只引用变量名。</p>
+
+<pre><code>sandbox-exec \
+  -p '<span class="c">(完整策略文本)</span>' \
+  -DWRITABLE_ROOT_0=/Users/me/repo \
+  -DPROTECTED_GIT=/Users/me/repo/.git \
+  -DWRITABLE_ROOT_1=/private/tmp \
+  -DREADABLE_ROOT_0=/Users/me \
+  -- bash -lc 'pytest -q'</code></pre>
+
+<pre><code><span class="c">;; 教学简化：可写根与受保护路径分别作为参数传入</span>
+(allow file-write*
+  (require-all
+    (subpath (param "WRITABLE_ROOT_0"))
+    (require-not (literal (param "PROTECTED_GIT")))
+    (require-not (subpath (param "PROTECTED_GIT")))))</code></pre>
+
+    <h3>6.3 那些不显眼但关键的补丁</h3>
+
+    <p>读这份策略最有价值的部分不是"允许了什么"，而是<strong>那些看起来莫名其妙的 deny</strong>。每一条背后都是一个真实的逃逸路径。</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>规则</th><th>防的是什么</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>(deny system-fcntl (fcntl-command 80 110))</code></td>
+            <td><code>F_MAKECOMPRESSED</code> / <code>F_TRANSFEREXTENTS</code>。这两个 fcntl 可以<strong>透过一个只读 fd 修改文件内容</strong>——只读权限形同虚设。</td>
+          </tr>
+          <tr>
+            <td><code>(deny file-ioctl (ioctl-command TIOCSTI))</code></td>
+            <td>终端注入。<code>TIOCSTI</code> 能往父终端的输入缓冲区塞字符。这可能让终端把输入交给随后恢复的 shell。这条规则用于继承终端的 Seatbelt 配置。</td>
+          </tr>
+          <tr>
+            <td><code>(deny file-write-unlink … (vnode-type DIRECTORY))</code></td>
+            <td>锚点保护。策略是用绝对路径描述的；如果沙箱内能把某个可写根<strong>重命名或删除</strong>，再用同名目录替换，后续基于路径的规则就会错位。</td>
+          </tr>
+          <tr>
+            <td><code>(deny mach-lookup (xpc-service-name-prefix ""))</code></td>
+            <td>一刀切掉所有 XPC 服务查找。macOS 上大量系统能力是通过 XPC 暴露的，放行任何一个都可能成为跳板。</td>
+          </tr>
+          <tr>
+            <td><code>(deny file-read* (regex …))</code> 对应 glob</td>
+            <td>把 <code>*</code> 编译成 <code>[^/]*</code>、<code>**/</code> 编译成 <code>(.*/)?</code>。并且对"可能包含匹配项的祖先目录"额外 deny 掉 <code>file-write-unlink</code>，防止把目录挪走再读。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.4 符号链接：一个必须显式失败的场景</h3>
+
+    <p>Codex 准备 Seatbelt 策略时会检查<strong>配置成可写根的路径</strong>。如果这条路径经过嵌套符号链接，<code>nested_symlink_component()</code> 可能使准备阶段报错。系统顶层别名（如 <code>/tmp → /private/tmp</code>）有兼容处理。</p>
+
+    <p>如果 <code>CODEX_HOME</code> 本身就是个 symlink（不少人这么干），可以在配置里显式放开：<code>allow_symlinked_codex_home = true</code>。错误信息会直接把这句话告诉你。</p>
+
+    <h3>6.5 强制失败 = 拒绝运行</h3>
+
+    <div class="good">
+      <span class="lbl">Fail closed</span>
+      <p>如果选定的策略无法被 Seatbelt 表达（比如某个路径形态不支持），Codex 的做法是<strong>拒绝执行这条命令</strong>，而不是"降级成不沙箱运行"。这是整套设计里最重要的一条默认值：<em>宁可任务失败，也不要静默地失去保护。</em></p>
+    </div>
+  </section>
+
+  <section id="win">
+    <h2><span class="n">07</span>Windows：三代方案并存</h2>
+
+    <p>Windows 没有 Seatbelt 那样现成的可编程沙箱，所以 Codex 在这里走的是一条渐进路线，三个后端按可用性从优到劣排：</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>后端</th><th>机制</th><th>要求</th><th>能力</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>mxc</code><br><span class="mono">首选</span></td>
+            <td>Microsoft Execution Containers，原生进程隔离</td>
+            <td>Windows 11 24H2 build 26100.9278+ 或 25H2 26200.9278+</td>
+            <td>文件系统 + 网络策略；无需管理员、无需额外账户、无需防火墙规则</td>
+          </tr>
+          <tr>
+            <td><code>elevated</code><br><span class="mono">legacy 首选</span></td>
+            <td>专用低权限沙箱用户 + 文件 ACL + 防火墙规则 + 本地策略</td>
+            <td>需要一次管理员配置：<code>codex sandbox setup --elevated --user …</code></td>
+            <td>完整的读写分离、网络隔离、managed network</td>
+          </tr>
+          <tr>
+            <td><code>unelevated</code><br><span class="mono">兜底</span></td>
+            <td>受限令牌（restricted token）+ ACL</td>
+            <td>无需配置</td>
+            <td>网络隔离弱；<strong>无法执行所有读写拆分策略</strong>，不支持时会直接拒绝</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>几个实际操作中会撞上的点：</p>
+
+    <ul>
+      <li>MXC 下前台命令退出后，残留的子进程会被一并停掉。这对"启动一个后台 dev server"是破坏性的——需要显式处理。</li>
+      <li>MXC 的 deny-read glob 在<strong>进程启动时</strong>快照。之后新建的匹配文件不在保护范围内。</li>
+      <li>error 1385 = "登录类型被策略拒绝"，通常意味着沙箱用户配置有问题，去看 <code>CODEX_HOME/.sandbox/sandbox.log</code>。</li>
+      <li><code>CODEX_HOME/.sandbox-secrets/</code> 里是凭据，任何情况下都不要打包发出去。</li>
+      <li>MXC 也支持受管网络，但要求生效的 <code>allow_local_binding = true</code>。代理域名规则仍生效，代理额外的本地和私有地址检查会关闭。详见 <a href="https://learn.chatgpt.com/docs/windows/windows-sandbox#mxc-compatibility" target="_blank" rel="noopener">MXC 兼容性说明</a>。</li>
+    </ul>
+
+    <p>官方建议 Windows 工作流默认使用原生沙箱。使用 Linux 工具链或需要 Linux 沙箱行为时，可在 WSL2 内运行 Codex。</p>
+  </section>
+
+  <section id="policy">
+    <h2><span class="n">08</span>策略语言：从三档开关到权限档案</h2>
+
+    <p>Codex 的策略配置经历过一次换代。旧的一套是三个枚举值，新的一套是「权限档案」（permission profile）——可命名、可继承、可被企业策略覆盖。一个会话应选择一套配置方式。启用档案前，先检查是否还有旧模式的配置或启动参数。</p>
+
+    <h3>8.1 旧的三个档位</h3>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>档位</th><th>可写</th><th>可读</th><th>网络</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>read-only</code></td>
+            <td>无</td>
+            <td>用户权限范围内</td>
+            <td>关</td>
+          </tr>
+          <tr>
+            <td><code>workspace-write</code><br><span class="mono">默认</span></td>
+            <td>工作区 + <code>$TMPDIR</code> + <code>/tmp</code></td>
+            <td>用户权限范围内</td>
+            <td>关</td>
+          </tr>
+          <tr>
+            <td><code>danger-full-access</code></td>
+            <td>用户权限范围内</td>
+            <td>用户权限范围内</td>
+            <td>开</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>注意 <code>workspace-write</code> 里一个容易被忽略的细节：工作区内的 <code>.git</code>、<code>.agents</code>、<code>.codex</code>、<code>.aws</code> 是<strong>只读</strong>的。为什么？因为这些目录里放着能影响后续执行的配置和凭据。<code>.git/hooks/pre-commit</code> 是一个可执行文件，如果 Agent 能写它，那么下一次你自己 <code>git commit</code> 的时候，沙箱外的代码就跑了——一条教科书式的逃逸链。</p>
+
+    <h3>8.2 新的权限档案</h3>
+
+    <p>三个内置档案是 <code>:read-only</code>、<code>:workspace</code> 和 <code>:danger-full-access</code>。自定义档案可以用 <code>extends</code> 继承 <code>:read-only</code>、<code>:workspace</code> 或另一个命名档案，只覆盖需要修改的规则。<code>:danger-full-access</code> 只能直接选择。</p>
+
+    <div class="tabs">
+      <div class="tabbar" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="t1">一个有网络白名单的档案</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="t2">最小可见性（只看工作区）</button>
+      </div>
+      <div class="panel" id="t1">
+<pre><code><span class="file"><b>~/.codex/config.toml</b></span>default_permissions = "project-edit"
+
+[features]
+network_proxy = true          <span class="c"># 没有它，域名规则不生效</span>
+
+[permissions.project-edit]
+description = "改代码 + 访问 OpenAI API 和 GitHub 子域"
+extends = ":workspace"        <span class="c"># 继承 .git/.aws 只读等基线保护</span>
+
+[permissions.project-edit.filesystem.":workspace_roots"]
+"." = "write"
+".devcontainer" = "read"
+".env" = "deny"
+"**/*.env" = "deny"
+
+[permissions.project-edit.network]
+enabled = true
+
+[permissions.project-edit.network.domains]
+"api.openai.com" = "allow"
+"*.github.com" = "allow"
+"tracking.example.com" = "deny"</code></pre>
+      </div>
+      <div class="panel" id="t2" hidden>
+<pre><code><span class="file"><b>~/.codex/config.toml</b> — 除了工作区，全盘不可读</span>default_permissions = "workspace-only"
+
+[permissions.workspace-only]
+extends = ":workspace"
+
+[permissions.workspace-only.filesystem]
+":root" = "deny"        <span class="c"># 先全盘拒绝</span>
+":minimal" = "read"     <span class="c"># 再放行工具链必需的最小集合</span>
+":tmpdir" = "deny"
+":slash_tmp" = "deny"</code></pre>
+        <p>这个档案的思路是「默认不可见，白名单放行」。<code>:minimal</code> 是 Codex 预定义的一组运行时路径（<code>/usr/bin</code>、动态库、locale 之类），不放它的话连 <code>bash</code> 都起不来。</p>
+      </div>
+    </div>
+
+    <h3>8.3 优先级：具体 &gt; 宽泛，deny &gt; write &gt; read</h3>
+
+    <p>规则冲突时的裁决顺序只有两条：</p>
+
+    <ol>
+      <li><strong>更具体的路径赢。</strong><code>~/Documents</code> 的规则不会盖住 <code>~/Documents/codex</code> 的规则。</li>
+      <li><strong>同一路径上，deny &gt; write &gt; read。</strong></li>
+    </ol>
+
+    <p>下面先拒绝访问整个 <code>Documents</code>，再用更具体的规则开放其中的项目目录。</p>
+
+<pre><code>[permissions.project-edit.filesystem]
+"~/Documents" = "deny"          <span class="c"># 整个目录禁掉</span>
+"~/Documents/codex" = "write"   <span class="c"># 但里面这个子目录放开</span></code></pre>
+
+    <p>反过来也成立（更常见的用法）：工作区整体可写，但 <code>**/*.env</code> 一律 deny。</p>
+
+    <h3>8.4 特殊路径记号</h3>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>记号</th><th>含义</th><th>能否带子路径</th></tr></thead>
+        <tbody>
+          <tr><td><code>:root</code></td><td>文件系统根</td><td>只能 <code>.</code></td></tr>
+          <tr><td><code>:minimal</code></td><td>常见工具所需的平台/运行时路径</td><td>只能 <code>.</code></td></tr>
+          <tr><td><code>:workspace_roots</code></td><td>当前会话根 + 档案里追加的根</td><td>可以，且相对每个根</td></tr>
+          <tr><td><code>:tmpdir</code></td><td><code>$TMPDIR</code></td><td>只能 <code>.</code></td></tr>
+          <tr><td><code>:slash_tmp</code></td><td><code>/tmp</code></td><td>只能 <code>.</code></td></tr>
+          <tr><td><code>~/path</code></td><td>家目录下</td><td>可以</td></tr>
+          <tr><td><code>/abs/path</code></td><td>绝对路径（Windows 支持 <code>C:\</code> 与 UNC）</td><td>可以</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn">
+      <span class="lbl">迁移陷阱</span>
+      <p>迁移到权限档案时，检查已生效的 <code>sandbox_mode</code>、<code>sandbox_workspace_write</code> 和启动参数 <code>--sandbox</code>。移除旧设置，指定 <code>default_permissions</code>，再用 <code>/status</code> 确认会话权限。组织托管的要求也会影响最终结果。</p>
+    </div>
+  </section>
+
+  <section id="net">
+    <h2><span class="n">09</span>网络：三个状态，不是一个开关</h2>
+
+    <p>「网络开不开」在 Codex 里其实是两个独立开关的组合：<code>network.enabled</code> 决定<strong>能不能出网</strong>，<code>features.network_proxy</code> 决定<strong>出网要不要经过过滤器</strong>。四种组合里有三种有意义：</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>enabled</th><th>network_proxy</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td><code>false</code></td><td>任意</td><td>命令网络关闭。以 Linux 的受限模式为例，创建 IP socket 时会被 seccomp 拒绝。</td></tr>
+          <tr><td><code>true</code></td><td><code>false</code></td><td><strong>直连，无域名限制。</strong> 档案里的 <code>domains</code> 一行都不生效——这是最容易误判的状态。</td></tr>
+          <tr><td><code>true</code></td><td><code>true</code></td><td>走本地代理，按域名白名单过滤。没有 allow 条目时默认全拒。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bad">
+      <span class="lbl">常见误解</span>
+      <p>写了 <code>[permissions.x.network.domains]</code> 就以为域名被限制了。不会。域名规则只在代理真正启动时生效，而代理是否启动由 <code>features.network_proxy</code>（或企业 managed 配置）决定。<strong>白名单写在配置文件里，和它被强制执行，是两件事。</strong></p>
+    </div>
+
+    <h3>9.1 代理模式下真正发生了什么</h3>
+
+    <p>以 Linux 显式代理为例，命令位于独立的网络命名空间。Codex 通过环境变量告诉支持代理的工具连接本地转发端点，再将流量交给受管代理，由代理判断目标是否通过域名和地址规则。</p>
+
+    <p>允许调用 <code>socket(AF_INET, ...)</code> 只表示程序能在隔离网络中创建 IP socket。命名空间限制实际可达的地址，seccomp 则限制可用的系统调用和协议族。显式代理默认拒绝单独创建 <code>AF_UNIX</code> socket，同时允许 <code>socketpair(AF_UNIX, ...)</code>。Transparent TCP 是另一种转发方式，它通过 TUN 转发 TCP 流量，应用无需主动读取代理环境变量。</p>
+
+    <h3>9.2 域名模式</h3>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>写法</th><th>匹配</th></tr></thead>
+        <tbody>
+          <tr><td><code>example.com</code></td><td>仅该主机</td></tr>
+          <tr><td><code>*.example.com</code></td><td>子域名，<strong>不含</strong> apex</td></tr>
+          <tr><td><code>**.example.com</code></td><td>子域名 + apex</td></tr>
+          <tr><td><code>*</code></td><td>全局通配，只能用于 allow</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>deny 永远压过 allow。主机名会先被规范化：去空白、转小写、去掉末尾的点、剥掉端口和方括号。</p>
+
+    <h3>9.3 本地与私有网段默认是拦的</h3>
+
+    <p>代理默认会挡住指向 <code>localhost</code>、私有 IP 段、以及"解析后落在私有地址"的主机名。这是防 DNS rebinding 的：一个攻击者控制的域名可以解析到 <code>127.0.0.1</code>，从而让沙箱内的代码访问你本机的管理接口。</p>
+
+    <p>要放开，两种粒度：把具体字面量加进白名单（<code>"localhost" = "allow"</code>），或者整体关掉守卫（<code>allow_local_binding = true</code>）。后者应该只在确实需要访问内网服务时使用。</p>
+
+    <h3>9.4 Unix socket：本机服务的访问入口</h3>
+
+    <p>Unix socket 可以连接本机服务，例如 Docker。对支持 Unix socket 代理的后端，下面的规则把这个路径加入代理允许列表。路径是否可见、系统调用能否通过过滤，仍由实际后端分别决定。</p>
+
+<pre><code>[permissions.project-edit.network.unix_sockets]
+"/var/run/docker.sock" = "allow"</code></pre>
+
+    <p>Docker socket 的权限取决于守护进程和配置。连接以 root 运行的 Docker 守护进程通常相当于授予宿主机管理员级能力。</p>
+  </section>
+
+  <section id="limits">
+    <h2><span class="n">10</span>它保护不了什么</h2>
+
+    <p>一份诚实的能力清单比一份漂亮的宣传有用。以下都是沙箱<strong>不</strong>负责的事。</p>
+
+    <h3>10.1 它不阻止"合法的破坏"</h3>
+    <p>沙箱只判断「这个路径能不能写」，不判断「写了之后会发生什么」。在工作区里，Agent 可以删掉你的源码、覆盖未提交的改动、把测试文件清空——这些全都在允许范围内。真正保护你的是<strong>版本控制</strong>和<strong>代码审查</strong>，不是沙箱。</p>
+
+    <p>同理，一个被允许的写操作可能埋下后续的雷：改 <code>package.json</code> 的 <code>postinstall</code>、改 CI 配置、改 <code>Makefile</code>。这些文件在沙箱内是"合法可写"的，但它们会在<em>沙箱外</em>被执行。</p>
+
+    <h3>10.2 只读模式通常保留用户的读取权限</h3>
+    <p>传统 <code>read-only</code> 模式在操作系统原有权限上限制写入。启动用户可读的 <code>~/.ssh</code>、<code>~/.aws/credentials</code> 和 <code>.env</code> 仍可能被读取。要缩小可读范围，可用权限档案的路径 <code>deny</code> 规则，或从 <code>":root" = "deny"</code> 开始只开放必需路径。</p>
+
+    <h3>10.3 glob 的 deny 是快照，不是实时规则</h3>
+    <p>Linux、WSL 以及 Windows 的 MXC 或 elevated 后端中，<code>**/*.env = "deny"</code> 是在<strong>每个沙箱进程启动时</strong>枚举匹配项的。如果服务启动时某个匹配文件还不存在，已有进程的快照就不会包含它。已知文件名时，可以用精确路径表达要保护的对象。</p>
+
+    <h3>10.4 同 uid 的其它进程不在保护范围内</h3>
+    <p>沙箱约束的是<strong>它自己启动的进程树</strong>。你的编辑器、你的终端、你在另一个窗口跑的脚本，全都在沙箱外。如果沙箱内的代码通过某个共享资源（文件、socket、剪贴板）影响了它们，边界就绕过去了。Linux 的关闭网络和受管代理模式会额外过滤 <code>ptrace</code> 与 <code>process_vm_*</code>，见 <a href="#linux-seccomp">第 5.2 节</a>。</p>
+
+    <h3>10.5 内核与平台本身的漏洞</h3>
+    <p>bubblewrap 依赖 user namespace，Seatbelt 依赖 macOS 的沙箱机制，MXC 依赖 Windows 的容器隔离。这些机制各自都有历史 CVE。沙箱把攻击面从"整个系统"缩到"这几个内核子系统"，但不可能缩到零。纵深防御的意思正是：不指望任何单层。</p>
+
+    <h3>10.6 网络代理只管沙箱内的命令流量</h3>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>流量</th><th>受域名白名单约束？</th></tr></thead>
+        <tbody>
+          <tr><td>沙箱内命令（curl、npm、pip）</td><td>是，前提是流量经过已启用的代理</td></tr>
+          <tr><td>web search 工具</td><td>否，它有自己的设置</td></tr>
+          <tr><td>MCP server（本地或远程）</td><td>否，走自己的进程/传输</td></tr>
+          <tr><td>Connectors / Apps</td><td>否，服务端的连接</td></tr>
+          <tr><td>内置浏览器、Computer Use</td><td>否，各自有开关</td></tr>
+          <tr><td>模型请求与认证</td><td>否，客户端的 HTTP 栈</td></tr>
+          <tr><td>Codex Cloud</td><td>否，云端环境自己的网络设置</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>这张表解释了一个很常见的困惑：「我明明把网络关了，为什么它还能搜网页？」因为 web search 是<strong>服务端工具</strong>，请求从 OpenAI 那边发出，根本不经你的机器。要限制它得用 <code>web_search</code> 自己的配置。</p>
+
+    <h3>10.7 批准在沙箱外执行</h3>
+    <p>批准「在沙箱外运行」后，新的执行遵循启动用户的操作系统权限，以及仍然适用的组织或系统限制。查看审批请求中的命令、目标路径和执行原因，可以判断它需要哪些额外权限。</p>
+  </section>
+
+  <section id="debug">
+    <h2><span class="n">11</span>排错手册</h2>
+
+    <p>沙箱的报错往往很短，但原因通常很具体。按症状查：</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>症状</th><th>原因</th><th>处理</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>bwrap: setting up uid map: Permission denied</code></td>
+            <td>可能是 AppArmor 或运行环境阻止了 user namespace 设置</td>
+            <td>查看实际拒绝日志，对照 <a href="https://learn.chatgpt.com/docs/sandboxing#prerequisites" target="_blank" rel="noopener">发行版的安装说明</a>加载对应 profile</td>
+          </tr>
+          <tr>
+            <td><code>bwrap: No permissions to create a new namespace</code></td>
+            <td>内核关闭了非特权 userns（部分发行版默认如此）</td>
+            <td>确认发行版及容器允许创建 user namespace，或换用支持的运行环境</td>
+          </tr>
+          <tr>
+            <td><code>Can't mount proc on /newroot/proc</code></td>
+            <td>容器或精简系统里无法挂载 <code>/proc</code></td>
+            <td>普通路径可能自动跳过新 <code>/proc</code> 挂载。若仍失败，查看容器的挂载限制与当前代理模式</td>
+          </tr>
+          <tr>
+            <td>WSL1 下所有命令都失败</td>
+            <td>WSL1 不支持 user namespace</td>
+            <td>升级到 WSL2，没有别的办法</td>
+          </tr>
+          <tr>
+            <td><code>sandbox-exec: &lt;cmd&gt;: Operation not permitted</code></td>
+            <td>可能是 Seatbelt 或其他系统权限限制</td>
+            <td>看它要访问哪个路径，判断该加规则还是该走审批</td>
+          </tr>
+          <tr>
+            <td>报错提到 <code>nested symlink</code></td>
+            <td>可写根里有指向外部的符号链接</td>
+            <td>把真实路径加进可写根；若只是 <code>CODEX_HOME</code>，设 <code>allow_symlinked_codex_home = true</code></td>
+          </tr>
+          <tr>
+            <td><code>Cannot write to .git/…</code></td>
+            <td>预期行为：工作区内的 <code>.git</code> 等目录只读</td>
+            <td>不要为了让它过而放宽；确认这条写是否真的必要</td>
+          </tr>
+          <tr>
+            <td>deny 的 glob 没拦住新建文件</td>
+            <td>glob 在进程启动时快照</td>
+            <td>用精确路径；或让新进程重新跑</td>
+          </tr>
+          <tr>
+            <td>域名白名单完全没生效</td>
+            <td><code>features.network_proxy</code> 未开</td>
+            <td>打开它，或确认企业 managed 配置已启用代理</td>
+          </tr>
+          <tr>
+            <td>Windows <code>error 1385</code></td>
+            <td>登录类型被本地策略拒绝，沙箱用户无法登录</td>
+            <td>看 <code>CODEX_HOME/.sandbox/sandbox.log</code>，重跑 <code>codex sandbox setup</code></td>
+          </tr>
+          <tr>
+            <td>命令看起来根本没被沙箱包住</td>
+            <td>策略判定"不需要沙箱"（全盘可写 + 网络全开时确实会跳过）</td>
+            <td>用 <code>strace -f -e trace=execve</code> 看实际 argv，确认有没有 bwrap / sandbox-exec</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>怎么看到真正的命令行</h3>
+    <p>最直接的办法是抓 <code>execve</code>：</p>
+
+<pre><code>strace -f -e trace=execve -s 400 -o /tmp/exec.log \
+  codex exec "跑一下测试"
+
+grep -E 'bwrap|sandbox-exec|linux-sandbox' /tmp/exec.log | head -3</code></pre>
+
+    <p>你会看到 Codex 实际拼出来的那条长命令——包括策略 JSON、可写根列表、以及内层 helper 的参数。这比读任何文档都直观。</p>
+  </section>
+
+  <section id="lab">
+    <h2><span class="n">12</span>动手实验</h2>
+
+    <p>实验一到四直接观察系统机制，实验五和六使用 Codex CLI。Linux 和 macOS 的命令分别在对应系统运行。</p>
+
+    <h3>实验一 · 亲手搭一个 bwrap 视图</h3>
+
+<pre><code><span class="c"># 全盘只读 + /tmp 用 tmpfs 覆盖</span>
+bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp \
+  bash -c 'touch /tmp/inside && echo "tmp ok"; \
+           touch "$HOME/sandbox-check.txt" 2&gt;&amp;1 || echo "root blocked"'</code></pre>
+
+    <p>预期：第一句成功（<code>/tmp</code> 是新建的 tmpfs），第二句在常见的 Linux 主目录布局下报 <code>Read-only file system</code>。这里先演示只读挂载与可写临时目录，<code>workspace-write</code> 还会按策略开放工作区写入。</p>
+
+    <h3>实验二 · 确认网络真的断了</h3>
+
+<pre><code>bwrap --unshare-net --ro-bind / / --dev /dev --proc /proc \
+  bash -c 'ip addr 2&gt;/dev/null || echo "no ip cmd"; \
+           curl -m 3 -sS https://example.com &gt;/dev/null; echo "exit=$?"'</code></pre>
+
+    <p>预期：<code>ip addr</code> 只看到 <code>lo</code>，<code>curl</code> 以非零退出。这是网络视图隔离的效果。它演示了路由不可达，本实验没有安装 Codex 的 seccomp 规则。</p>
+
+    <h3>实验三 · macOS 上手写一段 SBPL</h3>
+
+<pre><code><span class="c"># 只允许读，不允许写</span>
+sandbox-exec -p '(version 1)(deny default)(allow process*)(allow file-read*)' \
+  bash -c 'cat /etc/hosts &gt;/dev/null &amp;&amp; echo "read ok"; \
+           echo x &gt; /tmp/t 2&gt;&amp;1 || echo "write blocked"'</code></pre>
+
+    <p>预期：读成功，写报 <code>Operation not permitted</code>。把 <code>(allow file-write* (subpath "/tmp"))</code> 加进去再跑一次，写就成功了——这就是 Codex 生成策略时的同一个动作。</p>
+
+    <h3>实验四 · 看内核支持哪些机制</h3>
+
+<pre><code>grep -w landlock /sys/kernel/security/lsm
+# seccomp 不是 LSM。下面读的是当前 shell 的 seccomp 状态。
+awk '/^Seccomp:/ {print}' "/proc/$$/status"
+bwrap --version
+sysctl kernel.unprivileged_userns_clone 2&gt;/dev/null
+sysctl kernel.apparmor_restrict_unprivileged_userns 2&gt;/dev/null</code></pre>
+
+    <h3>实验五 · 直接观察 Codex 的两种拒绝</h3>
+
+<pre><code><span class="c"># 在临时目录观察只读策略</span>
+lab_dir="$(mktemp -d)"
+codex sandbox --permission-profile :read-only -C "$lab_dir" -- touch ./sandbox-check.txt
+rmdir "$lab_dir"
+
+<span class="c"># Python 只申请一个 IPv4 socket，不尝试连接外网</span>
+codex sandbox --permission-profile :workspace -- \
+  python3 -c 'import socket; socket.socket(socket.AF_INET, socket.SOCK_STREAM)'</code></pre>
+
+    <p>在 Linux 上，第一个命令应报告只读文件系统，第二个命令应报告 <code>PermissionError: [Errno 1]</code>。前者是文件挂载限制，后者是 seccomp 在创建套接字时返回的 <code>EPERM</code>。这里用 CLI 直接运行命令，方便单独观察系统报错。交互会话中的审批由第 2 节介绍的策略另行决定。</p>
+
+    <div class="note">
+      <span class="lbl">实验六 · 对照工作区写权限</span>
+      <p>重新建一个临时目录，将实验五的 <code>:read-only</code> 换成 <code>:workspace</code> 后运行同一条 <code>touch</code>。确认后，用 <code>rm "$lab_dir/sandbox-check.txt"</code> 删除测试文件，再用 <code>rmdir "$lab_dir"</code> 删除目录。这个对照可以区分「完全只读」和「工作区可写」。</p>
+    </div>
+  </section>
+
+  <section id="src">
+    <h2><span class="n">13</span>源码索引与延伸阅读</h2>
+
+    <p>如果想继续往下读，下面这些文件按"从入口到实现"的顺序排列。</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>路径</th><th>看什么</th></tr></thead>
+        <tbody>
+          <tr><td><code>codex-rs/core/src/sandboxing/mod.rs</code></td><td>执行请求的组装、沙箱转换的入口</td></tr>
+          <tr><td><code>codex-rs/sandboxing/src/manager.rs</code></td><td>平台后端选择、<code>should_sandbox()</code> 的判定逻辑</td></tr>
+          <tr><td><code>codex-rs/sandboxing/src/seatbelt.rs</code></td><td>SBPL 生成、路径转义、symlink 校验</td></tr>
+          <tr><td><code>codex-rs/sandboxing/src/seatbelt_base_policy.sbpl</code></td><td>macOS 基线策略，值得逐行读</td></tr>
+          <tr><td><code>codex-rs/linux-sandbox/src/linux_run_main.rs</code></td><td>两阶段流水线、bwrap argv 构造</td></tr>
+          <tr><td><code>codex-rs/linux-sandbox/src/seccomp.rs</code></td><td>规则表、Landlock legacy 路径</td></tr>
+          <tr><td><code>codex-rs/sandboxing/src/windows.rs</code> / <code>windows_mxc.rs</code></td><td>受限令牌与 MXC 两条实现</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>外部资料</h3>
+    <ul>
+      <li><a href="https://github.com/openai/codex" target="_blank" rel="noopener">openai/codex</a> — 源码本体，<code>codex-rs/</code> 下就是上面这些文件</li>
+      <li><a href="https://github.com/containers/bubblewrap" target="_blank" rel="noopener">containers/bubblewrap</a> — 读 <code>bwrap.c</code> 的 <code>main()</code> 能看懂 namespace 是怎么建的</li>
+      <li><a href="https://www.kernel.org/doc/html/latest/userspace-api/seccomp_filter.html" target="_blank" rel="noopener">seccomp filter</a> — 内核文档，BPF 过滤器的权威说明</li>
+      <li><a href="https://landlock.io" target="_blank" rel="noopener">Landlock</a> — 理解"只能限制不能隐藏"这个限制的来源</li>
+      <li><a href="https://learn.chatgpt.com/docs/sandboxing" target="_blank" rel="noopener">Codex sandboxing 文档</a></li>
+      <li><a href="https://learn.chatgpt.com/docs/permissions" target="_blank" rel="noopener">Codex permissions 文档</a> — 权限档案的完整配置项</li>
+      <li><a href="https://learn.chatgpt.com/docs/windows/windows-sandbox" target="_blank" rel="noopener">Windows sandbox</a> — MXC / elevated / unelevated 的细节</li>
+    </ul>
+
+    <hr>
+
+    <p class="lead"><strong>Codex 选择每次执行的策略，操作系统施加限制。</strong> 在 Linux 上，排查时可分三步看：路径如何挂载、系统调用是否被过滤、网络实际能到达哪里。</p>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>Codex Sandbox · 原理详解</p>
+  <p>技术细节基于 openai/codex 源码与官方文档整理 · 配置项随版本演进，以实际版本为准</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- progress bar ---- */
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---- toc scrollspy ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var y = window.scrollY + 120, best = 0;
+    for (var i=0;i<secs.length;i++){
+      if (secs[i] && secs[i].offsetTop <= y) best = i;
+    }
+    links.forEach(function(a,i){ a.classList.toggle('on', i === best); });
+  }
+  document.addEventListener('scroll', spy, {passive:true});
+  spy();
+
+  /* ---- copy buttons ---- */
+  document.querySelectorAll('pre').forEach(function(pre){
+    var b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'COPY';
+    b.addEventListener('click', async function(){
+      var code = pre.querySelector('code').cloneNode(true);
+      code.querySelectorAll('.file').forEach(function(label){ label.remove(); });
+      var txt = code.textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        b.textContent = 'COPIED';
+      } catch {
+        b.textContent = 'COPY FAILED';
+      }
+      setTimeout(function(){ b.textContent = 'COPY'; }, 1200);
+    });
+    pre.appendChild(b);
+  });
+
+  /* ---- tabs ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(o){ o.setAttribute('aria-selected', String(o === t)); });
+      document.querySelectorAll('.panel').forEach(function(p){
+        p.hidden = p.id !== t.dataset.tab;
+      });
+    });
+  });
+
+  /* ---- seccomp simulator ---- */
+  var rules = {
+    socket_inet: ['创建 IPv4 端点被拒绝。', null],
+    socket_unix: [null, '默认禁止单独创建 Unix socket。socketpair(AF_UNIX, ...) 仍可用。'],
+    socket_vsock: ['过滤器拒绝创建 VM socket。', '过滤器拒绝创建 VM socket。'],
+    socketpair_unix: [null, null],
+    connect: ['过滤器拒绝发起连接，包括这里的 Unix socket 连接。', null],
+    bind: ['过滤器拒绝给 socket 绑定本地地址。', null],
+    sendto: ['过滤器拒绝这次发送，无论 socket 属于哪个协议族。', null],
+    recvfrom: [null, null],
+    setsockopt: ['过滤器拒绝修改套接字选项。', null],
+    ptrace: ['过滤器拒绝这类进程调试操作。', '过滤器拒绝这类进程调试操作。'],
+    process_vm_readv: ['过滤器拒绝读取其他进程内存。', '过滤器拒绝读取其他进程内存。'],
+    io_uring_setup: ['应用 socket 协议族限制时，过滤器也会拒绝初始化 io_uring。', '应用 socket 协议族限制时，过滤器也会拒绝初始化 io_uring。'],
+    request_key: ['过滤器拒绝这个可能调用宿主服务的密钥请求。', '过滤器拒绝这个可能调用宿主服务的密钥请求。']
+  };
+
+  var selS = document.getElementById('syscall');
+  var selM = document.getElementById('mode');
+  var badge = document.getElementById('badge');
+  var exp = document.getElementById('exp');
+
+  function render(){
+    var syscall = selS.value;
+    var mode = selM.value;
+    var denial = null;
+    if (mode === 'restricted' || mode === 'proxy') {
+      denial = rules[syscall][mode === 'restricted' ? 0 : 1];
+    } else if (mode === 'vm' && (syscall === 'socket_vsock' || syscall === 'io_uring_setup')) {
+      denial = rules[syscall][0];
+    }
+
+    badge.textContent = denial ? 'EPERM' : (mode === 'full' ? '无过滤' : '放行');
+    badge.className = 'vbadge ' + (denial ? 'v-no' : 'v-ok');
+    exp.textContent = denial || (mode === 'full'
+      ? '此场景不安装这组 Codex seccomp 过滤器，调用结果由系统的其他规则决定。'
+      : '这条调用通过 Codex 的 seccomp 检查，实际结果还取决于地址、权限和其他内核规则。');
+  }
+  selS.addEventListener('change', render);
+  selM.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
