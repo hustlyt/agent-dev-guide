@@ -2584,5 +2584,53 @@
     "decision": "reject",
     "score": 8,
     "reason": "内容值得读，已采用译者维护的独立中文版作为译文入口，与英文原文合并收录。"
+  },
+  "newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses": {
+    "date": "2026-12-02",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已收录：五款开源 harness 源码级对比，补齐 Hermes/OpenClaw 与压缩、记忆的具体阈值"
+  },
+  "x.com/ErwinWu000/status/2127418399672463751": {
+    "date": "2026-12-02",
+    "decision": "accept",
+    "score": 7,
+    "reason": "拆解跨 harness 编排的四层工程问题（能力注入、通信、容错、上下文交接），补 P5 编排层空白；作者拆解无出处，作为选读。"
+  },
+  "claude.com/resources/articles/building-always-on-agents": {
+    "date": "2026-12-02",
+    "decision": "accept",
+    "score": 9,
+    "reason": "已收录：常驻 Agent 的五原语（inbox/timers/memory/permissions/outbox）与各组件失败模式，站内 production 侧缺这一层。"
+  },
+  "anthropic.com/research/effective-harnesses-for-long-running-agents": {
+    "date": "2026-12-02",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已收录：initializer + coding agent 两段式跨会话接续，feature_list.json / progress / init.sh 可直接照做。"
+  },
+  "anthropic.com/research/managed-agents": {
+    "date": "2026-12-02",
+    "decision": "accept",
+    "score": 8,
+    "reason": "已收录：brain / hands / session 解耦与凭据隔离的架构取舍，含 TTFT 实测收益。"
+  },
+  "platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools": {
+    "date": "2026-12-02",
+    "decision": "accept",
+    "score": 9,
+    "reason": "已收录：三种上下文原语的 API 分工与可复现实验，“何时不该用”部分少见且实用。"
+  },
+  "anthropic.com/research/building-c-compiler": {
+    "date": "2026-12-02",
+    "decision": "accept",
+    "score": 9,
+    "reason": "已收录：16 agent 并行长任务的一手案例，任务锁、GCC oracle、测试输出设计都可复用。"
+  },
+  "anthropic.com/engineering/contextual-retrieval": {
+    "date": "2026-12-02",
+    "decision": "reject",
+    "score": 6,
+    "reason": "2024-09 的 RAG 分块技巧，与 agent 架构主线弱相关；主题已被站内 RAG 条目覆盖，且方法已成常识。"
   }
 }

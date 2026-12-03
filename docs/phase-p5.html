@@ -195,13 +195,14 @@ li.del{color:var(--muted);text-decoration:line-through}
     </ul>
 <h3>选读</h3>
 <ul>
+      <li><a href="https://x.com/ErwinWu000/status/2127418399672463751">How to Build a Multi-Agent Orchestrator from Scratch</a>（Erwin）：先分清 harness 与编排层，再看四层工程取舍——能力注入（MCP 还是 CLI + Skill）、通信（RPC 执行树还是持久化 mailbox）、容错（transactional outbox 与 Dispatch ID 挡住过期 worker）、跨模型上下文交接（只补缺失轮次的增量同步）。读时对照自己在用编排器的 worker 队列和插话行为。</li>
       <li>沿用取景地调查任务，跟读 DeepSeek Harness 的<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts#L349-L380">子代理委派工具</a>和<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/manager.ts#L1320-L1355">子代理运行时</a>。选一项检索任务，在时序图上标出主 Agent 发起委派、拿到子任务 ID、收到结果的三个时点。对照自己的运行记录，指出主 Agent 根据哪条消息判断可以开始汇总。</li>
       <li>Hello-Agents 第 15 章（赛博小镇）</li>
       <li><a href="https://github.com/datawhalechina/handy-multi-agent">handy-multi-agent</a>（基于 CAMEL 的中文多智能体教程）</li>
       <li>框架：<a href="https://github.com/crewAIInc/crewAI">CrewAI</a>、<a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a>；用 <a href="https://openai.github.io/openai-agents-python/handoffs/">OpenAI Agents SDK 的 handoffs 指南</a>比较控制权移交与作为工具调用的差别。</li>
     </ul>
 <div class="goal big">✔ 学完应做出：orchestrator + 并行子代理的研究型 agent，并测量它比单 agent 多花多少 token、多拿多少分。</div><nav class="pn"><a href="phase-p4.html">← P4 上下文工程、记忆、RAG 与协议</a><a href="phase-p6.html">P6 评估、可观测性与安全 →</a></nav></article></div>
-<footer>最近更新：2026-11-29 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-02 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

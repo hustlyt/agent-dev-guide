@@ -6,6 +6,7 @@
     </ul>
 <h3>选读</h3>
 <ul>
+      <li><a href="https://x.com/ErwinWu000/status/2127418399672463751">How to Build a Multi-Agent Orchestrator from Scratch</a>（Erwin）：先分清 harness 与编排层，再看四层工程取舍——能力注入（MCP 还是 CLI + Skill）、通信（RPC 执行树还是持久化 mailbox）、容错（transactional outbox 与 Dispatch ID 挡住过期 worker）、跨模型上下文交接（只补缺失轮次的增量同步）。读时对照自己在用编排器的 worker 队列和插话行为。</li>
       <li>沿用取景地调查任务，跟读 DeepSeek Harness 的<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts#L349-L380">子代理委派工具</a>和<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/manager.ts#L1320-L1355">子代理运行时</a>。选一项检索任务，在时序图上标出主 Agent 发起委派、拿到子任务 ID、收到结果的三个时点。对照自己的运行记录，指出主 Agent 根据哪条消息判断可以开始汇总。</li>
       <li>Hello-Agents 第 15 章（赛博小镇）</li>
       <li><a href="https://github.com/datawhalechina/handy-multi-agent">handy-multi-agent</a>（基于 CAMEL 的中文多智能体教程）</li>

@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-02",
+    "summary": "读者推荐补收 1 条：Maarten Grootendorst《A Visual Guide to Agent Harnesses》，以 TinyAgent 为基线对比 Pi、OpenCode、Hermes、OpenClaw 的循环、压缩与记忆设计。另补收 Erwin 的跨 harness 多智能体编排长文，以及一条 X 阅读清单里 5 篇 Anthropic 原文：常驻 Agent 五原语、长任务 harness、Managed Agents 架构、上下文工程 cookbook、并行 C 编译器。",
+    "stats": {
+      "候选": 10,
+      "审核": 10,
+      "新增": 7,
+      "移除": 0
+    },
+    "added": [
+      "maartengrootendorst-visual-guide-agent-harnesses",
+      "erwinwu-multi-agent-orchestrator",
+      "anthropic-building-always-on-agents",
+      "anthropic-effective-harnesses-long-running",
+      "anthropic-scaling-managed-agents",
+      "anthropic-cookbook-context-engineering-primitives",
+      "anthropic-building-c-compiler-parallel-claudes"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": []
+  },
+  {
     "date": "2026-11-29",
     "summary": "本周两次运行共检查 313 条脚本候选与 21 条补充检索候选，收录 23 条新资料：既补入长任务循环、中文 Deep Agents 课程、Agent RL 复现实验与上下文自管理论文，也合并了本地已审的评测、记忆与 Harness 资料。复核时 Pi 可视化练习出现间歇性 TLS 失败，复查已恢复，保留观察。另按读者推荐补收 4 篇关于上下文工程、Claude Code 记忆和 Claude Agent SDK 的原文。补收 Pi 上下文压缩文章，附中文译文。",
     "stats": {
