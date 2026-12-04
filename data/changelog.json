@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-04",
+    "summary": "为 Agent Harness 图解指南补上中文译文，P2 新增源码阅读与会话恢复练习。",
+    "stats": {
+      "新增": 0,
+      "更新": 1
+    },
+    "added": [],
+    "changed": [
+      {
+        "id": "maartengrootendorst-visual-guide-agent-harnesses",
+        "title": "A Visual Guide to Agent Harnesses",
+        "reason": "在原条目下补充中文译文，保留英文原文和 TinyAgent 源码。"
+      }
+    ],
+    "removed": [],
+    "guide_changes": [
+      "P2 新增图解选读与源码练习：对照 Pi 和 OpenCode，区分会话历史持久化、客户端断开与任务恢复。"
+    ]
+  },
+  {
     "date": "2026-12-02",
     "summary": "读者推荐补收 1 条：Maarten Grootendorst《A Visual Guide to Agent Harnesses》，以 TinyAgent 为基线对比 Pi、OpenCode、Hermes、OpenClaw 的循环、压缩与记忆设计。另补收 Erwin 的跨 harness 多智能体编排长文，以及一条 X 阅读清单里 5 篇 Anthropic 原文：常驻 Agent 五原语、长任务 harness、Managed Agents 架构、上下文工程 cookbook、并行 C 编译器。",
     "stats": {

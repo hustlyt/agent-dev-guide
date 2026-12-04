@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "categories": [
   {
    "id": "courses",
@@ -4199,12 +4199,16 @@
     {
      "label": "书中 TinyAgent 源码",
      "url": "https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents"
+    },
+    {
+     "label": "中文译文（一页繁华）",
+     "url": "https://x.com/jiangding01/status/2128497770457952381"
     }
    ],
    "category": "articles",
    "type": "community",
    "format": "article",
-   "lang": "英文",
+   "lang": "英文 / 中文",
    "github": null,
    "desc": "拆解 Pi/OpenCode/Hermes/OpenClaw 四款 harness 的循环、压缩与记忆设计",
    "note": "文章锁定 2026-11 快照（Pi v1.2.0、OpenCode v2.0.29 等），具体阈值按所用版本核对",

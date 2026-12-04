@@ -196,12 +196,16 @@ li.del{color:var(--muted);text-decoration:line-through}
 <ul>
       <li>原则：<a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（自己掌控 prompt、上下文窗口和控制流）</li>
       <li>第二份可读源码：<a href="https://github.com/phuryn/mini-harness">mini-harness</a>（约 1400 行，含 goal 模式、AI 权限判官、MCP、子代理），对照自己的实现找差距。选做 <a href="https://pi-visualizer-lemon.vercel.app/#/learn/steering-followup/1">Pi 双队列交互练习</a>：假设 Agent 正在查三个文件，用户先说「先查配置」，再说「做完后写摘要」。画一张时序图，分别标出 steering 和 follow-up 在哪一步被读取，再用 <a href="https://github.com/earendil-works/pi/blob/v1.5.2/packages/agent/src/agent-loop.ts#L185-L319">Pi v1.5.2 的循环源码</a>核对。</li>
+      <li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">A Visual Guide to Agent Harnesses</a>（<a href="https://x.com/jiangding01/status/2128497770457952381">中文译文</a>）：先用 TinyAgent 对照你刚写的循环，再选读 Pi 和 OpenCode。文中的 Token 数和压缩阈值来自特定版本的快照，不是当前性能排名。
+        <p><strong>源码练习（约 15 分钟，无需 API 密钥）：</strong>假设一轮工具调用尚未结束。画出 Pi 本地终端、OpenCode 客户端与服务端，标注 Agent 循环在哪个进程、会话历史写到哪里。分别预测关闭 Pi、只关闭 OpenCode 客户端、重启 OpenCode 服务端时，已保存的历史和正在运行的任务各会怎样。用图解中的固定版本源码核对；找不到恢复证据的地方标为待验证。</p>
+        <details><summary>参考答案</summary><p>Pi 的循环随本地进程退出而停止，已落盘的 JSONL 会话历史仍可读取。OpenCode 把循环放在服务端、会话写入 SQLite；关闭客户端不等于关闭服务端，但是否继续还要看请求取消与任务生命周期。重启服务端后，已提交的历史可保留，执行中的任务不能仅凭会话表自动续跑；还要找执行检查点或重放逻辑。可对照 <a href="lab-12-mcp-event-inbox.html">实验 12</a>，区分收到并落盘的事件与已完成的任务。</p></details>
+      </li>
       <li>Skill 一课配读：<a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents with Agent Skills</a> + <a href="https://github.com/anthropics/skills">anthropics/skills</a> 示例</li>
       <li>长任务：<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running application development</a>；用法参考 <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a></li>
       <li>执行隔离（进阶）：<a href="https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution">Building Coding Agents with Tool Execution</a>（DeepLearning.AI × E2B，1h21m，对比 local / Docker / gVisor / microVM，用 E2B 实现隔离执行）；自托管参考 <a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a></li>
     </ul>
 <div class="goal big">✔ 学完应做出：一个能读写文件、跑 shell、需要确认才执行危险命令、会压缩上下文的命令行 coding agent。</div><nav class="pn"><a href="phase-p1.html">← P1 Agent 原理与经典范式</a><a href="phase-p3.html">P3 主流框架与 SDK →</a></nav></article></div>
-<footer>最近更新：2026-12-02 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-04 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>
