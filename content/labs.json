@@ -8,5 +8,6 @@
   {"id":"07-webhook-recovery","title":"Webhook 与重试","phases":[{"id":"p7","task":"模拟写入成功但回执丢失，重启本机服务并重放请求，用数据库行数验证幂等。","optional":false}]},
   {"id":"08-group-relative-training","title":"SFT 与组内相对奖励","phases":[{"id":"p8","task":"在二动作策略上进行小规模训练，用三个随机种子与常数奖励对照并解释结果。","optional":true}]},
   {"id":"09-table-agent","title":"可核验的表格分析","phases":[{"id":"p0","task":"用 12 条模拟订单核对地区汇总、未知字段报错和先筛选再排序，检查 Responses API 的工具回执是否符合预期。","optional":false},{"id":"p3","task":"对同一订单问题分别运行 Responses API 手写循环和 SDK Runner，逐行核对工具回执与 Pandas 结果。","optional":false},{"id":"p6","task":"作为实验 10 的准备，先熟悉 09 的错列排序题和标准答案，再标出可从运行轨迹提取的关键证据。","optional":true}]},
-  {"id":"10-trace-regression","title":"从运行轨迹提取回归用例","phases":[{"id":"p6","task":"重放表格实验的三道题，找出工具成功但悄悄换列的错误，提取回归用例并验证修复。","optional":false}]}
+  {"id":"10-trace-regression","title":"从运行轨迹提取回归用例","phases":[{"id":"p6","task":"重放表格实验的三道题，找出工具成功但悄悄换列的错误，提取回归用例并验证修复。","optional":false}]},
+  {"id":"11-stagehand-evals","title":"用 Stagehand 比较浏览器动作的成功率","phases":[{"id":"p6","task":"固定复选框任务，只换模型，各跑三轮；用页面最终状态判分，并从一次运行的日志中解释结果。","optional":true}]}
 ]

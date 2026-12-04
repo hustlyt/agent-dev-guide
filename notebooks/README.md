@@ -15,6 +15,7 @@
 | [P8 · 训练智能体（选修）](../docs/phase-p8.html) | [08 · SFT 与组内相对奖励](08-group-relative-training.ipynb) | 在二动作策略上做小规模训练，用三个种子与常数奖励对照解释结果 |
 | [P0 / P3 · 综合实验](../docs/phase-p3.html) | [09 · 可核验的表格分析](09-table-agent.ipynb) | 在 12 条模拟订单上用 Pandas 计算标准答案，再比较 Responses API 和 Agents SDK 的工具回执 |
 | [P6 · 轨迹回归](../docs/phase-p6.html) | [10 · 从运行轨迹提取回归用例](10-trace-regression.ipynb) | 重放 09 中同一张表的三道题，发现“工具成功但悄悄换列”的错误并验证修复 |
+| [P6 · 浏览器评测（选做）](../docs/phase-p6.html) | [11 · 用 Stagehand 比较浏览器动作的成功率](11-stagehand-evals.ipynb) | 离线校验判分，再比较两个模型各三轮的真实记录 |
 
 09 和 10 使用随实验提供的 [订单数据](fixtures/table-sales.csv)、[题目与预期](fixtures/table-cases.json) 和 [只读查询函数](table_tools.py)。可直接从任一份开始。06 的邮件助手实验使用同一封模拟邮件，比较偏好、历史示例和操作规则如何改变草稿。
 
