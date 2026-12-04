@@ -364,6 +364,7 @@ def feed_xml(log: list, by_id: dict) -> str:
 def build_lab_download() -> None:
     labs = ROOT / "notebooks"
     sources = [labs / "README.md", labs / "requirements.txt", labs / "table_tools.py",
+               labs / "event_inbox_lab.py",
                *labs.glob("*.ipynb"), *labs.glob("fixtures/*.csv"), *labs.glob("fixtures/*.json")]
     with ZipFile(DOCS / "jupyter-labs.zip", "w") as archive:
         for path in sorted(sources):
