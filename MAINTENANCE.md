@@ -2,6 +2,14 @@
 
 本记录追踪课程教学、源码分析和实验；资料库的每周收录流程见 [UPDATE_PLAYBOOK.md](UPDATE_PLAYBOOK.md)。
 
+## 2026-12-05（北京时间）
+
+- **已完成**：P4/P7 实验 12 增加可选的真实协议回环探针，保留原有的无网络 SQLite 主实验。在 Notebook、网页预览和实验 ZIP 中提供运行入口、结果对照和自测答案。
+- **实测环境**：Linux，Node.js 26.3.1、Python 3.14.6、Everything npm 2.4.0（实际解析 SDK server 2.4.0、node 2.1.2），MCP 2026-07-28。使用 [Everything Events 实现](https://github.com/modelcontextprotocol/servers/pull/5652) 中的两个模拟事件；npm 2.3.1 安装包未包含该事件实现，不能仅据仓库某个提交的 package.json 版本号选包。
+- **实测结果**：`server/discover` 和 `events/list` 通过；保存 cursor 后断开，再开流可重放下一条 `clock-tick`；短 `maxAgeMs` 使 `active.truncated=true`；`custom-event` 不补送断线期间的消息，实时消息 cursor 为 null；重启 Everything 后同一 tick 仍产生相同事件 ID（由时间计算，不是持久事件日志）。SQLite 五项回归、站点构建和实验下载检查通过。
+- **观察与暂缓**：OpenCode [v2.4.4](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) 的 `mcp_resilience` 与 Code Mode 持久化仍在实验开关后，留待故障对照后再收录。[v2.4.5](https://github.com/anomalyco/opencode/releases/tag/v2.4.5) 的工具连接恢复不等价于 Events 重放。未验证 OpenCode 真实订阅、自动化执行或客户端完整重启。未测试 webhook；Everything 的此实现只提供 poll 和 push。
+- **下次优先**：在项目级配置、隔离账号环境中，用支持 Events 的 OpenCode 发布版创建经过授权的测试 watch，比较同进程断线和客户端完整重启后，已提交 cursor 对自动化行为的影响。再用实验 07 设计副作用已发生但完成记录尚未提交的重试对照。
+
 ## 2026-12-04（北京时间）
 
 - **已完成**：实验 12 纳入 P4（MCP）与 P7（生产与恢复）；区分核心通知、Events、Tasks 与宿主自有 Channel，补充 OpenCode 源码阅读路线、投递模式选择及本地 SQLite 练习。实验 11 保留在 P6，用来比较浏览器动作的终态判分。

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>深入学习 AI Agent 开发 · 更新日志</title><link>https://hustlyt.github.io/agent-dev-guide/</link>
 <description>每周新增的 AI Agent 教程、文档与文章</description><language>zh-CN</language>
-<item><title>2026-12-04 为 Agent Harness 图解指南补上中文译文，P2 新增源码阅读与会话恢复练习。</title>
+<item><title>2026-12-05 实验 12 新增真实 MCP Events 回环探针：验证游标续传、重放窗口截断与仅实时推送。</title>
+<link>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-05</link><guid>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-05</guid>
+<pubDate>Sat, 05 Dec 2026 09:00:00 +0800</pubDate><description>&lt;p&gt;实验 12 新增真实 MCP Events 回环探针：验证游标续传、重放窗口截断与仅实时推送。&lt;/p&gt;</description></item><item><title>2026-12-04 为 Agent Harness 图解指南补上中文译文，P2 新增源码阅读与会话恢复练习。</title>
 <link>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-04</link><guid>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-04</guid>
 <pubDate>Fri, 04 Dec 2026 09:00:00 +0800</pubDate><description>&lt;p&gt;为 Agent Harness 图解指南补上中文译文，P2 新增源码阅读与会话恢复练习。&lt;/p&gt;</description></item><item><title>2026-12-02 读者推荐补收 1 条：Maarten Grootendorst《A Visual Guide to Agent Harnesses》，以 TinyAgent 为基线对比 Pi、OpenCode、Hermes、OpenClaw 的循环、压缩与记忆设计。另补收 Erwin 的跨 harness 多智能体编排长文，以及一条 X 阅读清单里 5 篇 Anthropic 原文：常驻 Agent 五原语、长任务 harness、Managed Agents 架构、上下文工程 cookbook、并行 C 编译器。</title>
 <link>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-02</link><guid>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-02</guid>

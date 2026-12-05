@@ -290,7 +290,7 @@ assert abs(cost - 0.0032) &lt; 1e-12</code></pre><div class="notebook-markdown">
 **向课程项目迁移**　把处理器接到自己的 Agent 后，用 webhook 或 cron 投递同一业务 ID 两次。提交两份回执、业务表行数、各次工具调用耗时和实际模型用量。本 Notebook 的验证范围是本机 webhook、服务重启和持久化重试；公网部署、身份验证和监控接入属于阶段项目。</div><div class="notebook-markdown">## 延伸 · 从一次异常请求追到工具
 
 配读 [NeMo Agent Toolkit: Making Agents Reliable](https://www.deeplearning.ai/courses/nvidia-nat-making-agents-reliable) 的 Phoenix Tracing、NAT Eval 和 Production Deployment 三节。用同一 request_id 关联本实验的两次尝试，在轨迹中分别标出业务提交和响应失败，写出应该修复的步骤。将重试用例加入评估集，重新运行并保存前后记录。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
-<footer>最近更新：2026-12-04 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-05 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>
