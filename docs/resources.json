@@ -2628,11 +2628,11 @@
    "format": "website",
    "lang": "英文",
    "github": null,
-   "desc": "最主流的 MCP server 注册表：按使用量排名 + 社区投票，支持一键复制安装 JSON，可浏览 hosted/STDIO 两种部署模式",
-   "note": "",
+   "desc": "MCP 服务器目录，2026-08 被 Arcade 收购，托管代理和托管身份已于 2026-10-31 关停，现在只做查找，装服务器要回各家官方 URL。",
+   "note": "历史教程里 run.smithery.ai / server.smithery.ai 的地址已失效，改用服务器厂商自己的 MCP URL。",
    "pick": false,
    "added": "2026-11-15",
-   "score": 8,
+   "score": 7,
    "stars": null,
    "pushed_at": null,
    "status": "ok",
@@ -4388,6 +4388,141 @@
      "url": "https://github.com/luen-eth/project-lore/blob/310805eb3a0cbe3f9730f2a9932b61fca9eddf38/src/db.rs"
     }
    ]
+  },
+  {
+   "id": "glama-mcp",
+   "title": "Glama MCP 目录",
+   "url": "https://glama.ai/mcp/servers",
+   "extra_links": [
+    {
+     "label": "Inspector",
+     "url": "https://glama.ai/mcp/inspector"
+    }
+   ],
+   "category": "tools",
+   "type": "community",
+   "format": "website",
+   "lang": "英文",
+   "github": null,
+   "desc": "目前最大的 MCP 服务器目录（13.7 万条），每条带 license/质量/维护度三项评级（A–F），另有在线 Inspector 免安装试跑工具。",
+   "note": "评级由站点自动生成，不等于安全审计；安装前仍要读源码和权限声明。",
+   "pick": false,
+   "added": "2026-12-06",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-06"
+  },
+  {
+   "id": "lobehub-mcp-marketplace",
+   "title": "LobeHub MCP 市场",
+   "url": "https://lobehub.com/mcp",
+   "extra_links": [],
+   "category": "tools",
+   "type": "community",
+   "format": "website",
+   "lang": "英文/中文",
+   "github": null,
+   "desc": "按活跃度、稳定性和社区反馈排名的 MCP 市场（13.6 万条），中文界面可用，安装与发布都提供可直接丢给 agent 的 skill.md 指引。",
+   "note": "部分页面要求登录后才能看安装配置；批量抓取需付费 API。",
+   "pick": false,
+   "added": "2026-12-06",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-06"
+  },
+  {
+   "id": "skills-sh-vercel",
+   "title": "skills.sh（Vercel Agent Skills 目录）",
+   "url": "https://www.skills.sh/",
+   "extra_links": [
+    {
+     "label": "文档",
+     "url": "https://www.skills.sh/docs"
+    }
+   ],
+   "category": "tools",
+   "type": "official",
+   "format": "website",
+   "lang": "英文",
+   "github": null,
+   "desc": "Vercel 维护的 Agent Skills 目录：安装量排行榜 + Socket/Snyk 安全审计结果，npx skills add 一条命令装进 18+ 种 agent。",
+   "note": "目录收录不做人工审核，审计栏只覆盖被扫过的 skill。",
+   "pick": false,
+   "added": "2026-12-06",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-06"
+  },
+  {
+   "id": "piebald-claude-code-system-prompts",
+   "title": "Piebald-AI/claude-code-system-prompts",
+   "url": "https://github.com/Piebald-AI/claude-code-system-prompts",
+   "extra_links": [],
+   "category": "tools",
+   "type": "community",
+   "format": "repo",
+   "lang": "英文",
+   "github": "Piebald-AI/claude-code-system-prompts",
+   "desc": "Claude Code 系统提示词与 27 个内置工具描述的全量快照，标注 token 数，附 326 个版本的逐条 changelog，随版本几分钟内更新。",
+   "note": "",
+   "pick": false,
+   "added": "2026-12-06",
+   "score": 8,
+   "stars": 13285,
+   "pushed_at": "2026-12-04",
+   "status": "ok",
+   "last_checked": "2026-12-06"
+  },
+  {
+   "id": "official-mcp-registry",
+   "title": "Official MCP Registry",
+   "url": "https://registry.modelcontextprotocol.io/",
+   "extra_links": [
+    {
+     "label": "说明",
+     "url": "https://modelcontextprotocol.io/registry/about"
+    }
+   ],
+   "category": "tools",
+   "type": "official",
+   "format": "website",
+   "lang": "英文",
+   "github": null,
+   "desc": "MCP 官方注册表：用反向域名命名 + GitHub/DNS 校验发布者身份，可查某服务器到底是谁发布的，并提供批量查询的 API。",
+   "note": "只存元数据，不扫描代码、不托管服务器，安全判断要自己另做。",
+   "pick": false,
+   "added": "2026-12-06",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-06"
+  },
+  {
+   "id": "tracehouse-claude-code-session-viewer",
+   "title": "Claude Code Session Viewer (tracehouse)",
+   "url": "https://tracehouse.ai/claude-code-session-viewer",
+   "extra_links": [],
+   "category": "tools",
+   "type": "community",
+   "format": "website",
+   "lang": "英文",
+   "github": null,
+   "desc": "在浏览器本地把 Claude Code 的 JSONL 会话转录渲染成时间线与瀑布图，看提示词、工具调用、报错和 token 消耗，文件不上传。",
+   "note": "免费、免注册，单文件上限 25 MB；只解析不修复，格式随 Claude Code 版本变化可能读不全。",
+   "pick": false,
+   "added": "2026-12-06",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-06"
   }
  ]
 }

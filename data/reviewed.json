@@ -2650,5 +2650,29 @@
     "decision": "accept",
     "score": 7,
     "reason": "共享项目记忆的 Rust MCP 服务。P4 聚焦 SQLite 混合检索、项目范围和可核对的来源。"
+  },
+  "skillsmp.com": {
+    "date": "2026-12-06",
+    "decision": "reject",
+    "score": 7,
+    "reason": "索引 340 万个 SKILL.md 但只抓取不审核、无质量信号，且站点有 Cloudflare 拦截无法核实描述。"
+  },
+  "pulsemcp.com": {
+    "date": "2026-12-06",
+    "decision": "reject",
+    "score": 6,
+    "reason": "目录规模与 mcp.so、Glama 高度重叠，无独家信号；站点拒绝脚本访问无法核实。"
+  },
+  "mcpmarket.com": {
+    "date": "2026-12-06",
+    "decision": "reject",
+    "score": 5,
+    "reason": "商业目录，核心比较信息需登录，与已收录目录重复。"
+  },
+  "delexw/claude-code-trace": {
+    "date": "2026-12-06",
+    "decision": "reject",
+    "score": 0,
+    "reason": "搜索结果引用的 GitHub 仓库不存在（API 404），为 AI 生成的可疑页面。"
   }
 }

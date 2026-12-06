@@ -1,17 +1,33 @@
 [
   {
     "date": "2026-12-06",
-    "summary": "P2 加入 Git 检查点案例，P4 加入项目记忆混合召回，两处配离线练习。专题教程新增 Agent 沙箱实践与 Qwen4 私有化部署，附原始 HTML 和实验 ZIP。",
+    "summary": "P2 加入 Git 检查点案例，P4 加入项目记忆混合召回，两处配离线练习。专题教程新增 Agent 沙箱实践与 Qwen4 私有化部署，附原始 HTML 和实验 ZIP；工具网站补收 6 条：MCP 目录（Glama、LobeHub、官方注册表）、Agent Skills 目录 skills.sh、Claude Code 系统提示词快照、会话 JSONL 查看器；同时更新 Smithery 已关停托管服务的说明。",
     "stats": {
       "新增选读": 2,
       "新增实验步骤": 2,
-      "新增专题教程": 2
+      "新增专题教程": 2,
+      "候选": 46,
+      "审核": 10,
+      "新增": 6,
+      "更新": 1
     },
     "added": [
       "hjsang-git-harness",
-      "luen-eth-project-lore"
+      "luen-eth-project-lore",
+      "glama-mcp",
+      "lobehub-mcp-marketplace",
+      "skills-sh-vercel",
+      "piebald-claude-code-system-prompts",
+      "official-mcp-registry",
+      "tracehouse-claude-code-session-viewer"
     ],
-    "changed": [],
+    "changed": [
+      {
+        "id": "smithery-ai",
+        "title": "Smithery",
+        "reason": "2026-08 被 Arcade 收购，托管代理与托管身份 2026-10-31 关停，改为纯目录，描述与评分下调"
+      }
+    ],
     "removed": [],
     "guide_changes": [
       "P2 对照 Pi/OpenCode 与 Git 会话检查点，验证 ref 更新和工作区恢复之间的边界。",
