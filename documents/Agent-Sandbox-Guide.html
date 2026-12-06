@@ -1,0 +1,806 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent 沙箱实践 · 从本地工具到 Kubernetes</title>
+<style>
+*{box-sizing:border-box}body{background:#fafaf7;color:#182e35;font:17px/1.85 system-ui,"Noto Sans CJK SC",sans-serif;margin:0}aside{position:fixed;width:264px;top:0;bottom:0;padding:38px 24px;background:#102e35;color:#c9eee8;overflow:auto}aside b{display:block;letter-spacing:2px;font:700 14px monospace;margin-bottom:26px}aside a{display:block;line-height:1.6;font-size:14px;color:#e5f2ef;border-top:1px solid #345057;padding:11px 0;text-decoration:none}aside a:hover{color:#f8c67c}main{margin-left:264px;max-width:1150px;padding:48px 5vw 120px}header{font:bold 13px monospace;color:#00776e;letter-spacing:2px}h1,h2,h3{line-height:1.4;letter-spacing:-.02em}h1{font-size:clamp(30px,3.4vw,50px);margin:20px 0}h2{margin:65px 0 18px;border-top:3px solid #167c72;padding-top:23px;font-size:28px}h3{margin-top:35px;font-size:21px}a{color:#046d67;text-underline-offset:4px}code{font: .91em/1.65 ui-monospace,monospace;overflow-wrap:anywhere;background:#e7efea;border-radius:4px;padding:2px 4px}pre{padding:18px 22px;background:#102e35;border-radius:8px;overflow:auto;color:#e1f5ed}pre code{background:none;padding:0}blockquote{margin:22px 0;padding:1px 22px;border-left:4px solid #bd7932;background:#f8eedf}.scroll{overflow:auto;margin:24px 0}table{font-size:15px;line-height:1.7;border-collapse:collapse;width:100%;min-width:590px}td,th{padding:12px 14px;vertical-align:top;text-align:left;border-bottom:1px solid #d9e3de;overflow-wrap:anywhere}th{background:#dcebe6}td:first-child{font-weight:600;min-width:120px}tr:nth-child(2n){background:#f1f4f1}li{margin:10px 0}strong{color:#104f50}@media(max-width:970px){aside{position:static;width:auto;padding:20px}aside a{display:inline-block;font-size:13px;padding:5px 10px 5px 0;margin-right:9px}aside b{margin-bottom:8px}main{margin:0;padding:28px 5vw 80px}}@media print{aside,header{display:none}main{margin:0;max-width:none;padding:0}body,table{font-size:10pt}table{min-width:0}pre,pre code{white-space:pre-wrap;color:black}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}a{overflow-wrap:anywhere}}
+</style><aside><b>AGENT LAB　 /　 01—10</b><a href="#s1">先沿着一次工具调用找边界</a><a href="#s2">项目地图：它们各自解决哪一层问题？</a><a href="#s3">实验 1 ·
+复现“本地改了，远端没变”</a><a href="#s4">实验 2 · 接一个真的 MCP
+Server</a><a href="#s5">实验 3 · 相同的
+MCP 工具，切换到真实 Pod</a><a href="#s6">实验 4 ·
+文件、进程、会话分别能活多久？</a><a href="#s7">实验 5 · 把整个
+Coding Agent 放进去</a><a href="#s8">实验 6 ·
+保留 Agent Loop，统一替换文件和命令后端</a><a href="#s9">如何判断这次改造值不值？</a><a href="#s10">带着问题读原文</a></aside><main><header>ENGINEERING GUIDE　 /　 SANDBOXES</header><article><h1 id="agent-已有沙箱怎样换到-kubernetes">Agent 已有沙箱，怎样换到
+Kubernetes？</h1>
+<p><strong>实践手册　／　2026-12-06　／　Python 3.10+ · MCP ·
+Kubernetes</strong></p>
+<p>你在 Ubuntu 上让 Codex
+改了一个配置，然后收到“测试通过”。最值得追问的是，<strong>哪个进程在哪台机器、哪个目录，测试了哪个版本？</strong>
+这四个问题决定你是否需要第二个沙箱，以及该把它接在哪里。</p>
+<p>本教程沿用你的事件时间统计场景。用 5 条点位变化代替整条 Kafka / Flink
+链路，复现一次“改的是 A，测的是 B”。先用普通目录看懂问题，再换成真实 MCP
+通信、Kubernetes Pod，最后对照两个官方 Agent
+项目。全程仅使用合成数据。基础实验无需模型、API Key 或集群。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>路线</th>
+<th>预计动手时间</th>
+<th>完成标志</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>读懂原理 → 实验 1、2</td>
+<td>15–25 分钟</td>
+<td>从路径和摘要解释一次错误测试，实际调用 MCP</td>
+</tr>
+<tr class="even">
+<td>已有 Docker → 实验 3、4</td>
+<td>25–45 分钟，另计安装与拉镜像</td>
+<td>同一客户端切到 Pod，删除重建后证明状态丢失</td>
+</tr>
+<tr class="odd">
+<td>研究 Harness → 实验 5、6</td>
+<td>45–90 分钟，另计安装</td>
+<td>能说明整体迁移与工具后端替换的区别，并设计一次对照测试</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>验证范围</strong>　配套包的本地命令、失败退出码和 MCP stdio
+客户端/服务端已在 Python 3.12、mcp 1.29.0 下验证。Pod YAML
+已解析并检查标签，kubectl 参数做了模拟测试。本次没有可运行的
+Docker、kind 或 Kubernetes 集群，也没有实际登录 Coding
+Agent。下文集群、商业模型及 Docker Sandboxes
+的结果是验收预期。时间为学习预算。</p>
+<h2 id="s1">01　先沿着一次工具调用找边界</h2>
+<p>假设模型请求调用 <code>bash("mvn test")</code>。按 <a href="https://openai.com/index/unrolling-the-codex-agent-loop/">OpenAI
+对 Codex
+循环的解释</a>，模型给出工具调用，宿主程序执行后把结果放回下一轮输入。你可以把它想成
+Spring 项目里的接口调用。模型给出方法名和参数，Runtime
+选定实际实现，操作系统再决定进程能做什么。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>顺序</th>
+<th>该问的问题</th>
+<th>具体例子</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 工具选择</td>
+<td>模型能看见哪些入口？</td>
+<td>内置 Shell、编辑器、MCP 测试工具</td>
+</tr>
+<tr class="even">
+<td>② 工具分派</td>
+<td>哪段代码接到请求？</td>
+<td>本地进程、MCP Server、框架 Backend</td>
+</tr>
+<tr class="odd">
+<td>③ 工作区</td>
+<td>文件从哪来？哪些修改对命令可见？</td>
+<td>当前目录、挂载、Git 副本、PVC</td>
+</tr>
+<tr class="even">
+<td>④ 环境供应</td>
+<td>谁创建、续租、回收环境？</td>
+<td>人工启动、Pod、SandboxClaim、供应商 API</td>
+</tr>
+<tr class="odd">
+<td>⑤ 隔离与权限</td>
+<td>哪些读写、网络、凭据和资源可用？</td>
+<td>OS 沙箱、容器、gVisor、虚拟机、网络策略</td>
+</tr>
+<tr class="even">
+<td>⑥ 结果校验</td>
+<td>怎样证明测对了？</td>
+<td>环境标识、基线提交、补丁摘要、退出码、产物</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>三个容易混淆的动作。</strong> 给 Claude Code 开 Bash
+沙箱，改变命令可访问的资源。给它接一个 MCP Server，增加可选工具。把
+Claude Code 进程放进
+Pod，内置工具的本地视角随进程移动。三者可以共存。远程
+MCP、外部数据库等仍有自己的访问边界。</p>
+<h3 id="同一条任务的三种走法">同一条任务的三种走法</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>工作方式</th>
+<th>编辑配置</th>
+<th>执行测试</th>
+<th>最可能出错的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>额外加 MCP 工具</td>
+<td>本机内置编辑器</td>
+<td>MCP 调用远端</td>
+<td>未提交修改没有送过去</td>
+</tr>
+<tr class="even">
+<td>整个 CLI 进沙箱</td>
+<td>沙箱内编辑器</td>
+<td>沙箱内 Shell</td>
+<td>工作区可能回写宿主，认证和缓存要重新规划</td>
+</tr>
+<tr class="odd">
+<td>改框架 Backend</td>
+<td>远程文件接口</td>
+<td>同一后端的命令接口</td>
+<td>自定义工具或子代理仍然使用宿主路径</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>一个重要修正。</strong> 会话持续不等于 Shell 持续。同一个 Pod
+中两次 exec 通常启动两个进程。文件可能还在，前一次的
+<code>cd</code>、<code>export</code> 和 Shell
+变量通常已经丢失。一个模型会话也可以同时操作多个工作区。工程上可用用户、会话和分支共同确定工作区，避免不同任务共用一个可写目录。</p>
+<h2 id="s2">02　项目地图：它们各自解决哪一层问题？</h2>
+<p>同一项目可以横跨多层。下表按你接入它时最主要的职责分类。效果栏说明可观察的变化，代价栏说明上线后新增的责任。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>分类与项目</th>
+<th>原来卡在哪里，为什么这样设计</th>
+<th>能观察到什么</th>
+<th>代价与失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>本机权限控制 · <a href="https://code.claude.com/docs/en/sandboxing">Claude Code Bash
+Sandbox</a></td>
+<td>频繁逐条审批容易疲劳。预先给文件和网络划范围</td>
+<td>在范围内执行命令时可以减少人工确认</td>
+<td>依赖安装、代理、临时目录可能受阻。要另外检查文件工具、MCP
+和例外命令</td>
+</tr>
+<tr class="even">
+<td>整体托管 · <a href="https://docs.docker.com/ai/sandboxes/architecture/">Docker
+Sandboxes</a></td>
+<td>现成 CLI 内有许多工具，很难逐个改写。把进程树放进独立环境</td>
+<td>CLI 仍用熟悉的本地路径运行 Git 和构建工具</td>
+<td>直接挂载时改动可回写宿主。私有副本则需要导出，镜像和缓存占空间</td>
+</tr>
+<tr class="odd">
+<td>扩展工具 · <a href="https://open-sandbox.ai/getting-started/installation">OpenSandbox
+MCP</a></td>
+<td>多种客户端都要用远程执行能力。标准化工具入口</td>
+<td>客户端可申请环境、运行命令、读写文件</td>
+<td>原工具依然可能被选中。MCP 服务持有的权限也要管理</td>
+</tr>
+<tr class="even">
+<td>执行后端 · <a href="https://docs.langchain.com/oss/python/deepagents/sandboxes">Deep
+Agents</a></td>
+<td>只重定向 Shell
+会让文件操作与命令分家。框架统一抽象文件和执行接口</td>
+<td>内置文件工具与 execute 可访问同一远端工作区</td>
+<td>集成要适配退出码、路径、超时、输出长度。独立插件仍需检查</td>
+</tr>
+<tr class="odd">
+<td>托管 Harness 与自托管执行器 · <a href="https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted">OpenAI
+Agents API</a></td>
+<td>希望云端管理循环，同时使用自己的机器和依赖</td>
+<td>自己的环境运行 codex exec-server，通过出站 WebSocket 接收任务</td>
+<td>需要环境注册、凭据、出站网络和断线处理。不能据此推断桌面客户端有同名配置</td>
+</tr>
+<tr class="even">
+<td>通用沙箱服务 · <a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a></td>
+<td>应用希望在 Docker 和 K8s 间复用生命周期、文件和执行 API</td>
+<td>可通过 Python、Java/Kotlin 等 SDK 访问，MCP 是另一种入口</td>
+<td>引入服务端、鉴权、镜像与数据通道。统一 API
+下不同后端的隔离和存储依然有差异</td>
+</tr>
+<tr class="odd">
+<td>K8s 生命周期 · <a href="https://github.com/kubernetes-sigs/agent-sandbox">Agent
+Sandbox</a></td>
+<td>会话需要独立身份，空闲多、反复进入、冷启动慢</td>
+<td>模板、申请、预热、回收可以通过 K8s 资源管理</td>
+<td>要安装控制器和扩展，维护版本、存储和容量。仅安装 CRD
+不会重定向客户端命令</td>
+</tr>
+<tr class="even">
+<td>底层隔离 · <a href="https://gvisor.dev/docs/architecture_guide/performance/">gVisor</a>
+和 <a href="https://github.com/kata-containers/kata-containers">Kata
+Containers</a></td>
+<td>普通容器共享宿主内核。前者在用户态处理大量系统调用，后者利用轻量虚拟机</td>
+<td>改变工作负载与宿主内核之间的隔离边界</td>
+<td>gVisor 要测系统调用密集型负载和兼容性。Kata
+要验证虚拟化支持、启动成本和内存占用</td>
+</tr>
+<tr class="odd">
+<td>集群运维 · <a href="https://github.com/containers/kubernetes-mcp-server">Kubernetes
+MCP Server</a></td>
+<td>Agent 需要读取集群对象、事件和日志</td>
+<td>可以对话式排查 Pending、拉取失败等问题</td>
+<td>目标是操作集群。直接授予宽泛 kubeconfig 会放大错误操作影响</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="怎么理解项目声称的效果">怎么理解项目声称的效果？</h3>
+<p><a href="https://www.anthropic.com/research/claude-code-sandboxing">Anthropic
+的工程文章</a>披露，内部使用中权限提示减少了
+84%。它测的是提示次数。不能由此推导故障率降低
+84%，也不能预测你自己的项目会少点多少次确认。把你常做的十个任务各跑两遍，同时记录提示、执行失败和未完成任务，才知道策略是否适合自己。</p>
+<p><a href="https://kubernetes.io/blog/2026/03/20/running-agents-on-kubernetes-with-agent-sandbox/">Kubernetes
+SIG Apps
+的设计文章</a>解释了为何需要管理单个、有状态、常常空闲的工作区。对个人来说，若每天只启动一次
+Pod，等待十几秒可能比长期保留一组空闲实例更合算。先量等待，再决定是否预热。</p>
+<h2 id="s3">03　实验 1 ·
+复现“本地改了，远端没变”</h2>
+<p><strong>目标</strong>　亲眼看到两个成功执行的工具调用，如何组合出一个错误结论。解压配套
+ZIP，在含有 lab.py 的 agent-lab 目录运行。Linux、macOS 或 WSL 均可。实验
+1 只用 Python 标准库。</p>
+<pre class="bash"><code>python3 verify.py
+python3 lab.py a set 10
+python3 lab.py b set 30
+python3 lab.py a test
+python3 lab.py b test
+echo $?</code></pre>
+<p>最后一次返回 1 是预期故障。A、B
+是本机的两个普通目录，两者没有安全隔离。为了排除模型随机性，这里用固定调用顺序。工具每次都启动新进程，根据工作目录读取
+window.json。</p>
+<p><strong>先手算。</strong> 事件相对窗口原点的毫秒数为
+9999、10000、10000、29999、30000。相同时间戳代表两次变化。窗口左闭右开，起点秒数等于
+<code>(ms // (width * 1000)) * width</code>。边界上的事件进入下一窗。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>本次实测</th>
+<th>配置 SHA-256 前 12 位</th>
+<th>结果，键为窗口起点秒</th>
+<th>10 秒验收</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>work-a</td>
+<td>efcd79a7483c</td>
+<td>0→1，10→2，20→1，30→1</td>
+<td>通过</td>
+</tr>
+<tr class="even">
+<td>work-b</td>
+<td>581f518a22f3</td>
+<td>0→4，30→1</td>
+<td>失败</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>反过来更危险。</strong> A 中是你准备提交的错误配置，B
+中恰好留着上一次的正确配置。试试下面三步。</p>
+<pre class="bash"><code>python3 lab.py a set 30
+python3 lab.py b set 10
+python3 lab.py b test</code></pre>
+<p>B 返回 true，而 A
+仍然是错误的。这个假阳性很容易藏在一句“测试通过”里。检查
+<code>python3 lab.py a inspect</code> 和
+<code>python3 lab.py b inspect</code>。同一台机器也能看到两个版本。将 A
+和 B 都设为 10 后再分别测试。</p>
+<p><strong>推到真实项目。</strong> 本例摘要只覆盖配置文件。worker.py
+每次由调用端传入，测试逻辑始终相同。真实 Git
+项目还要对比基线提交、暂存区、未暂存改动、未跟踪文件和构建输入。仅比较
+HEAD 看不到未提交的修改。一个可靠做法是将待测文件打包，计算整个输入包的
+SHA-256，在远端验证后再解包测试，并把摘要写进报告。不要把
+.env、私钥和整个 HOME 打进去。</p>
+<h2 id="s4">04　实验 2 · 接一个真的 MCP
+Server</h2>
+<p><strong>问题</strong>　把远程测试暴露为工具，是否意味着客户端的本地
+Shell 已被替换？先观察工具列表，再做判断。</p>
+<pre class="bash"><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python smoke.py b</code></pre>
+<p>脚本用 <a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python
+SDK</a> 的 stdio
+客户端启动独立服务进程，完成握手、发现工具、两组写入与测试，并检查非法值
+7 被拒绝。最后一行应为：</p>
+<pre class="text"><code>PASS: 3 tools, 2 revisions, rejected 7</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>读代码时重点看</th>
+<th>设计理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>smoke.py</td>
+<td>initialize、list_tools、call_tool</td>
+<td>不需要模型就能判断传输、参数、服务是否正常</td>
+</tr>
+<tr class="even">
+<td>server.py</td>
+<td>启动时选定 b 或 pod，提供
+inspect_window、set_window、test_window</td>
+<td>模型只能选 10 或 30，不能传 kubeconfig、命令、路径或 Pod 名</td>
+</tr>
+<tr class="odd">
+<td>lab.py</td>
+<td>invoke 将同一操作送往本地子进程或 kubectl exec</td>
+<td>替换的是这三个工具的执行位置</td>
+</tr>
+<tr class="even">
+<td>worker.py</td>
+<td>读取同一目录、返回 host、cwd、revision、counts</td>
+<td>让调用者有证据判断测了什么</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>把它接入现有客户端。</strong> 在实验目录运行
+<code>pwd</code>，把下面的绝对路径替换成实际值。选择一个客户端即可。Codex
+可在可信实验项目的 <code>.codex/config.toml</code>
+中增加独立表，已有同名表时编辑原表，保留其他配置。<a href="https://developers.openai.com/codex/mcp/">Codex MCP 配置</a></p>
+<pre class="toml"><code>[mcp_servers.window_lab]
+command = "/绝对路径/agent-lab/.venv/bin/python"
+args = ["/绝对路径/agent-lab/server.py", "b"]</code></pre>
+<p>Claude Code 可在当前实验目录注册本地作用域的工具。<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP 文档</a></p>
+<pre class="bash"><code>claude mcp add --transport stdio --scope local window-lab -- "$PWD/.venv/bin/python" "$PWD/server.py" b</code></pre>
+<p>先执行
+<code>python lab.py b set 30</code>，重启客户端会话，确认工具可见。给模型下面这段任务。</p>
+<blockquote>
+<p>只调用 window-lab 的三个工具。先读取当前配置并执行测试。若不符合 10
+秒窗口要求，修改后再测。给出修改前后的 host、cwd、revision、counts 和
+passed。如果工具不可用，请报告错误并停止。</p>
+</blockquote>
+<p><strong>验收</strong>　你应在调用记录里看到
+inspect、test、set、test，最终摘要为 efcd79a7483c。检查客户端自己的
+Shell
+工具是否仍在。提示词有助于引导模型，强制执行需要工具许可或限制宿主访问。即便工具返回协议成功，也要读业务字段
+passed。这里 smoke.py
+是真实协议测试，模型选择工具的步骤需要你在自己的客户端验证。</p>
+<p><strong>撤销</strong>　Codex 删除新增的 window_lab 表。Claude Code
+在同一项目执行
+<code>claude mcp remove --scope local window-lab</code>。重开会话确认消失。保留虚拟环境供下一节使用。</p>
+<h2 id="s5">05　实验 3 · 相同的
+MCP 工具，切换到真实 Pod</h2>
+<p><strong>准备</strong>　使用个人测试机，安装 Docker、<a href="https://kind.sigs.k8s.io/docs/user/quick-start/">kind</a> 和
+kubectl，确保可以拉取 kind 节点镜像和 python:3.12-slim。先确认
+<code>kind get clusters</code> 中没有
+agent-lab。若已有同名集群，请停下核对归属，避免清除已有资源。本例只接受
+kind-agent-lab 上下文。kind 创建集群会修改默认 kubeconfig
+的当前上下文，先记录原值，后续操作均显式指定集群。</p>
+<pre class="bash"><code>old_context=$(kubectl config current-context 2&gt;/dev/null || true)
+kind create cluster --name agent-lab --wait 120s
+k() { kubectl --context kind-agent-lab -n agent-lab "$@"; }
+kubectl --context kind-agent-lab create namespace agent-lab
+k apply --dry-run=server -f pod.yaml
+k apply -f pod.yaml
+k wait --for=condition=Ready pod/window-lab --timeout=180s
+k get pod window-lab -o wide</code></pre>
+<p><strong>为什么不用 Job？</strong> 这里需要先写、再读、再测试。Pod
+中的常驻进程只负责保持环境可用，三次 exec 分别运行短进程。Job
+更适合一次性跑完测试、导出结果就结束的任务。若需要并发会话，就为每个会话分配独立工作区。本例只有一个固定
+Pod，不能直接做多用户服务。</p>
+<pre class="bash"><code>python lab.py pod set 30
+python lab.py pod test
+# 上一条故意失败。继续执行协议测试
+python smoke.py pod
+k exec window-lab -- cat /work/window.json
+k exec window-lab -- id</code></pre>
+<p><strong>验收</strong>　最后一次测试的 host 预期为 window-lab，cwd 为
+/work，摘要为 efcd79a7483c。cat 应出现 <code>{"seconds": 10}</code>，id
+应显示 UID 10001。若想让实际 Coding Agent 走这条路径，将上节 MCP
+启动参数末尾的 b 改为 pod，重启服务。Claude Code
+先删掉上节注册，再用原命令以 pod 为末尾参数重新添加。确保服务器能找到
+kubectl 并能读取实验用的 kubeconfig。尽量只给它测试集群的凭据。</p>
+<p><strong>读懂数据路径。</strong> MCP Client 调用 server.py；server.py
+通过 lab.py 执行有固定参数的 kubectl；API Server 将 exec
+请求送往目标容器；容器中的 Python 从参数读取 worker.py 逻辑，配置保存在
+/work。这里没有把本机目录挂进去，也没给容器挂
+kubeconfig。每次传一小段固定代码适合教学，真实项目应使用版本化镜像或校验后的代码包。</p>
+<p><strong>边界检查。</strong> pod.yaml 设置了非
+root、禁用令牌自动挂载、只读根文件系统、丢弃
+capabilities、资源限制和最长运行时间。网络策略请求拒绝该 Pod
+的入站与出站；执行效果取决于 CNI。不要假设默认 kind 网络一定执行
+NetworkPolicy。kubectl exec 通过控制面工作，能执行它不代表 Pod
+能访问任意网络。这里仅运行包内可信程序。<a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">NetworkPolicy
+语义</a> · <a href="https://kubernetes.io/docs/concepts/security/rbac-good-practices/">权限风险</a></p>
+<p><strong>特别注意</strong>　lab.py 在每次启动时读取本机 worker.py。若
+Agent 能改写服务源码或它的 Python
+环境，固定工具的约束就可能失效。正式部署时将服务代码和解释器放到 Agent
+无权修改的位置，将服务身份与工作负载身份分开。不要把管理员 kubeconfig
+放进工作目录。</p>
+<h2 id="s6">06　实验 4 ·
+文件、进程、会话分别能活多久？</h2>
+<p>先在刚才的同一 Bash 终端执行。若换了终端，先重新定义上一节的 k
+函数。</p>
+<pre class="bash"><code>k exec window-lab -- sh -c 'cd /tmp &amp;&amp; export MARK=first &amp;&amp; echo "$PWD $MARK"'
+k exec window-lab -- sh -c 'echo "$PWD ${MARK:-unset}"'
+k exec window-lab -- cat /work/window.json
+k get pod window-lab -o jsonpath='{.metadata.uid}'; echo</code></pre>
+<p>预期两次分别是 /tmp first 和 /work
+unset，但文件仍在。下一步会删除演示
+Pod，先把你想保留的配置复制到本机。</p>
+<pre class="bash"><code>k exec window-lab -- cat /work/window.json &gt; saved-window.json
+k delete pod window-lab --wait=true
+k apply -f pod.yaml
+k wait --for=condition=Ready pod/window-lab --timeout=180s
+k get pod window-lab -o jsonpath='{.metadata.uid}'; echo
+python lab.py pod inspect</code></pre>
+<p>预期名字相同而 UID 改变，inspect 返回 no window.json，退出码为
+1。原因是 <a href="https://kubernetes.io/docs/concepts/storage/volumes/#emptydir">emptyDir</a>
+随 Pod 生命周期存在。若只重启同一个 Pod 里的容器，emptyDir
+通常仍保留。用下面的命令恢复本次实验的配置。</p>
+<pre class="bash"><code>k exec -i window-lab -- sh -c 'cat &gt; /work/window.json' &lt; saved-window.json
+python lab.py pod test</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>需要恢复什么</th>
+<th>放在哪里</th>
+<th>重建后如何验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>源代码及未提交变更</td>
+<td>Git 基线和补丁，或按任务保存输入包</td>
+<td>比较输入摘要，包含新文件</td>
+</tr>
+<tr class="even">
+<td>会话消息与工具结果</td>
+<td>Runtime 的持久化存储</td>
+<td>恢复旧会话，追问上一轮结论</td>
+</tr>
+<tr class="odd">
+<td>编译缓存</td>
+<td>独立缓存卷，按项目和信任域隔离</td>
+<td>看二次构建耗时，删除缓存后应仍可正确构建</td>
+</tr>
+<tr class="even">
+<td>Shell 状态</td>
+<td>显式 cwd 和环境参数，必要时用长连接终端</td>
+<td>打印 pwd 和非敏感测试变量</td>
+</tr>
+<tr class="odd">
+<td>产物</td>
+<td>导出到 Git、MinIO 或本地</td>
+<td>从独立环境重新下载并核验</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>清理</strong>　先断开指向 pod 的实验 MCP
+服务。下列命令只用于前面自己新建的临时集群。退出主进程会令 Pod
+结束，不能保证对象自动删除。</p>
+<pre class="bash"><code>k delete -f pod.yaml --ignore-not-found
+kind delete cluster --name agent-lab
+if [ -n "${old_context:-}" ]; then kubectl config use-context "$old_context"; fi
+kind get clusters</code></pre>
+<h2 id="s7">07　实验 5 · 把整个
+Coding Agent 放进去</h2>
+<p><strong>假设</strong>　同一 CLI 同时有
+Bash、编辑、搜索和内置补丁工具。逐个改写成本高。把 CLI
+进程和开发工具放进同一个外部环境后，内置工具自然看到同一个目录。代价是模型认证、网络、缓存、会话目录和代码导出都得重新安排。</p>
+<h3 id="路线-a-用-docker-sandboxes-测试写回">路线 A　用 Docker Sandboxes
+测试写回</h3>
+<p>仅在已安装支持本机平台的独立 <code>sbx</code>
+CLI、已了解认证与计费时执行。普通 Docker Engine 不等于安装了 sbx。先查
+<a href="https://docs.docker.com/ai/sandboxes/agents/codex/">Codex
+启动默认值</a> 和 <a href="https://docs.docker.com/ai/sandboxes/architecture/">工作区模式</a>。官方当前页面列出的无额外参数启动方式会跳过
+Codex
+内层审批与沙箱。此时外层隔离、挂载和代理策略尤其重要。<strong>只传一个新建的无敏感信息目录，别把
+HOME 或真实仓库交进去。</strong></p>
+<pre class="bash"><code>demo=$(mktemp -d)
+printf '%s\n' '{"seconds": 30}' &gt; "$demo/window.json"
+printf 'demo=%s\n' "$demo"
+sbx run codex "$demo"</code></pre>
+<p>让 Agent “只把 window.json 中的 seconds 改为
+10，然后读回并结束”。退出会话后，在宿主执行：</p>
+<pre class="bash"><code>cat "$demo/window.json"
+sbx ls</code></pre>
+<p>直接挂载模式下，宿主也会看到
+10。隔离了运行进程，仍然允许写入指定目录。若希望审阅后才合并，采用私有
+clone 或无挂载工作区，并单独导出补丁。核对 <code>sbx ls</code>
+中本次名称，执行
+<code>sbx rm 本次名称</code>。确认临时目录里只有示例文件后，可执行
+<code>rm -- "$demo/window.json" &amp;&amp; rmdir -- "$demo"</code>。删除沙箱不会撤销已写回的修改。</p>
+<h3 id="路线-b-研究-claude-code-在-k8s-内如何恢复会话">路线 B　研究
+Claude Code 在 K8s 内如何恢复会话</h3>
+<p>跟读 <a href="https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/claude-code-sandbox/">Claude
+Code in Agent Sandbox 官方实验</a>。它把 Claude Code 装进镜像，分别给
+/workspace 与 ~/.claude 配置 PVC，暂停后换 Pod
+再恢复会话。这个例子解释了为什么只保留 Git 仓库仍会丢失聊天记录。</p>
+<ol type="1">
+<li>读 Dockerfile 和 template.yaml，标出 CLI
+所在位置、模型凭据进入哪个容器、两个 PVC 各存什么。</li>
+<li>按该页准备专用 kind 测试集群、控制器、Router 和匹配的
+SDK。该页注明旧版 PyPI SDK 1.0.11 缺少所需 suspend/resume
+接口，需用对应源码版本。只使用测试凭据。</li>
+<li>打开
+run_claude.py，先预测恢复后文件和对话的状态，再运行页面提供的脚本。检查替换前后
+Pod UID 及模型能否回忆测试值
+42。仅能回忆数字不能证明源文件也还在，另写一个无敏感标记文件复查。</li>
+<li>按该示例清理，检查 Secret、PVC、预热池和实验集群。与实验 3 的禁网
+Pod 分开做，完整 CLI 还要访问模型服务。</li>
+</ol>
+<p><strong>选择依据</strong>　如果只想把现成 CLI
+放到远端，先做这一类实验。若运行环境里不应该出现模型密钥，优先研究下一节的外部
+Harness，或验证可用的凭据代理。</p>
+<h2 id="s8">08　实验 6 ·
+保留 Agent Loop，统一替换文件和命令后端</h2>
+<p><a href="https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/deepagents/">Deep
+Agents on Agent Sandbox 官方示例</a>是本教程最推荐继续阅读的项目。它把
+Kubernetes SDK 适配成 Deep Agents 的 BaseSandbox
+接口。应用在外部调用模型，Agent 的文件、搜索和 Shell
+工具落到同一沙箱。适配器解决“工具怎样进去”，控制器解决“环境怎样来和走”。</p>
+<h3 id="先搞清楚五个角色">先搞清楚五个角色</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>本例中的问题</th>
+<th>去哪里观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SandboxTemplate</td>
+<td>用哪个镜像、哪个用户、什么资源运行？</td>
+<td>模板 YAML</td>
+</tr>
+<tr class="even">
+<td>SandboxWarmPool</td>
+<td>要不要提前准备空闲实例？</td>
+<td>readyReplicas、空闲 Pod</td>
+</tr>
+<tr class="odd">
+<td>SandboxClaim</td>
+<td>这次会话要申请哪个环境？</td>
+<td>Claim 的状态与事件</td>
+</tr>
+<tr class="even">
+<td>Sandbox</td>
+<td>实际分配到的独立工作区如何管理？</td>
+<td>对象状态、关联 Pod 与卷</td>
+</tr>
+<tr class="odd">
+<td>SDK / Router / 容器内服务</td>
+<td>分配完成后，文件和命令怎样送进去？</td>
+<td>SDK 连接模式、路由和运行时日志</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="运行上游对照实验">运行上游对照实验</h3>
+<p>本节与配套 Python 3.10 基础实验分开，要求 Python 3.11+、Git、Go/Make
+等上游构建依赖、Docker、kind、kubectl、可访问的模型端点。使用独立测试机或隔离终端。先看
+<a href="https://github.com/kubernetes-sigs/agent-sandbox/blob/main/examples/README.md">上游示例目录</a>
+和 <a href="https://agent-sandbox.sigs.k8s.io/docs/getting_started/python-sdk-quickstart/">SDK
+快速入门</a>。控制器、扩展、示例和 SDK
+尽量使用同一源码版本。以下是官方示例的复现路径，执行前检查 Makefile
+及本地是否有重名集群。</p>
+<pre class="bash"><code>git clone https://github.com/kubernetes-sigs/agent-sandbox.git
+cd agent-sandbox
+git rev-parse HEAD
+EXTENSIONS=true make deploy-kind
+export KUBECONFIG="$PWD/bin/KUBECONFIG"
+kubectl config current-context
+kubectl get crd | grep sandbox
+kubectl get pods -A
+cd examples/deepagents
+ls main.py sandbox-template.yaml warmpool.yaml requirements.txt
+kubectl apply -f sandbox-template.yaml -f warmpool.yaml
+kubectl wait --for=jsonpath='{.status.readyReplicas}'=1 \
+  sandboxwarmpool/deepagents-warmpool -n default --timeout=300s
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre>
+<p>上游可能调整目录或安装步骤。任一项与当前 checkout
+不符时，先对照该版本 README
+及配置。确认测试集群身份、控制器和所需数据通道就绪后，再进入模型调用。默认示例使用
+Anthropic，调用可能计费。在 Bash 中输入临时测试
+Key，避免写进历史记录。</p>
+<pre class="bash"><code>read -rsp 'Anthropic test key: ' ANTHROPIC_API_KEY; echo
+export ANTHROPIC_API_KEY
+python main.py
+unset ANTHROPIC_API_KEY
+kubectl get sandboxclaim -n default</code></pre>
+<p><strong>验收</strong>　脚本应在 Pod 内生成
+fib.py，并独立复跑，检查前十项为
+0、1、1、2、3、5、8、13、21、34。确认进程退出码为零且对应 Claim
+已释放。关键是由程序独立复验，避免把模型回复当作执行证据。示例释放后临时文件会消失，需要的产物须在释放前导出。</p>
+<p><strong>继续改一次。</strong> 把 fib.py 任务换成实验 1
+的五个时间戳，要求生成统计脚本。由宿主测试程序通过 SDK
+在同一沙箱独立复跑，解析 JSON
+并断言四个窗口的计数。下一轮再要求修改窗口宽度，记录是否沿用同一工作区。把只读测试期望放在宿主，避免生成代码同时修改验收标准。</p>
+<p><strong>清理</strong>　在刚才的示例目录和专用集群中运行：</p>
+<pre class="bash"><code>kubectl get sandboxclaim -n default -l deepagents.example/claim=true
+kubectl delete sandboxclaim -n default -l deepagents.example/claim=true
+kubectl delete -f warmpool.yaml -f sandbox-template.yaml
+kubectl get pvc -A
+kind get clusters</code></pre>
+<p>核对名称后仅删除刚才专门创建的 kind 集群，命令为
+<code>kind delete cluster --name 实际测试集群名</code>。关闭该隔离终端，恢复原有
+kubeconfig。若复用已有集群，不执行集群删除操作。</p>
+<h3 id="如果不想先接模型">如果不想先接模型</h3>
+<p>已按 <a href="https://agent-sandbox.sigs.k8s.io/docs/getting_started/python-sdk-quickstart/">Python
+SDK 快速入门</a>另行部署 Router、Python 运行时模板、python-sandbox-pool
+并安装 k8s-agent-sandbox 后，可以直接验收数据通道。这里使用官方 Python
+示例池，和上面的 deepagents-warmpool 不同，不可直接混用。</p>
+<pre class="python"><code>from k8s_agent_sandbox import SandboxClient
+
+client = SandboxClient()
+box = client.create_sandbox(namespace="default", warmpool="python-sandbox-pool")
+try:
+    box.files.write("window.txt", "10")
+    result = box.commands.run("cat window.txt")
+    assert result.stdout.strip() == "10", result.stdout
+finally:
+    box.terminate()</code></pre>
+<p>若申请成功但命令超时，先看 Router、端口转发和容器内服务。若申请一直
+Pending，先看扩展控制器、模板、调度与容量。两种故障分属不同阶段。完成后按
+SDK 快速入门的相同清单删除该测试池和模板。</p>
+<h2 id="s9">09　如何判断这次改造值不值？</h2>
+<h3 id="对照实验预热究竟省在哪里">对照实验：预热究竟省在哪里？</h3>
+<p>在同一节点条件、镜像版本、输入包和并发度下，比较按需创建、命中预热池、复用同一会话。三组各跑至少
+20 次作初筛。记录节点是否已有镜像。可使用配套
+measurements.csv，每次一行，时间字段是相对请求起点的累计毫秒，记录到客户端收到结果为止。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>时间点</th>
+<th>记录什么</th>
+<th>看到异常先看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T0</td>
+<td>应用提交请求，记为 0</td>
+<td>排队与请求入口</td>
+</tr>
+<tr class="even">
+<td>T1</td>
+<td>创建或申请 API 返回</td>
+<td>API 应答不代表可执行</td>
+</tr>
+<tr class="odd">
+<td>T2</td>
+<td>第一次固定探针成功，例如读取工作目录</td>
+<td>拉镜像、调度、运行时、路由</td>
+</tr>
+<tr class="even">
+<td>T3</td>
+<td>代码包到位且摘要一致</td>
+<td>Git、网络、依赖、存储</td>
+</tr>
+<tr class="odd">
+<td>T4</td>
+<td>正确测试结束且产物已导出</td>
+<td>编译、测试和导出</td>
+</tr>
+</tbody>
+</table>
+</div><p>比较 T2、T4 的中位数与尾部数值，另报失败率、空闲内存和清理残留。20
+次样本的 P95 很不稳定，做容量决策时增加重复次数，并把超时另列。若 T2
+快了 3 秒、T4 仍然要 2 分钟，大部分等待可能在 Maven
+下载或测试。预热解决环境准备，不能消除编译时间。预热池空闲副本数也不等于全局并发上限。池耗尽后能否冷建取决于实现与容量。</p>
+<h3 id="设计会带来哪些后果">设计会带来哪些后果？</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>选择</th>
+<th>直接收益</th>
+<th>需要补上的机制</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>同会话复用环境</td>
+<td>快，文件和缓存保留</td>
+<td>过期回收、脏状态检测、并发写锁、不同用户隔离</td>
+</tr>
+<tr class="even">
+<td>每次新建</td>
+<td>初始状态清楚</td>
+<td>拉镜像、同步、产物导出，失败后保留诊断信息</td>
+</tr>
+<tr class="odd">
+<td>给多个 Agent 挂同一个 NFS 目录</td>
+<td>少复制</td>
+<td>互相覆盖、缓存污染、小文件延迟。每个任务独立目录，结果经 Git
+合并</td>
+</tr>
+<tr class="even">
+<td>允许任意 Shell</td>
+<td>灵活，兼容多数开发任务</td>
+<td>最小凭据、网络出口控制、进程限制、日志脱敏、可信边界</td>
+</tr>
+<tr class="odd">
+<td>只给固定业务工具</td>
+<td>参数可校验，测试容易</td>
+<td>每种新操作都要开发。服务代码与凭据仍需保护</td>
+</tr>
+<tr class="even">
+<td>自动重试</td>
+<td>短暂网络故障后有机会完成</td>
+<td>超时不代表远端没有执行。提交、发布、写库前用任务 ID 做幂等校验</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="排障速查">排障速查</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>先验证</th>
+<th>优先修复</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>本地测试过了，远程没有</td>
+<td>比对 cwd、摘要、Git diff 和新文件</td>
+<td>同一份输入包同时供编辑与测试</td>
+</tr>
+<tr class="even">
+<td>MCP 列不出工具</td>
+<td>先运行 smoke.py b，检查解释器、绝对路径、stdout</td>
+<td>日志写 stderr，重启客户端</td>
+</tr>
+<tr class="odd">
+<td>b 正常，pod 报 Forbidden</td>
+<td><code>k auth can-i get pods</code>、<code>k auth can-i create pods/exec</code>，检查实际身份和客户端请求</td>
+<td>只给实验身份必要权限，别直接授予集群管理员</td>
+</tr>
+<tr class="even">
+<td>Pod Pending</td>
+<td><code>k describe pod window-lab</code>、<code>k get events --sort-by=.metadata.creationTimestamp</code></td>
+<td>区分镜像拉取、资源不足、卷问题</td>
+</tr>
+<tr class="odd">
+<td>目录可读但不可写</td>
+<td><code>k exec window-lab -- id</code>，对照 /work 挂载和 fsGroup</td>
+<td>只修正所需目录权限</td>
+</tr>
+<tr class="even">
+<td>对话恢复，文件没恢复</td>
+<td>检查 Pod UID、卷和恢复路径</td>
+<td>分开持久化工作区及 Runtime 会话</td>
+</tr>
+<tr class="odd">
+<td>网络策略已存在但仍可联网</td>
+<td>查 CNI 支持情况及是否有其他允许策略</td>
+<td>在测试环境验证实际流量，不能只看 YAML</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="s10">10　带着问题读原文</h2>
+<ol type="1">
+<li><strong>是谁执行工具？</strong> <a href="https://openai.com/index/unrolling-the-codex-agent-loop/">OpenAI ·
+Unrolling the Codex agent
+loop</a>。沿一次工具输出回到模型的路径读，找出能插入执行后端的位置。</li>
+<li><strong>为何强调文件与网络两个边界？</strong> <a href="https://www.anthropic.com/research/claude-code-sandboxing">Anthropic
+· Making Claude Code safer with sandboxing</a>。对照<a href="https://code.claude.com/docs/en/sandboxing">配置文档</a>看命令例外和权限范围。</li>
+<li><strong>进程隔离后为什么文件仍会改？</strong> <a href="https://docs.docker.com/ai/sandboxes/architecture/">Docker ·
+Architecture</a>。比较直挂、无挂载、私有 clone 三种布局。</li>
+<li><strong>怎么分开“增加工具”和“替换后端”？</strong> 对读 <a href="https://open-sandbox.ai/getting-started/installation">OpenSandbox
+MCP 安装</a>与 <a href="https://docs.langchain.com/oss/python/deepagents/sandboxes">Deep
+Agents Sandboxes</a>，找出工具到底由谁注册。</li>
+<li><strong>为什么需要新 CRD？</strong> <a href="https://kubernetes.io/blog/2026/03/20/running-agents-on-kubernetes-with-agent-sandbox/">Kubernetes
+· Running Agents on Kubernetes</a> 和 <a href="https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/warmpool-quickstart/">Warm
+Pool Quickstart</a>。先看普通 Pod 缺少哪几项生命周期管理能力。</li>
+<li><strong>两种部署形态如何读源码？</strong> 对读 <a href="https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/claude-code-sandbox/">Claude
+Code 示例</a> 和 <a href="https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/deepagents/">Deep
+Agents 示例</a>。在纸上圈出模型
+Key、代码、执行进程和会话记录的位置。</li>
+<li><strong>怎样让云端 Harness 使用自己的机器？</strong> <a href="https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted">OpenAI
+· Self-hosted
+sandboxes</a>。重点看执行器身份、出站连接，以及共用工作区时的访问范围。</li>
+<li><strong>换底层运行时会损失什么？</strong> <a href="https://gvisor.dev/docs/architecture_guide/performance/">gVisor
+Performance Guide</a> 与 <a href="https://github.com/kata-containers/kata-containers">Kata
+Containers 项目</a>。用自己的 Maven
+构建、文件搜索和测试基准做取舍。</li>
+</ol>
+<p><strong>给个人开发者的结论</strong>　只想远程跑
+Maven，先把输入打包、摘要校验和远程测试做成一个工具。想让现成 CLI
+的编辑、搜索和命令一起搬走，先试独立工作区中的完整 CLI。准备开发自己的
+Harness，再让文件与命令共用一个执行后端。等到同时维护很多会话、冷启动和回收真的成为负担，再引入控制器和预热池。</p>
+<p><strong>实验收尾</strong>　实验包没有后台守护进程。关闭客户端后可按需删除解压目录中生成的
+work-a、work-b、saved-window.json 和
+.venv。若要保留结果，先复制出来。外部集群、MCP 注册和 Docker
+沙箱分别按对应章节撤销。</p>
+</article></main></html>

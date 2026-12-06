@@ -471,7 +471,14 @@ def main() -> int:
     rd = lambda n: (CONTENT / n).read_text(encoding="utf-8")  # noqa: E731
     tutorials = json.loads(rd("tutorials.json"))
     tutorial_sources = {path.name: path for path in (ROOT / "documents").glob("*.html") if path.is_file()}
+    tutorial_downloads = {
+        path.name: path for path in (ROOT / "documents").glob("*.zip") if path.is_file()
+    }
     for tutorial in tutorials:
+        download = tutorial.get("download")
+        if download and download not in tutorial_downloads:
+            print(f"专题实验包不存在：documents/{download}", file=sys.stderr)
+            return 1
         if tutorial["file"] not in tutorial_sources:
             print(f'专题教程源文件不存在：documents/{tutorial["file"]}', file=sys.stderr)
             return 1
@@ -531,9 +538,14 @@ def main() -> int:
     for tutorial in tutorials:
         filename = tutorial["file"]
         shutil.copyfile(tutorial_sources[filename], DOCS / "documents" / filename)
+        download = tutorial.get("download")
+        download_link = ""
+        if download:
+            shutil.copyfile(tutorial_downloads[download], DOCS / "documents" / download)
+            download_link = f'<p><a href="documents/{e(download)}" download>下载实验包（ZIP）</a></p>'
         tutorial_cards.append(
             f'<article class="card"><h2><a href="documents/{e(filename)}">{e(tutorial["title"])}</a></h2>'
-            f'<p>{e(tutorial["summary"])}</p></article>'
+            f'<p>{e(tutorial["summary"])}</p>{download_link}</article>'
         )
     tutorial_intro = "按学习需求生成的独立教程，集中收在这里，方便回看。"
     write("tutorials.html", f"专题教程 · {TITLE}",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "categories": [
   {
    "id": "courses",
@@ -51,6 +51,17 @@
   }
  ],
  "resources": [
+  {
+   "id": "gaocegege-browser-use-evolution",
+   "title": "小议 Browser Use 与 Computer Use 的设计与实现",
+   "url": "https://gaocegege.com/Blog/genai/browser-use-evolution",
+   "category": "articles",
+   "type": "community",
+   "format": "article",
+   "lang": "zh",
+   "desc": "高策比较浏览器工具的进程生命周期、语义快照与像素观察、引用有效性和动作确认。P2 选读，配实验 11 的离线定位回归；私有实现观察不是接口承诺。",
+   "added": "2026-12-05"
+  },
   {
    "id": "datawhalechina-hello-agents",
    "title": "datawhalechina/hello-agents",
@@ -4339,6 +4350,44 @@
    "pushed_at": null,
    "status": "ok",
    "last_checked": null
+  },
+  {
+   "id": "hjsang-git-harness",
+   "title": "git-harness",
+   "url": "https://github.com/HJSang/git-harness",
+   "category": "from-scratch",
+   "type": "community",
+   "format": "repo",
+   "lang": "英文",
+   "desc": "用 Git 对象和独立 ref 保存 Agent 对话与工作区检查点。P2 以临时仓库对照 ref 更新和文件恢复。",
+   "added": "2026-12-06",
+   "score": 8,
+   "github": "HJSang/git-harness",
+   "extra_links": [
+    {
+     "label": "固定版本源码",
+     "url": "https://github.com/HJSang/git-harness/blob/a8ea3855d6701f46965a093413ac87fcf21f278f/src/session/session-store.ts"
+    }
+   ]
+  },
+  {
+   "id": "luen-eth-project-lore",
+   "title": "project-lore",
+   "url": "https://github.com/luen-eth/project-lore",
+   "category": "examples",
+   "type": "community",
+   "format": "repo",
+   "lang": "英文",
+   "desc": "共享项目记忆的 Rust MCP 服务。P4 聚焦 SQLite 混合检索、项目范围和可核对的来源。",
+   "added": "2026-12-06",
+   "score": 7,
+   "github": "luen-eth/project-lore",
+   "extra_links": [
+    {
+     "label": "固定版本源码",
+     "url": "https://github.com/luen-eth/project-lore/blob/310805eb3a0cbe3f9730f2a9932b61fca9eddf38/src/db.rs"
+    }
+   ]
   }
  ]
 }

@@ -12,6 +12,42 @@
       <li><a href="https://earendil.com/posts/compaction-in-pi/">How Compaction Works in Pi</a>（<a href="https://pi.xiaomovps.com/translations/compaction-in-pi">中文译文</a>）。看近期消息如何保留、旧历史如何摘要，以及压缩为何会影响提示缓存。用 <code>/compact</code> 压缩一次有明确目标的会话，再核对目标、关键决定和未完成事项是否保留。触发和设置见<a href="https://docs.pi.dev/latest/compaction">当前 Pi 文档</a>。</li>
       <li><a href="https://code.claude.com/docs/en/memory">Claude Code 记忆文档</a>：对照 CLAUDE.md 与 auto memory 的用途、作用范围和加载方式。</li>
       <li><a href="https://claude.com/resources/articles/context-management">Managing context on the Claude Developer Platform</a>：了解 context editing 如何清理过时工具结果，以及 memory tool 如何在会话外保存可复用信息。</li>
+      <li id="hybrid-project-memory"><a href="https://github.com/luen-eth/project-lore">project-lore</a>：只读固定版本 <a href="https://github.com/luen-eth/project-lore/blob/310805eb3a0cbe3f9730f2a9932b61fca9eddf38/src/db.rs"><code>src/db.rs</code> 的混合召回</a>，对照 SQLite FTS5、向量检索、RRF（按名次融合），以及记忆条目的项目、作者与提交来源。
+        <details><summary>10 分钟选做：检索到了相似记录，为什么还不能照做？</summary>
+          <p>运行以下 Python 3 示例（SQLite 需支持 FTS5）。Agent A 留下项目决策，Agent B 换种说法检索，还混入另一项目的同名记录。向量名次是预设数据，用来单独观察排序与项目过滤，不是向量模型或真实 MCP 的测评。先预测哪条排第一，再运行。</p>
+          <pre><code>import sqlite3
+
+db = sqlite3.connect(&quot;:memory:&quot;)
+db.execute(&quot;CREATE VIRTUAL TABLE notes USING fts5(project UNINDEXED, body)&quot;)
+db.executemany(&quot;INSERT INTO notes(rowid, project, body) VALUES (?, ?, ?)&quot;, [
+    (1, &quot;billing&quot;, &quot;decision: ignore duplicate delivery; commit abc123; agent A&quot;),
+    (2, &quot;shipping&quot;, &quot;decision: prevent double charge; commit def456; agent C&quot;),
+    (3, &quot;billing&quot;, &quot;todo: check double charge logging; agent B&quot;),
+])
+
+# Agent B searches for &quot;double charge&quot;; vector ranks are a fixed toy fixture.
+keyword = [r[0] for r in db.execute(
+    &quot;SELECT rowid FROM notes WHERE notes MATCH ? AND project = ? ORDER BY rank&quot;,
+    (&quot;double charge&quot;, &quot;billing&quot;),
+)]
+vector_global = [2, 1, 3]
+allowed = {r[0] for r in db.execute(
+    &quot;SELECT rowid FROM notes WHERE project = ?&quot;, (&quot;billing&quot;,)
+)}
+vector = [doc for doc in vector_global if doc in allowed]
+scores = {}
+for ranked in (keyword, vector):
+    for rank, doc in enumerate(ranked, 1):
+        scores[doc] = scores.get(doc, 0) + 1 / (60 + rank)
+mixed = sorted(scores, key=lambda doc: (-scores[doc], doc))
+print(&quot;keyword:&quot;, keyword, &quot;vector:&quot;, vector, &quot;mixed:&quot;, mixed)
+for doc in mixed:
+    print(db.execute(&quot;SELECT body FROM notes WHERE rowid = ?&quot;, (doc,)).fetchone()[0])
+assert keyword == [3] and vector == [1, 3] and mixed == [3, 1]
+assert 2 not in mixed</code></pre>
+          <p>关键词找到待办 3，向量第一是决策 1；融合反而把两边都出现的待办推到第一。验收时除了看决策是否进入前两条，还要确认结果属于当前项目，并按记录类型和提交号核对来源。项目筛选不等于访问控制，真实服务仍需独立校验权限。</p>
+        </details>
+      </li>
       <li>工具规模化：<a href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP</a>、<a href="https://www.anthropic.com/research/advanced-tool-use">Advanced tool use</a>；进阶跟做 <a href="https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents">Agent Memory 的工具检索和记忆写回两节</a>，让用户纠正一次偏好，再检查新会话读取的值。</li>
       <li>跨服务调用 Agent：选看 DeepLearning.AI 的 <a href="https://www.deeplearning.ai/courses/a2a-the-agent2agent-protocol">A2A 短课</a>中讲架构、封装问答服务端和客户端调用的三节（视频共约 13 分钟）。用客户端读取 Agent Card，找出服务声明的一项能力，再发送匹配的请求。保存请求和响应，对照<a href="https://a2a-protocol.org/latest/topics/key-concepts/">协议核心概念</a>判断服务直接返回了消息，还是创建了可跟踪的任务。延伸阅读见 Microsoft 课程第 11–13 课。</li>
     </ul>

@@ -187,13 +187,36 @@ li.del{color:var(--muted);text-decoration:line-through}
 <option value="auto">跟随系统</option><option value="light">亮色</option><option value="dark">暗色</option>
 </select></label></div></div>
 <div class="wrap">
-<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a><a href="lab-11-stagehand-evals.html" class="on" aria-current="page"><b>11</b> 用 Stagehand 比较浏览器动作的成功率</a><a href="lab-12-mcp-event-inbox.html"><b>12</b> MCP Events：断线续传、去重与恢复</a></nav><div><p class="crumb">实验 11</p><header class="pagehead"><h1>用 Stagehand 比较浏览器动作的成功率</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p6.html#chapter-labs">P6 · 评估、可观测性与安全</a><span class="tag">选做</span><span>固定复选框任务，只换模型，各跑三轮；用页面最终状态判分，并从一次运行的日志中解释结果。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">打开 [Stagehand 的运动项目表单](https://stagehand-eval-sites.vercel.app/sites/checkboxes/)。任务要求依次点击 baseball 和 netball。如果第二次点击返回正常，却点中了别的运动，该怎样判分？先写下预测，再对照 [官方任务源码](https://github.com/browserbase/stagehand/blob/main/packages/evals/tasks/bench/act/checkboxes.ts) 中的两次 isChecked() 调用。
+<div class="layout"><nav class="side lab-side" aria-label="实验导航"><a href="labs.html">实验总览</a><a href="lab-01-responses-tools.html"><b>01</b> Responses API 工具调用</a><a href="lab-02-agent-loop.html"><b>02</b> 手写循环</a><a href="lab-03-agents-sdk.html"><b>03</b> Agents SDK</a><a href="lab-06-context-memory-mcp.html"><b>06</b> MCP 和用户记忆</a><a href="lab-04-handoffs.html"><b>04</b> 交接与研究任务</a><a href="lab-05-evaluate-traces.html"><b>05</b> 失败轨迹与回归集</a><a href="lab-07-webhook-recovery.html"><b>07</b> Webhook 与重试</a><a href="lab-08-group-relative-training.html"><b>08</b> SFT 与组内相对奖励</a><a href="lab-09-table-agent.html"><b>09</b> 可核验的表格分析</a><a href="lab-10-trace-regression.html"><b>10</b> 从运行轨迹提取回归用例</a><a href="lab-11-stagehand-evals.html" class="on" aria-current="page"><b>11</b> 用 Stagehand 比较浏览器动作的成功率</a><a href="lab-12-mcp-event-inbox.html"><b>12</b> MCP Events：断线续传、去重与恢复</a></nav><div><p class="crumb">实验 11</p><header class="pagehead"><h1>用 Stagehand 比较浏览器动作的成功率</h1></header><section class="chapter-labs" aria-label="关联章节"><ul class="lab-tasks"><li><a href="phase-p6.html#chapter-labs">P6 · 评估、可观测性与安全</a><span class="tag">选做</span><span>先在离线订单列表中验证旧引用误点，再固定复选框任务比较两个模型；两部分都按页面最终状态判分。</span></li></ul></section><article class="notebook" aria-label="Notebook 单元格"><div class="notebook-markdown">打开 [Stagehand 的运动项目表单](https://stagehand-eval-sites.vercel.app/sites/checkboxes/)。任务要求依次点击 baseball 和 netball。如果第二次点击返回正常，却点中了别的运动，该怎样判分？先写下预测，再对照 [官方任务源码](https://github.com/browserbase/stagehand/blob/main/packages/evals/tasks/bench/act/checkboxes.ts) 中的两次 isChecked() 调用。
 
 本题研究一个具体问题：在同一个页面上，只换模型，两次点击都达到预期的轮数会怎样变化？</div><div class="notebook-markdown">## 先校验判分方法
 
 下面三行是模拟的页面最终状态，每对值依次对应 baseball 和 netball。先预测哪几轮通过，再运行。把第二轮的 netball 改为 True，验证总分是否增加一分。</div><pre aria-label="Python 代码"><code class="language-python">sample_states = [(True, True), (True, False), (False, True)]
 passed = [baseball and netball for baseball, netball in sample_states]
-print(passed, f&quot;通过 {sum(passed)}/{len(passed)}&quot;)</code></pre><div class="notebook-markdown">## 在终端准备真实运行
+print(passed, f&quot;通过 {sum(passed)}/{len(passed)}&quot;)</code></pre><div class="notebook-markdown">## 选做：快照引用过期（约 10 分钟，无需浏览器或 API 密钥）
+
+假设模拟页面只有两条订单，观察后列表发生一次异步重排。这个玩具 Harness 把临时引用定义为位置，因此旧引用可能在新列表上命中另一条记录。先预测两条路径各会选中哪个订单，再运行。用最终选中的业务 ID 判分，不用动作回执判分。
+
+对照[高策的 Browser Use 选读](https://gaocegege.com/Blog/genai/browser-use-evolution)和 [ego(lite) 的快照文档](https://lite.ego.app/document/en/docs/snapshot)：真实工具也可以拒绝过期引用，或使用稳定定位器；本例不是 Stagehand 或 ego(lite) 行为复现。</div><pre aria-label="Python 代码"><code class="language-python">target = &quot;ORD-102&quot;
+before = [&quot;ORD-102&quot;, &quot;ORD-101&quot;]
+after = sorted(before)
+
+old_ref = before.index(target) + 1       # 玩具 ref 从 1 开始，只代表旧页面的位置
+wrong_selection = after[old_ref - 1]    # 模拟错误地按新列表的位置解释旧 ref
+print(&quot;复用旧 ref：&quot;, wrong_selection, &quot;通过：&quot;, wrong_selection == target)
+
+def select_by_id(order_ids, target_id):
+    new_refs = {order_id: ref for ref, order_id in enumerate(order_ids, start=1)}
+    ref = new_refs.get(target_id)
+    return None if ref is None else order_ids[ref - 1]
+
+correct_selection = select_by_id(after, target)
+print(&quot;重新观察并按 ID 定位：&quot;, correct_selection, &quot;通过：&quot;, correct_selection == target)
+
+assert wrong_selection != target
+assert correct_selection == target</code></pre><div class="notebook-markdown">## 自检
+
+旧引用会选错成 ORD-101；重观察后按订单 ID 找本轮引用，才选中 ORD-102。试着让目标在重排后被移除：正确策略应返回「未找到」并停止，而不是对第一条盲目重试。若真实页面重新观察后仍可能变化，优先考虑按稳定业务 ID 定位；动作后仍要校验终态。</div><div class="notebook-markdown">## 在终端准备真实运行
 
 准备 Git、Node.js、pnpm、本地 Chrome 和两个可用模型的 API 凭据。按 [Stagehand Evals 快速入门](https://github.com/browserbase/stagehand/tree/main/packages/evals) 配置对应提供商的环境变量，也可以写入克隆目录的 `packages/evals/.env`。真实运行按模型用量计费。
 
@@ -234,7 +257,7 @@ evals run act/checkboxes -e local -t 3 -c 1 -m &quot;$MODEL_B&quot; -v --json &g
 3. 用两句话解释这六次运行支持什么结论。如果要给另一类网页任务选模型，还缺哪类样本？
 
 同学应能根据你的六行记录重算两组分数，沿一条证据核对解释，并用相同提交号、模型和命令重跑。离线单元的三条模拟记录只用于校验判分。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
-<footer>最近更新：2026-12-05 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

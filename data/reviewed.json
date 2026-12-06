@@ -2632,5 +2632,23 @@
     "decision": "reject",
     "score": 6,
     "reason": "2024-09 的 RAG 分块技巧，与 agent 架构主线弱相关；主题已被站内 RAG 条目覆盖，且方法已成常识。"
+  },
+  "gaocegege.com/Blog/genai/browser-use-evolution": {
+    "date": "2026-12-05",
+    "decision": "accept",
+    "score": 8,
+    "reason": "一手设计比较；配合官方快照文档和离线终态验收，作为 P2 选读。"
+  },
+  "github.com/hjsang/git-harness": {
+    "date": "2026-12-06",
+    "decision": "accept",
+    "score": 8,
+    "reason": "用 Git 对象和独立 ref 保存 Agent 对话与工作区检查点。P2 以临时仓库对照 ref 更新和文件恢复。"
+  },
+  "github.com/luen-eth/project-lore": {
+    "date": "2026-12-06",
+    "decision": "accept",
+    "score": 7,
+    "reason": "共享项目记忆的 Rust MCP 服务。P4 聚焦 SQLite 混合检索、项目范围和可核对的来源。"
   }
 }

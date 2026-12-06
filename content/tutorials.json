@@ -3,5 +3,17 @@
     "file": "codex-sandbox-tutorial.html",
     "title": "Codex 沙箱原理详解",
     "summary": "从一条命令理解沙箱与审批的分工，比较 Linux、macOS 和 Windows 的实现，附 seccomp 模拟器和可直接运行的实验。"
+  },
+  {
+    "file": "Agent-Sandbox-Guide.html",
+    "download": "Agent-Sandbox-Lab.zip",
+    "title": "Agent 沙箱实践：从本地工具到 Kubernetes",
+    "summary": "P2 执行隔离与 P7 生产化选修。比较本地沙箱、MCP 工具转发和 Kubernetes 执行环境；实验包含 Python、MCP 与 Pod 配置。原教程记录了本地验证，Kubernetes 路径尚未实测。"
+  },
+  {
+    "file": "Qwen4-guide.html",
+    "download": "Qwen4-lab.zip",
+    "title": "从模型权重到推理 API：Qwen4 私有化部署实践",
+    "summary": "P7 模型后端选修。先用小模型跑通 API，再比较 Ollama、llama.cpp、vLLM 与 SGLang；实验包附 Markdown 和共享验收脚本。"
   }
 ]

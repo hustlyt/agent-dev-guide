@@ -200,12 +200,54 @@ li.del{color:var(--muted);text-decoration:line-through}
         <p><strong>源码练习（约 15 分钟，无需 API 密钥）：</strong>假设一轮工具调用尚未结束。画出 Pi 本地终端、OpenCode 客户端与服务端，标注 Agent 循环在哪个进程、会话历史写到哪里。分别预测关闭 Pi、只关闭 OpenCode 客户端、重启 OpenCode 服务端时，已保存的历史和正在运行的任务各会怎样。用图解中的固定版本源码核对；找不到恢复证据的地方标为待验证。</p>
         <details><summary>参考答案</summary><p>Pi 的循环随本地进程退出而停止，已落盘的 JSONL 会话历史仍可读取。OpenCode 把循环放在服务端、会话写入 SQLite；关闭客户端不等于关闭服务端，但是否继续还要看请求取消与任务生命周期。重启服务端后，已提交的历史可保留，执行中的任务不能仅凭会话表自动续跑；还要找执行检查点或重放逻辑。可对照 <a href="lab-12-mcp-event-inbox.html">实验 12</a>，区分收到并落盘的事件与已完成的任务。</p></details>
       </li>
+      <li id="git-checkpoint"><a href="https://github.com/HJSang/git-harness">git-harness</a>：在 Pi 的 JSONL、OpenCode 的 SQLite 之外，看第三种会话存储。读固定版本的 <a href="https://github.com/HJSang/git-harness/blob/a8ea3855d6701f46965a093413ac87fcf21f278f/src/session/session-store.ts"><code>SessionStore.commitTurn</code> 与 <code>rewind</code></a>：把本轮事件、状态和可选工作区树放入 commit，随后更新独立的会话 ref；回退要分别处理 ref 和磁盘文件。进阶对照 <a href="lab-12-mcp-event-inbox.html">实验 12</a> 的持久化边界。
+        <details><summary>10 分钟选做：在临时仓库验证回退边界（Bash、Git，无需模型）</summary>
+          <p>先预测：更新会话 ref 但尚未恢复文件时，历史指向哪一轮？工作区还是什么内容？下面是 Git 教具，不运行 git-harness，也不复现它的独立索引。</p>
+          <pre><code>(
+  set -eu
+  tmp=$(mktemp -d)
+  trap &#x27;rm -rf -- &quot;$tmp&quot;&#x27; EXIT
+  cd &quot;$tmp&quot;
+  git init -q
+  git config user.name &quot;Course Lab&quot;
+  git config user.email &quot;lab@example.invalid&quot;
+  git config commit.gpgsign false
+  git config core.hooksPath /dev/null
+
+  printf &#x27;turn=1\n&#x27; &gt; events.txt
+  printf &#x27;timeout=3\n&#x27; &gt; config.txt
+  git add events.txt config.txt
+  one=$(git commit-tree &quot;$(git write-tree)&quot; -m &quot;checkpoint 1&quot;)
+  git update-ref refs/harness/sessions/demo &quot;$one&quot;
+
+  printf &#x27;turn=2\n&#x27; &gt; events.txt
+  printf &#x27;timeout=8\n&#x27; &gt; config.txt
+  git add events.txt config.txt
+  two=$(git commit-tree &quot;$(git write-tree)&quot; -p &quot;$one&quot; -m &quot;checkpoint 2&quot;)
+  git update-ref refs/harness/sessions/demo &quot;$two&quot; &quot;$one&quot;
+
+  git update-ref refs/harness/abandoned/demo &quot;$two&quot;
+  git update-ref refs/harness/sessions/demo &quot;$one&quot; &quot;$two&quot;
+  git show refs/harness/sessions/demo:events.txt
+  cat config.txt                       # 仍是 8：模拟 ref 更新后、文件恢复前
+  test &quot;$(cat config.txt)&quot; = &#x27;timeout=8&#x27;
+  git restore --source=&quot;$one&quot; --worktree -- events.txt config.txt
+  cat events.txt config.txt            # turn=1, timeout=3
+  test &quot;$(cat events.txt)&quot; = &#x27;turn=1&#x27;
+  test &quot;$(cat config.txt)&quot; = &#x27;timeout=3&#x27;
+  test &quot;$(git show refs/harness/abandoned/demo:config.txt)&quot; = &#x27;timeout=8&#x27;
+)</code></pre>
+          <p>观察：ref 已指向第 1 轮时，磁盘配置仍是第 2 轮的值 8。恢复文件后两者才一致；旧检查点仍可查。Git ref 的原子更新不能保证整个回退抗崩溃，也不能撤销已发送的请求或其他外部副作用。</p>
+        </details>
+      </li>
+      <li id="browser-use-observation">浏览器工具的观察与执行：<a href="https://gaocegege.com/Blog/genai/browser-use-evolution">高策 · 小议 Browser Use 与 Computer Use 的设计与实现</a>。对比按命令启动与常驻 REPL、语义快照与像素输入、动作前的可操作性检查。思考页面变化后哪些状态仍可复用，以及为什么「点击成功」不等于「点对了」。用 <a href="https://lite.ego.app/document/en/docs/snapshot">ego(lite) 的快照文档</a>核对引用的有效范围，用 <a href="https://playwright.dev/docs/actionability">Playwright 文档</a>对照动作前等待。文中针对 Codex 内部实现的描述是作者对特定版本的观察，不作为官方接口保证。读完做<a href="lab-11-stagehand-evals.html">实验 11 的离线定位练习</a>。</li>
       <li>Skill 一课配读：<a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents with Agent Skills</a> + <a href="https://github.com/anthropics/skills">anthropics/skills</a> 示例</li>
       <li>长任务：<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running application development</a>；用法参考 <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a></li>
+      <li><a href="documents/Agent-Sandbox-Guide.html">Agent 沙箱实践：从本地工具到 Kubernetes</a>：先用同一个 Python 工具比较两个工作区，再用 MCP 调用它。想验证远程执行时再切换到 Kubernetes。<a href="documents/Agent-Sandbox-Lab.zip">下载实验包</a>。</li>
       <li>执行隔离（进阶）：<a href="https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution">Building Coding Agents with Tool Execution</a>（DeepLearning.AI × E2B，1h21m，对比 local / Docker / gVisor / microVM，用 E2B 实现隔离执行）；自托管参考 <a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a></li>
     </ul>
 <div class="goal big">✔ 学完应做出：一个能读写文件、跑 shell、需要确认才执行危险命令、会压缩上下文的命令行 coding agent。</div><nav class="pn"><a href="phase-p1.html">← P1 Agent 原理与经典范式</a><a href="phase-p3.html">P3 主流框架与 SDK →</a></nav></article></div>
-<footer>最近更新：2026-12-05 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

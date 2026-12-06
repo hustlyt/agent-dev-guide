@@ -5,6 +5,8 @@
     </ul>
 <h3>选读</h3>
 <ul>
+      <li>模型后端部署：<a href="documents/Qwen4-guide.html">从模型权重到推理 API</a>。先用小模型验证 OpenAI 兼容 API，再选适合自己机器的后端，用同一套探针比较输出与延迟。<a href="documents/Qwen4-lab.zip">下载实验包</a>。</li>
+      <li>执行环境部署：从 <a href="documents/Agent-Sandbox-Guide.html#s1">Agent 沙箱实践</a>区分模型后端与工具执行环境；做完本地和 MCP 路线再选做 Kubernetes，核对文件写入、运行位置与状态是否保留。<a href="documents/Agent-Sandbox-Lab.zip">下载实验包</a>。</li>
       <li>持久化执行：读 <a href="https://docs.temporal.io/activity-definition#idempotency">Temporal Activity 的幂等设计</a>和 <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph Persistence</a>。模拟工具写入后、完成状态保存前发生故障，再用同一业务请求重试，验证幂等键确实避免重复写入。Cloudflare 路线参考 <a href="https://developers.cloudflare.com/workflows/build/rules-of-workflows/">Workflows 的步骤重试规则</a>和<a href="https://developers.cloudflare.com/workflows/build/events-and-parameters/">等待外部事件</a>：让任务等待审批，收到批准后写入测试记录，再模拟写入后的重试，核对同一业务 ID 只有一条记录。</li>
       <li>模板与评估：<a href="https://google.github.io/agents-cli/">Google agents-cli</a> 是 Agent Starter Pack 的后继工具，也可参考 <a href="https://github.com/anthropics/claude-quickstarts">Claude Quickstarts</a>。跟做 <a href="https://ai-engineer-roadmap-2026.vercel.app/level/10/">CampusX · L10 LLMOps</a> 的 M10.3–M10.4，把 P6 评估集接入 CI，再故意改差一版提示词，验证评估能阻止发布并指出退化的指标。</li>
       <li>分享 P3 的只读查询演示：按 <a href="https://huggingface.co/docs/hub/spaces-sdks-gradio">Gradio Spaces 教程</a> 配置入口和依赖，需要的 API 密钥放入 Space 的 Secrets。在新浏览器会话中用演示链接提问，核对引用。创建前查看<a href="https://huggingface.co/docs/hub/spaces-overview">账户与硬件要求</a>。</li>

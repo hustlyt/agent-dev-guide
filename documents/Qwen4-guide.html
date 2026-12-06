@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>从模型权重到推理 API</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{max-width:1100px;margin:auto;padding:38px 5%;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif;color:#203449;background:#fbfcfd}header{padding:32px 5%;background:#102c42;color:white;border-radius:15px}header h1{border:0;margin:0;color:white;font-size:2.2em}header p{color:#b0e9df;margin:.4em 0}nav{background:#e9f4f3;border-radius:12px;padding:12px 22px;margin:24px 0}nav ul{list-style:none;padding:0;columns:2}nav li{break-inside:avoid;margin:5px}h1,h2{line-height:1.4;color:#123957}h1{border-top:3px solid #12867d;margin:2em 0 .65em;padding-top:.7em;font-size:1.65em}h2{margin-top:1.6em;font-size:1.23em}a{color:#006e74;text-underline-offset:4px}pre{background:#102c42;color:#e2f5f4;overflow:auto;padding:20px;border-radius:10px;line-height:1.6}code{font: .9em/1.6 monospace;overflow-wrap:anywhere}p code,li code{background:#e4eeef;padding:2px 4px}blockquote{margin:1em 0;border-left:4px solid #138e83;padding:1px 20px;background:#ebf5f2}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{text-align:left;padding:9px;border-bottom:1px solid #d2dde1}th{background:#16465b;color:white}tr:nth-child(even){background:#edf3f6}li{margin:.55em 0}@media(max-width:720px){nav ul{columns:1}table{display:block;overflow:auto}body{font-size:15px}}@media print{pre{white-space:pre-wrap}h1,h2{break-after:avoid}tr{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">从模型权重到推理 API</h1>
+<p class="subtitle">Qwen4-35B-A3B 私有化部署实践 · Linux / Docker /
+Python</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#先看一条请求是怎么跑起来的"
+id="toc-先看一条请求是怎么跑起来的">1　先看一条请求是怎么跑起来的</a></li>
+<li><a href="#用小模型打通第一个-api"
+id="toc-用小模型打通第一个-api">2　用小模型打通第一个 API</a></li>
+<li><a href="#个人电脑路线-ollama-或-llama.cpp"
+id="toc-个人电脑路线-ollama-或-llama.cpp">3　个人电脑路线　Ollama 或
+llama.cpp</a></li>
+<li><a href="#服务器路线-用-vllm-提供共享-api"
+id="toc-服务器路线-用-vllm-提供共享-api">4　服务器路线　用 vLLM 提供共享
+API</a></li>
+<li><a href="#sglang-路线-按设备选择计算和卸载方式"
+id="toc-sglang-路线-按设备选择计算和卸载方式">5　SGLang
+路线　按设备选择计算和卸载方式</a></li>
+<li><a href="#统一验收与性能实验"
+id="toc-统一验收与性能实验">6　统一验收与性能实验</a></li>
+<li><a href="#迁入内网和-kubernetes"
+id="toc-迁入内网和-kubernetes">7　迁入内网和 Kubernetes</a></li>
+<li><a href="#故障排查与延伸阅读"
+id="toc-故障排查与延伸阅读">8　故障排查与延伸阅读</a></li>
+</ul>
+</nav>
+<p><strong>完成目标</strong>　你能在本机启动一个模型，用同一份客户端切换后端，解释显存消耗，并用一组可重复的请求判断服务有没有变快。先完成第
+1、2 节，再从第 3 到 5 节选一条路线。第 6 节验收，第 7
+节迁移到内网。无需把四套框架都装一遍。</p>
+<blockquote>
+<p><strong>实验边界</strong>　资料核对至 2026-12-06。假定使用
+Ubuntu、Bash 和 Python
+3.10+。命令针对本机文本对话，默认只监听本地。硬件数字来自链接中的部署文档。配套客户端做过模拟接口测试，本教程未在实体
+GPU 上跑分。下载和编译时间取决于网络与机器。</p>
+</blockquote>
+<h1 id="先看一条请求是怎么跑起来的">1　先看一条请求是怎么跑起来的</h1>
+<p>假设 Spring Boot 发出一条消息“把这段日志归纳为一句话”。HTTP 服务收到
+messages 后，聊天模板把系统指令、用户内容和角色边界排好，Tokenizer
+把它们编码成整数。引擎先并行处理输入（prefill），得到第一个输出 Token
+所需的信息，然后逐步生成后续
+Token（decode）。客户端最终拿到文字，或通过流式接口逐段收到内容。</p>
+<p><strong>为什么同一份权重换了框架，回答会变？</strong>
+试想把模板里的角色边界改掉，输入整数就可能不同。再加上量化、采样参数、思考模式和停止条件，结果更容易分叉。Qwen4
+的<a
+href="https://huggingface.co/Qwen/Qwen4-35B-A3B">官方模型卡</a>特别说明，兼容模板即使产生相同的可见文本，也可能得到不同的
+Token ID。遇到输出异常，先保存完整请求和服务版本。</p>
+<h2 id="练习-1a-只下载配置辨认开源内容">练习
+1A　只下载配置，辨认开源内容</h2>
+<p>在一个空目录执行。此步只读取公开 JSON，不加载权重，不运行仓库里的
+Python 代码。</p>
+<pre class="bash"><code>mkdir -p qwen-lab &amp;&amp; cd qwen-lab
+repo=https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/main
+for f in config.json generation_config.json model.safetensors.index.json; do
+  curl -fLsS &quot;$repo/$f&quot; -o &quot;$f&quot; || exit 1
+done
+python3 - &lt;&lt;&#39;PY&#39;
+import json
+def read(name):
+    with open(name) as f: return json.load(f)
+c = read(&quot;config.json&quot;)
+t = c.get(&quot;text_config&quot;, c)
+print(c.get(&quot;model_type&quot;), t.get(&quot;num_hidden_layers&quot;), t.get(&quot;hidden_size&quot;))
+idx = read(&quot;model.safetensors.index.json&quot;)
+files = set(idx[&quot;weight_map&quot;].values())
+print(&quot;分片数量&quot;, len(files))
+print(&quot;张量名与文件&quot;, next(iter(idx[&quot;weight_map&quot;].items())))
+print(&quot;生成配置&quot;, read(&quot;generation_config.json&quot;))
+PY</code></pre>
+<p><strong>验收</strong>　当前原版可查到 40 层、隐藏维度 2048、33
+个权重分片。索引把张量名映射到文件。分片方便下载和加载，33 个文件与 GPU
+张数无关。若结果变化，先看<a
+href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main">仓库文件和提交记录</a>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>拿到的东西</th>
+<th>解决的问题</th>
+<th>缺失时通常会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>config.json 和引擎里的架构实现</td>
+<td>定义运算及各层如何连接</td>
+<td>旧引擎可能报未知架构</td>
+</tr>
+<tr class="even">
+<td>safetensors 和权重索引</td>
+<td>为各层提供训练好的数值</td>
+<td>缺分片会加载失败</td>
+</tr>
+<tr class="odd">
+<td>分词词表、处理器、聊天模板</td>
+<td>定义文字、图片、角色如何进入模型</td>
+<td>可能回答异常或工具调用解析失败</td>
+</tr>
+<tr class="even">
+<td>generation_config.json</td>
+<td>提供采样和停止参数的默认值</td>
+<td>引擎可能采用自己的默认值</td>
+</tr>
+</tbody>
+</table>
+<p>官方以 Apache 2.0
+发布后训练模型。下载包足以配合兼容引擎进行推理，但没有提供从原始语料到最终检查点的全部数据、训练流程及中间状态。社区量化包需要另外确认来源、许可证、基础模型和转换版本。</p>
+<h2 id="练习-1b-自己估算机器能否容纳">练习 1B　自己估算机器能否容纳</h2>
+<p>35B 是主体参数，A3B 是每个 Token 约激活的主体参数。每层路由会选择 8
+个路由专家，另有 1 个共享专家。下一个 Token
+可能用到别的专家，因此仍需保存其余权重。另有约 20B 的 n-gram 嵌入表和 2B
+的多 Token 预测模块（MTP）。粗算 BF16 文件体积为 (35 + 20 + 2) × 2 ≈ 114
+GB。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>版本</th>
+<th style="text-align: right;">下载体积</th>
+<th style="text-align: right;">常驻 GPU 的权重</th>
+<th style="text-align: right;">主机侧嵌入表</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main">原版
+BF16</a></td>
+<td style="text-align: right;">114 GB</td>
+<td style="text-align: right;">72.7 GB</td>
+<td style="text-align: right;">41 GB</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/main">官方
+FP8</a></td>
+<td style="text-align: right;">60.2 GB</td>
+<td style="text-align: right;">39.7 GB</td>
+<td style="text-align: right;">20.5 GB</td>
+</tr>
+<tr class="odd">
+<td><a href="https://ollama.com/library/qwen4">Ollama Q4_K_M</a></td>
+<td style="text-align: right;">约 37 GB</td>
+<td style="text-align: right;">随实际分配而变</td>
+<td style="text-align: right;">随实际分配而变</td>
+</tr>
+</tbody>
+</table>
+<p>前两行采用 <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM
+针对 Qwen4 的默认卸载方案</a>。文件大小、GPU
+和主机内存是三个不同的预算。表中为十进制 GB，系统常用 GiB，1 GiB 约等于
+1.074 GB。运行还要留出 KV
+Cache、算子工作区、驱动、系统和启动峰值空间。FP8 只剩约 40 GB
+常驻权重，也不能据此承诺 40 GB 显卡可用。</p>
+<pre class="bash"><code>free -h
+df -h .
+lscpu | head
+# 使用 NVIDIA GPU 时再执行
+nvidia-smi --query-gpu=name,memory.total,memory.free,driver_version --format=csv</code></pre>
+<p><strong>思考</strong>　24 GB 显卡加 64 GB 内存，能不能把 37 GB
+文件全放显卡？不能。可以试着把部分数据留在主机，但跨设备访问、CPU
+计算和磁盘缺页都可能增加延迟。先观察输出速度，再判断能否满足业务。</p>
+<h1 id="用小模型打通第一个-api">2　用小模型打通第一个 API</h1>
+<p>预计动手 10–15 分钟。先用 <a
+href="https://registry.ollama.com/library/qwen3/tags">Qwen3 0.6B</a>
+验证服务和客户端，下载量约 523 MB。它只用来验证链路，其结果不能推算
+Qwen4 的质量和吞吐。安装可参考 <a
+href="https://docs.ollama.com/linux">Ollama Linux 文档</a>。</p>
+<pre class="bash"><code>curl -fsSL https://ollama.com/install.sh -o install-ollama.sh
+less install-ollama.sh
+# 阅读后按 q 退出，确认脚本来源和内容再安装
+sh install-ollama.sh
+ollama --version
+curl -fsS http://127.0.0.1:11434/api/tags</code></pre>
+<p>若最后一条提示连接被拒绝，在另一个终端执行 <code>ollama serve</code>
+并保持运行。已有服务时跳过，避免端口冲突。</p>
+<pre class="bash"><code>ollama pull qwen3:0.6b
+export BASE=http://127.0.0.1:11434/v1 MODEL=qwen3:0.6b
+curl -fsS &quot;$BASE/models&quot;
+curl -fsS &quot;$BASE/chat/completions&quot; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &quot;{\&quot;model\&quot;:\&quot;$MODEL\&quot;,\&quot;messages\&quot;:[{\&quot;role\&quot;:\&quot;user\&quot;,\&quot;content\&quot;:\&quot;用一句话解释缓存。\&quot;}],\&quot;stream\&quot;:false,\&quot;max_tokens\&quot;:512}&quot;
+ollama ps</code></pre>
+<p><strong>验收</strong>　列表中能找到模型，响应的
+choices[0].message.content 有最终答案，ollama ps 能看到加载位置。若返回
+200 但正文为空，查看 finish_reason 和思考字段。生成预算耗尽时可先增大
+max_tokens。只看到模型列表还不能证明推理成功。</p>
+<p><strong>可选实验</strong>　把同一条请求连续发两次，第一次可能包含加载成本。用
+<a href="https://docs.ollama.com/api/generate">Ollama 原生接口</a>
+分开观察。</p>
+<pre class="bash"><code>ollama stop qwen3:0.6b
+for i in 1 2; do
+  curl -fsS http://127.0.0.1:11434/api/generate \
+    -d &#39;{&quot;model&quot;:&quot;qwen3:0.6b&quot;,&quot;prompt&quot;:&quot;用两句话介绍 JVM。&quot;,&quot;stream&quot;:false}&#39; |
+  python3 -c &#39;import json,sys; d=json.load(sys.stdin); print(&quot;load ms&quot;,d[&quot;load_duration&quot;]/1e6,&quot;prefill ms&quot;,d[&quot;prompt_eval_duration&quot;]/1e6,&quot;decode tok/s&quot;,d[&quot;eval_count&quot;]*1e9/max(d[&quot;eval_duration&quot;],1))&#39;
+done</code></pre>
+<p>耗时单位为纳秒。第二次加载耗时下降，通常说明权重仍在内存中。重复提示也可能命中前缀缓存，别把全部差异归因于加载。做完执行
+<code>ollama stop qwen3:0.6b</code> 释放资源。</p>
+<h1 id="个人电脑路线-ollama-或-llama.cpp">3　个人电脑路线　Ollama 或
+llama.cpp</h1>
+<p><strong>选择规则</strong>　希望尽快对话，先用
+A。想知道内存卸载带来什么成本，做
+B。两条路线会分别下载模型，磁盘紧张时只选其一。内存不足可继续用小模型完成第
+6 节。</p>
+<h2 id="a-ollama-管理量化包">A　Ollama 管理量化包</h2>
+<pre class="bash"><code>export MODEL=qwen4:35b-a3b-q4_K_M
+export BASE=http://127.0.0.1:11434/v1
+ollama pull &quot;$MODEL&quot;
+ollama show &quot;$MODEL&quot;
+ollama run &quot;$MODEL&quot; &quot;用一句话说明什么是幂等。&quot;
+ollama ps</code></pre>
+<p>查看 PROCESSOR 和 CONTEXT 两列。若只做短对话，可将上下文限制到
+8192，减少启动时的缓存压力。</p>
+<pre class="bash"><code>printf &#39;FROM %s\nPARAMETER num_ctx 8192\n&#39; &quot;$MODEL&quot; &gt; Modelfile
+ollama stop &quot;$MODEL&quot;
+ollama create qwen4-lab -f Modelfile
+export MODEL=qwen4-lab
+ollama run &quot;$MODEL&quot; &quot;输出 OK&quot;
+ollama ps</code></pre>
+<p>比较前后的上下文和内存占用。如果原先已经小于
+8192，这一步可能增加内存。结束后用 <code>ollama stop "$MODEL"</code>
+释放资源。参考 <a href="https://docs.ollama.com/modelfile">Modelfile</a>
+和 <a href="https://docs.ollama.com/openai">OpenAI 兼容接口</a>。</p>
+<h2 id="b-llama.cpp-控制嵌入表放在哪里">B　llama.cpp
+控制嵌入表放在哪里</h2>
+<p>GGUF 是存储格式，UD-Q4_K_XL 是下例所选量化变体。它与上面的 Ollama
+Q4_K_M 有区别，不能把两次速度差全归给引擎。以下跟随 <a
+href="https://unsloth.ai/docs/models/qwen4">Unsloth 的 Qwen4 实战</a>
+和<a
+href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">相应权重仓库</a>。需要
+Git、CMake、编译器；CUDA 路线还要求本机有可用的 nvcc。</p>
+<pre class="bash"><code>sudo apt-get update
+sudo apt-get install -y git build-essential cmake curl libcurl4-openssl-dev
+git clone https://github.com/ggml-org/llama.cpp
+git -C llama.cpp rev-parse HEAD
+# 纯 CPU 编译改成 -DGGML_CUDA=OFF
+cmake -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build llama.cpp/build -j 4 --target llama-server
+llama.cpp/build/bin/llama-server --help | grep -E &#39;lazy-mode|load-mode|override-tensor&#39;</code></pre>
+<p>若帮助信息没有相应参数，先对照上面的实战页检查版本。不要静默删掉卸载参数，资源预算会变化。</p>
+<pre class="bash"><code>llama.cpp/build/bin/llama-server \
+  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+  --host 127.0.0.1 --port 8080 --alias qwen4 -c 8192 \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+<p>保持前台运行，在另一个终端设置
+<code>export BASE=http://127.0.0.1:8080/v1 MODEL=qwen4</code>，进入第 6
+节。模型下载可能包含多个分片及视觉投影文件。mmap
+让进程按需访问文件页，CPU
+覆盖规则针对嵌入表。操作系统会缓存热点页，磁盘没有变成与显存等速的设备。</p>
+<p><strong>观察任务</strong>　另开终端运行 <code>vmstat 1</code> 和
+<code>watch -n 1 nvidia-smi</code>。若 si/so
+持续较高且出字卡顿，优先排查交换空间抖动。若只是初次读取较慢，则对比第二次同类请求。结束时在服务终端按
+Ctrl+C。</p>
+<h1 id="服务器路线-用-vllm-提供共享-api">4　服务器路线　用 vLLM 提供共享
+API</h1>
+<p>如果有 H100、H200 或数据中心 Blackwell，优先查看 <a
+href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM 的 Qwen4
+配置生成器</a>。先选真实硬件，再选权重和功能，检查页面顶部的配置摘要。即便显存相同，不同架构可用的低精度算子也可能不同。以下示例按
+<strong>B300 单卡、官方 FP8、32K 上下文</strong> 简化。H100
+用户应重新生成参数，尤其不能直接复制 NVFP4 KV Cache 设置。</p>
+<h2 id="为什么多人调用时需要调度器">为什么多人调用时需要调度器</h2>
+<p>假设请求 A 要生成 800 个 Token，B 只生成 20 个。固定批次可能让后来的
+C 等 A 结束。连续批处理允许在 B 完成后，把 C
+放进后续的计算批次，提高利用率。代价是请求争用
+GPU，单个用户的等待时间可能变长。分页管理让引擎按块分配缓存，减少为每个请求提前留足最大长度造成的浪费。</p>
+<p>KV Cache 保存可复用的注意力键值。Qwen4
+还包含线性注意力状态和稀疏索引，不能直接套用普通全注意力模型的每 Token
+公式。先读启动日志中实测可用的缓存容量，再逐步增加并发。</p>
+<h2 id="a-先隔离容器问题">4A　先隔离容器问题</h2>
+<pre class="bash"><code>nvidia-smi
+docker version
+docker pull vllm/vllm-openai:qwen4
+docker run --rm --gpus &#39;&quot;device=0&quot;&#39; --entrypoint nvidia-smi vllm/vllm-openai:qwen4</code></pre>
+<p>宿主机成功而容器失败，先检查 <a
+href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html">NVIDIA
+Container Toolkit</a>。在共享服务器上不要为了调试随意重启
+Docker。容器内也能看到 GPU 再下载大文件。</p>
+<h2 id="b-启动最小服务">4B　启动最小服务</h2>
+<pre class="bash"><code>mkdir -p &quot;$HOME/qwen-cache&quot;
+docker run -d --name qwen4-lab \
+  --gpus &#39;&quot;device=0&quot;&#39; --shm-size=8g \
+  -p 127.0.0.1:8000:8000 \
+  -v &quot;$HOME/qwen-cache:/root/.cache/huggingface&quot; \
+  -e VLLM_USE_RUST_FRONTEND=1 \
+  vllm/vllm-openai:qwen4 Qwen/Qwen4-35B-A3B-FP8 \
+  --served-model-name qwen4 --trust-remote-code \
+  --tensor-parallel-size 1 --max-model-len 32768 \
+  --enable-prefix-caching --disable-flashinfer-autotune \
+  --kv-cache-dtype nvfp4 --attention-config.indexer_kv_dtype fp8 \
+  --reasoning-parser qwen4
+docker logs -f qwen4-lab</code></pre>
+<p>这里将官方示例的自动上下文改为 32K，省去工具调用和
+MTP，限制端口到本机，并给容器独立共享内存。官方示例的权限和 IPC
+配置更宽。若启动失败，先对照日志和硬件配方定位具体差异。trust-remote-code
+会执行仓库代码，用于正式环境前审核并固定版本。Ctrl+C
+退出日志不会停止后台容器。</p>
+<pre class="bash"><code>export BASE=http://127.0.0.1:8000/v1 MODEL=qwen4
+curl -fsS &quot;$BASE/models&quot;
+docker stats --no-stream qwen4-lab</code></pre>
+<p><strong>验收</strong>　服务列出
+qwen4，日志中看到权重加载与缓存初始化完成，再运行第 6
+节。完成实验后可执行 <code>docker stop qwen4-lab</code>，再次使用执行
+<code>docker start qwen4-lab</code>。修改参数需要新建容器，使用新名字并先停止旧实例。</p>
+<p><strong>进阶实验</strong>　每次只改一项。先把 32768 降到
+8192，记录可容纳的请求数量。引擎可能仍会将预算内的显存用于缓存池，nvidia-smi
+总值不一定下降。然后单独启用工具解析参数
+<code>--enable-auto-tool-choice --tool-call-parser qwen4</code>，给请求提供一个只读的查询天气函数定义。检查返回的
+tool_calls 和 JSON 参数。模型只提出调用请求，Java
+程序负责校验与实际执行。</p>
+<h1 id="sglang-路线-按设备选择计算和卸载方式">5　SGLang
+路线　按设备选择计算和卸载方式</h1>
+<p>重点阅读 <a
+href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">SGLang
+Qwen4 Cookbook</a> 的硬件选择器和第 2.6 节。在 RTX 5090 32 GB
+上，官方示例采用社区的 <a
+href="https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4">RadixArk
+NVFP4</a>。将专家权重留在 GPU，只把 FP8
+嵌入表放到主机。文档列出部分方案约 27.9–29.6 GiB
+显存，嵌入表相关主机需求约 25
+GiB，还要预留启动和系统内存。不要用它来推算 4090 的可行性。</p>
+<ol type="1">
+<li>执行 <code>docker pull lmsysorg/sglang:qwen4</code>。在官方页面选择
+RTX 5090、NVFP4、None。复制生成的 Docker
+命令，保留其完整后端和显存参数。初次实验只把发布端口限制在
+127.0.0.1。如示例使用 host 网络，先理解其监听范围。</li>
+<li>检查权重名、<code>--ple-offload-embedding</code>、<code>--mem-fraction-static 0.90</code>、<code>--max-total-tokens 32768</code>。最后一项是服务的
+Token
+池预算，不能把它当作每个请求都可独占的长度。若新版配方变化，以所选设备当前生成值为准。</li>
+<li>从启动日志读取端口。例如端口为 30000，执行
+<code>export BASE=http://127.0.0.1:30000/v1</code>，然后
+<code>curl -fsS "$BASE/models"</code>。把返回的真实 id 设置给
+MODEL。运行第 6 节。</li>
+<li>停止上一实例，切换官方策略为 MTP，重新生成命令。MTP 先预测多个候选
+Token，再由模型验证。会增加额外缓存和验证成本，短回答未必更快。用同一批长回答比较每秒输出和等待时间。</li>
+</ol>
+<p><strong>为什么这里用生成器？</strong> 5090 的 MTP
+配方还会改变并发、缓存和图捕获参数。只替换模型名或拼接一个开关，可能导致初始化失败。16
+GB 显存加 64 GB
+主机内存的分页专家方案仍属实验路线，要求稳定服务时先评估更小模型。</p>
+<h1 id="统一验收与性能实验">6　统一验收与性能实验</h1>
+<h2 id="a-切换后端只改地址与模型名">6A　切换后端只改地址与模型名</h2>
+<p>在已设置 BASE 和 MODEL
+的终端执行。脚本在配套压缩包中，先进入解压目录或使用其绝对路径。只依赖
+Python 标准库。若服务要求认证，通过环境变量 API_KEY
+提供，避免把密钥写进代码。</p>
+<pre class="bash"><code>echo &quot;$BASE&quot; &quot;$MODEL&quot;
+python3 probe.py 1
+# 确认单请求成功后，再对自己管理的服务进行小规模并发测试
+N=12 python3 probe.py 1 2 4</code></pre>
+<p>如果只下载了本页，以下是无需脚本的单请求版本。</p>
+<pre class="bash"><code>python3 - &lt;&lt;&#39;PY&#39;
+import json, os, urllib.request
+body={&quot;model&quot;:os.environ[&quot;MODEL&quot;],&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;只输出整数，11 加 7 等于几？&quot;}],&quot;max_tokens&quot;:512,&quot;stream&quot;:False}
+req=urllib.request.Request(os.environ[&quot;BASE&quot;]+&quot;/chat/completions&quot;,json.dumps(body).encode(),{&quot;Content-Type&quot;:&quot;application/json&quot;})
+if os.getenv(&quot;API_KEY&quot;): req.add_header(&quot;Authorization&quot;,&quot;Bearer &quot;+os.environ[&quot;API_KEY&quot;])
+with urllib.request.urlopen(req,timeout=300) as r:
+    print(json.load(r)[&quot;choices&quot;][0])
+PY</code></pre>
+<p><strong>读懂结果</strong>　脚本先列模型，再预热一次。每档并发发 N
+条不同工单，重复使用相同题集。exact 是最终文本严格匹配数，返回“答案是
+18”会被记为格式不符。errors 是请求或解析失败数。median
+是成功请求端到端耗时中位数。最后一项用接口报告的 completion_tokens
+总量除以整批墙钟时间，可能包含思考 Token。若接口没有 usage
+则跳过。脚本采用非流式请求，无法测首 Token 延迟。</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>后端 / 精度</th>
+<th style="text-align: right;">并发</th>
+<th style="text-align: right;">严格正确数</th>
+<th style="text-align: right;">错误数</th>
+<th style="text-align: right;">中位响应秒数</th>
+<th style="text-align: right;">整批输出 tok/s</th>
+<th style="text-align: right;">显存峰值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>基线</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">/12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td>同一配置</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">/12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td>同一配置</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">/12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>如何做决定</strong>　假设并发从 2 增至 4，总吞吐仅提高
+5%，中位延迟却翻倍。交互式聊天应优先考虑并发
+2，把更多请求排队或扩容。离线批任务则可在稳定性允许时继续追求总吞吐。数字仅为判断示例。</p>
+<h2 id="b-把短测试扩展成业务压测">6B　把短测试扩展成业务压测</h2>
+<p>短算术题能发现路由错误和格式异常，代表不了代码生成。准备脱敏后的真实任务，固定输入、输出上限、思考模式和采样配置。每轮先热身，再重复至少三轮并交换测试顺序。记录模型和镜像版本。如果权重不同，结论只能描述整套方案。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>怎么设计</th>
+<th>重点观察</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>日志问答</td>
+<td>同一段脱敏日志，末尾更换问题</td>
+<td>首个可见字符延迟、引用是否准确</td>
+</tr>
+<tr class="even">
+<td>Java 代码生成</td>
+<td>相同的方法签名和单元测试</td>
+<td>测试通过率、总时长、生成速度</td>
+</tr>
+<tr class="odd">
+<td>长前缀复用</td>
+<td>先重复相同长前缀，再换成等长不同前缀</td>
+<td>缓存命中与首 Token 延迟</td>
+</tr>
+<tr class="even">
+<td>多用户突发</td>
+<td>并发 1、2、4、8，错误升高时停止</td>
+<td>排队、P95、错误率、总吞吐</td>
+</tr>
+</tbody>
+</table>
+<p>使用 <a href="https://docs.vllm.ai/en/latest/benchmarking/cli/">vLLM
+Benchmark CLI</a> 的 serve 子命令进一步测量。先在匹配的环境运行
+<code>vllm bench serve --help</code>。下例在安装了 vLLM 且可访问本地 API
+的主机执行。离线时将 tokenizer 改为本地模型目录。</p>
+<pre class="bash"><code>vllm bench serve --backend openai-chat --base-url http://127.0.0.1:8000 \
+  --endpoint /v1/chat/completions --model qwen4 \
+  --tokenizer Qwen/Qwen4-35B-A3B-FP8 --trust-remote-code \
+  --dataset-name random --random-input-len 512 --random-output-len 128 \
+  --num-prompts 100 --max-concurrency 4</code></pre>
+<p>TTFT 表示首 Token 等待时间，TPOT 表示首个 Token 之后平均每个输出
+Token 的耗时。流式思考模型还应单独记录首个用户可见正文的时间。100
+个样本只够初步筛查，正式容量规划需要延长测试并覆盖高峰流量。随机输入用于控制长度，无法评估业务质量。</p>
+<h1 id="迁入内网和-kubernetes">7　迁入内网和 Kubernetes</h1>
+<p><strong>第一步，冻结版本。</strong> 联网机安装 <a
+href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging
+Face
+CLI</a>，在新目录执行。脚本先查询当前提交，再用同一提交下载。审核选定版本的自定义代码后再执行加载。</p>
+<pre class="bash"><code>set -eu
+mkdir -p qwen-release &amp;&amp; cd qwen-release
+repo=Qwen/Qwen4-35B-A3B-FP8
+rev=$(curl -fsSL &quot;https://huggingface.co/api/models/$repo&quot; | python3 -c &#39;import json,sys; print(json.load(sys.stdin)[&quot;sha&quot;])&#39;)
+echo &quot;$repo $rev&quot; &gt; MODEL_VERSION
+hf download &quot;$repo&quot; --revision &quot;$rev&quot; --local-dir model
+docker pull vllm/vllm-openai:qwen4
+docker image inspect vllm/vllm-openai:qwen4 --format &#39;{{.Id}}&#39; &gt; IMAGE_ID
+docker save -o engine.tar vllm/vllm-openai:qwen4
+find model -type f -print0 | sort -z | xargs -0 sha256sum &gt; SHA256SUMS
+sha256sum engine.tar MODEL_VERSION IMAGE_ID &gt;&gt; SHA256SUMS</code></pre>
+<p><strong>第二步，验证物料。</strong> 将整个 qwen-release
+目录复制到目标机，进入该目录。校验清单应通过可信渠道交付。哈希可发现拷贝损坏，无法独立证明发布者身份。</p>
+<pre class="bash"><code>sha256sum -c SHA256SUMS &amp;&amp;
+docker load -i engine.tar &amp;&amp;
+test &quot;$(docker image inspect vllm/vllm-openai:qwen4 --format &#39;{{.Id}}&#39;)&quot; = &quot;$(cat IMAGE_ID)&quot; &amp;&amp;
+echo &#39;镜像与文件校验通过&#39;</code></pre>
+<p><strong>第三步，无外网启动。</strong> 第 4 节 docker run
+中将缓存卷替换为
+<code>-v "$PWD/model:/models/qwen4:ro" -e HF_HUB_OFFLINE=1</code>，将镜像后面的仓库名改为
+<code>/models/qwen4</code>，保留
+served-model-name。先在禁止外网的测试节点冷启动，再运行第 6
+节。若编译器、算子或分词资源尝试联网，将缺失依赖纳入物料并从空缓存重试。镜像和模型目录都要可回滚。</p>
+<p><strong>第四步，上 Kubernetes。</strong>
+只有单机验收通过后才增加编排。先用单副本和一张匹配 GPU。镜像进
+Harbor，权重按提交号放到只读卷或对象存储。若启动很慢，用 init container
+校验并缓存到节点 NVMe，确保后续 Pod 落在有对应数据的节点。下方是 Pod
+spec 中容器的局部示例，不能单独 apply。</p>
+<pre class="yaml"><code>resources:
+  limits:
+    nvidia.com/gpu: 1
+startupProbe:
+  httpGet: {path: /v1/models, port: 8000}
+  periodSeconds: 10
+  failureThreshold: 180
+readinessProbe:
+  httpGet: {path: /v1/models, port: 8000}
+  periodSeconds: 10
+  timeoutSeconds: 3</code></pre>
+<p>需安装支持相应资源名的设备插件。容器内服务应监听 Pod 可达地址，先用
+ClusterIP，统一在网关做鉴权、限流和请求大小控制。若模型列表需要认证，换用验证过的内部健康端点。启动预算示例为
+30
+分钟，按实测冷启动调整。模型列表只能做轻量就绪检查，发布后还需独立的真实生成测试。参考
+<a
+href="https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/">GPU
+调度</a> 与<a
+href="https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/">探针配置</a>。</p>
+<p><strong>一道部署题</strong>　只有一张 GPU，旧 Pod
+占着它，滚动更新时新 Pod 一直 Pending，Events 出现 Insufficient
+nvidia.com/gpu。先查 <code>kubectl describe pod &lt;新Pod名&gt;</code>
+与节点可分配 GPU。有备用卡时可滚动发布。只有单卡且允许短暂停机时，可用
+Recreate，代价是冷启动期间无服务。张量并行把单个实例拆到多卡，副本则会加载多份模型，两者解决的问题不同。</p>
+<h1 id="故障排查与延伸阅读">8　故障排查与延伸阅读</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>先看什么</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>容器无法发现 GPU</td>
+<td>对比宿主机和第 4 节容器内 nvidia-smi</td>
+<td>查驱动、容器运行时和设备分配</td>
+</tr>
+<tr class="even">
+<td>未知 qwen4_moe 或未知参数</td>
+<td>镜像 ID、二进制版本、–help</td>
+<td>对照专用镜像或更新支持该架构的构建</td>
+</tr>
+<tr class="odd">
+<td>加载权重时 OOM</td>
+<td>失败阶段、可用显存、其他进程</td>
+<td>释放占用、换精度或支持的卸载方案</td>
+</tr>
+<tr class="even">
+<td>权重加载后缓存初始化失败</td>
+<td>日志中缓存容量、最大长度</td>
+<td>降上下文和并发，再逐步恢复</td>
+</tr>
+<tr class="odd">
+<td>进程退出 137</td>
+<td>docker inspect 的 OOMKilled、宿主机日志</td>
+<td>核实内存限制与嵌入表空间，137 本身不能定因</td>
+</tr>
+<tr class="even">
+<td>404 / 模型不存在</td>
+<td>BASE 是否重复了 /v1、列表中的 id</td>
+<td>区分仓库名、别名和 Ollama 标签</td>
+</tr>
+<tr class="odd">
+<td>200 但正文为空</td>
+<td>完整 JSON、finish_reason、思考字段</td>
+<td>查输出上限、解析器和模板</td>
+</tr>
+<tr class="even">
+<td>首次很慢，之后正常</td>
+<td>加载耗时、编译日志、首轮磁盘读</td>
+<td>分开记录冷启动与稳态</td>
+</tr>
+<tr class="odd">
+<td>并发后吞吐上升但用户更慢</td>
+<td>TTFT、排队和 P95</td>
+<td>调并发上限、缩短输入或增加副本</td>
+</tr>
+</tbody>
+</table>
+<h2 id="值得读源码的项目">值得读源码的项目</h2>
+<p>按下面顺序读，每次带着一个能验证的问题。教学项目适合理解算法，不要求它们能加载
+Qwen4。</p>
+<ol type="1">
+<li><a href="https://huggingface.co/learn/llm-course/chapter2/2">Hugging
+Face LLM Course · Behind the pipeline</a>　把一次 pipeline
+调用拆成分词、模型、后处理。练习打印 input_ids 与 logits 的形状。</li>
+<li><a
+href="https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/README-tokenizer.md">Qwen4
+的分词器说明</a>　理解控制符如何编码。比较参考实现与兼容模板生成的前几个
+ID。</li>
+<li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> 与 <a
+href="https://unsloth.ai/docs/models/qwen4">Unsloth
+部署指南</a>　从服务启动参数追到张量放置策略。记录第一次和第二次读取的差异。</li>
+<li><a
+href="https://github.com/GeeeekExplorer/nano-vllm">nano-vLLM</a>　从
+llm_engine.py 进入 scheduler.py 和
+block_manager.py。画出一个请求从等待到运行、再到缓存块回收的过程。</li>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a> 与 <a
+href="https://github.com/sgl-project/sglang">SGLang</a>　分别搜索 prefix
+caching 和 radix cache。带着第 6
+节的重复前缀实验看代码，解释为何修改最前面的时间戳会减少复用。</li>
+<li><a href="https://github.com/ollama/ollama">Ollama</a>　对照
+/api/generate 和 /v1/chat/completions
+的响应字段，决定哪些指标由引擎记录，哪些要由调用端计算。</li>
+</ol>
+<p><strong>结课标准</strong>　交付一张版本清单、一份可重启的启动命令、一张并发实测表以及一条回滚路径。能回答“为什么选这个精度”“什么资源先耗尽”“用户需要等多久”三个问题，就具备了做第一轮部署选型的依据。</p>
+</body>
+</html>

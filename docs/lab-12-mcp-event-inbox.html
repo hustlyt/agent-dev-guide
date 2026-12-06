@@ -255,7 +255,7 @@ python3 mcp_events_probe.py &quot;$deps/node_modules/@modelcontextprotocol/serve
 **自测**：如果工具写入已经成功，Harness 却在提交 cursor 前退出，下一次应该先跳过重放事件，还是用相同的下游幂等键重试？先说明系统是否能确定写入成功，再对照 P7 的实验 07。
 
 **参考答案**：如果本地没有权威的完成记录，不能仅凭重放或 cursor 跳过。使用相同的幂等键重试，或按该键查询下游结果；确认后再记完成。下游既不提供幂等键也不可查询时，需要对账或人工处理，不能承诺恰好一次。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
-<footer>最近更新：2026-12-05 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

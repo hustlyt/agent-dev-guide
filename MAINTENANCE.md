@@ -2,8 +2,14 @@
 
 本记录追踪课程教学、源码分析和实验；资料库的每周收录流程见 [UPDATE_PLAYBOOK.md](UPDATE_PLAYBOOK.md)。
 
+## 2026-12-06（北京时间）
+
+- **专题教程**：新增 Agent 沙箱实践与 Qwen4 私有化部署，保留两份 HTML 与实验 ZIP 原件。已检查归档完整性、脚本语法和课程链接；本次未部署模型或 Kubernetes。
+- **P2/P4 教学补充**：加入 Git 检查点回退与项目记忆混合召回；验证临时 Git 仓库和 SQLite 模拟，本轮未运行两个上游服务。
+
 ## 2026-12-05（北京时间）
 
+- **P2/P6 教学补充**：收录 Browser Use 中文选读与实验 11 的离线定位对照；旧位置引用误点与重新观察后正确定位均可复现。该对照模拟 Harness 行为，未运行真实 Stagehand 模型。
 - **已完成**：P4/P7 实验 12 增加可选的真实协议回环探针，保留原有的无网络 SQLite 主实验。在 Notebook、网页预览和实验 ZIP 中提供运行入口、结果对照和自测答案。
 - **实测环境**：Linux，Node.js 26.3.1、Python 3.14.6、Everything npm 2.4.0（实际解析 SDK server 2.4.0、node 2.1.2），MCP 2026-07-28。使用 [Everything Events 实现](https://github.com/modelcontextprotocol/servers/pull/5652) 中的两个模拟事件；npm 2.3.1 安装包未包含该事件实现，不能仅据仓库某个提交的 package.json 版本号选包。
 - **实测结果**：`server/discover` 和 `events/list` 通过；保存 cursor 后断开，再开流可重放下一条 `clock-tick`；短 `maxAgeMs` 使 `active.truncated=true`；`custom-event` 不补送断线期间的消息，实时消息 cursor 为 null；重启 Everything 后同一 tick 仍产生相同事件 ID（由时间计算，不是持久事件日志）。SQLite 五项回归、站点构建和实验下载检查通过。

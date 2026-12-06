@@ -187,10 +187,14 @@ li.del{color:var(--muted);text-decoration:line-through}
 <option value="auto">跟随系统</option><option value="light">亮色</option><option value="dark">暗色</option>
 </select></label></div></div>
 <div class="wrap">
-<header class="pagehead"><h1>更新日志</h1><p class="lead">每周一自动检索 GitHub、官方博客、技术社区、arXiv，经质量审核后收录。也可以 <a href="feed.xml">订阅 RSS</a>。</p></header><article class="log" id="v2026-12-05">
-<header><time>2026-12-05</time><h3>实验 12 新增真实 MCP Events 回环探针：验证游标续传、重放窗口截断与仅实时推送。</h3>
-<p class="note">新增实验步骤 1 · 实测服务器 1</p></header>
-<h4>教程正文</h4><ul><li>P4 先做离线收件实验，再选做 Everything 2.4.0 线协议实验；P7 用两者对照本地去重、上游重放与下游幂等。</li></ul></article>
+<header class="pagehead"><h1>更新日志</h1><p class="lead">每周一自动检索 GitHub、官方博客、技术社区、arXiv，经质量审核后收录。也可以 <a href="feed.xml">订阅 RSS</a>。</p></header><article class="log" id="v2026-12-06">
+<header><time>2026-12-06</time><h3>P2 加入 Git 检查点案例，P4 加入项目记忆混合召回，两处配离线练习。专题教程新增 Agent 沙箱实践与 Qwen4 私有化部署，附原始 HTML 和实验 ZIP。</h3>
+<p class="note">新增选读 2 · 新增实验步骤 2 · 新增专题教程 2</p></header>
+<h4>新增 2</h4><ul><li class="add"><a href="https://github.com/HJSang/git-harness">git-harness</a> — 用 Git 对象和独立 ref 保存 Agent 对话与工作区检查点。P2 以临时仓库对照 ref 更新和文件恢复。</li><li class="add"><a href="https://github.com/luen-eth/project-lore">project-lore</a> — 共享项目记忆的 Rust MCP 服务。P4 聚焦 SQLite 混合检索、项目范围和可核对的来源。</li></ul><h4>教程正文</h4><ul><li>P2 对照 Pi/OpenCode 与 Git 会话检查点，验证 ref 更新和工作区恢复之间的边界。</li><li>P4 以 FTS5 和预设向量名次对照混合检索，核查项目范围、记录类型与出处。</li><li>P2 增加本地到 Kubernetes 的执行环境选读；P7 增加模型后端部署与沙箱实践入口。</li></ul></article>
+<article class="log" id="v2026-12-05">
+<header><time>2026-12-05</time><h3>实验 12 新增真实 MCP Events 回环探针：验证游标续传、重放窗口截断与仅实时推送。P2 加入 Browser Use 中文选读，实验 11 补上旧引用定位练习。</h3>
+<p class="note">新增实验步骤 2 · 实测服务器 1 · 新增选读 1</p></header>
+<h4>新增 1</h4><ul><li class="add"><a href="https://gaocegege.com/Blog/genai/browser-use-evolution">小议 Browser Use 与 Computer Use 的设计与实现</a> — 高策比较浏览器工具的进程生命周期、语义快照与像素观察、引用有效性和动作确认。P2 选读，配实验 11 的离线定位回归；私有实现观察不是接口承诺。</li></ul><h4>教程正文</h4><ul><li>P4 先做离线收件实验，再选做 Everything 2.4.0 线协议实验；P7 用两者对照本地去重、上游重放与下游幂等。</li><li>P2 补进程生命周期、观察与执行的中文选读；P6 实验 11 在离线订单列表中比较两种定位策略，以业务 ID 判分。</li></ul></article>
 <article class="log" id="v2026-12-04">
 <header><time>2026-12-04</time><h3>为 Agent Harness 图解指南补上中文译文，P2 新增源码阅读与会话恢复练习。</h3>
 <p class="note">新增 0 · 更新 1</p></header>
@@ -239,7 +243,7 @@ li.del{color:var(--muted);text-decoration:line-through}
 <header><time>2026-11-14</time><h3>首版发布：推荐主教材 Hello-Agents，12 周学习路线，收录 78 条资料</h3>
 <p class="note">收录 78</p></header>
 <h4>教程正文</h4><ul><li>基于 GitHub 关键词检索整理首版教程与资料清单，所有链接已逐一核对</li></ul></article>
-<footer>最近更新：2026-12-05 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>
