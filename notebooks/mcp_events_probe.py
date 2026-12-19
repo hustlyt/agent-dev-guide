@@ -1,4 +1,4 @@
-"""No-model loopback check for Everything 2.4.0, not an OpenCode automation test."""
+"""No-model loopback check for Everything 2.4.0/2.4.1, not an OpenCode automation test."""
 
 import http.client
 import json

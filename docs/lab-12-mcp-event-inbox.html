@@ -232,13 +232,13 @@ subprocess.run([sys.executable, str(script)], check=True)</code></pre><div class
 
 原始资料：[扩展概览](https://modelcontextprotocol.io/extensions/events/overview) · [规范仓库](https://github.com/modelcontextprotocol/ext-events) · [支持矩阵](https://modelcontextprotocol.io/extensions/client-matrix) · [12 月 2 日矩阵更新](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3613) · [MCP Tasks](https://tasks.extensions.modelcontextprotocol.io/)。</div><div class="notebook-markdown">## 进阶选做：看真实的 MCP Events 线协议（约 10 分钟）
 
-先完成上面的离线 SQLite 实验，再用 Python 标准库对官方 Everything 演示服务跑一次回环实验。建议使用 Python 3.11+、Node.js 24+；本次用 Python 3.14.6、Node.js 26.3.1 和 npm 包 `@modelcontextprotocol/server-everything@2.4.0` 验证。下载依赖后，实验只绑定 `127.0.0.1`，不使用模型、账号或真实业务数据。不要改成公网监听。
+先完成上面的离线 SQLite 实验，再用 Python 标准库对官方 Everything 演示服务跑一次回环实验。建议使用 Python 3.11+、Node.js 24+；本次用 Python 3.14.6、Node.js 26.3.1 和 npm 包 `@modelcontextprotocol/server-everything@2.4.1` 验证（本轮解析到 SDK server 2.6.0 和 node 2.1.3；npm 包版本固定不等于传递依赖也固定）。下载依赖后，实验只绑定 `127.0.0.1`，不使用模型、账号或真实业务数据。不要改成公网监听。
 
 在课程的 `notebooks/` 目录执行：
 
 ```bash
 deps=&quot;$(mktemp -d)&quot;
-npm install --prefix &quot;$deps&quot; --ignore-scripts --save-exact @modelcontextprotocol/server-everything@2.4.0
+npm install --prefix &quot;$deps&quot; --ignore-scripts --save-exact @modelcontextprotocol/server-everything@2.4.1
 python3 mcp_events_probe.py &quot;$deps/node_modules/@modelcontextprotocol/server-everything/dist/index.js&quot;
 ```
 

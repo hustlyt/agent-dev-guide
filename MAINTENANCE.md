@@ -2,6 +2,13 @@
 
 本记录追踪课程教学、源码分析和实验；资料库的每周收录流程见 [UPDATE_PLAYBOOK.md](UPDATE_PLAYBOOK.md)。
 
+## 2026-12-19（北京时间）
+
+- **已完成**：实验 12 的 Everything npm 固定版本更新到 2.4.1；P7 在收件箱实验之后增加 10 分钟自测，用两个独立 SQLite 文件模拟下游已经提交、编排器未记录完成时的重试。
+- **核验**：Python 3.14.6、Node.js 26.3.1，实际解析 SDK server 2.6.0、node 2.1.3。回环探针通过事件发现、重放、游标截断、仅实时事件对照、Everything 进程重启；重启后同一 tick 仍为同一 ID，不表示持久事件日志。SQLite 收件箱五项测试通过；新自测验证尝试键留下 2 条、稳定业务键留下 1 条。未运行 OpenCode 自动化或真实外部服务。
+- **暂缓**：不把 [Everything webhook 跟踪项](https://github.com/modelcontextprotocol/servers/issues/5930) 当成当前固定版本的能力，也不把 [OpenCode 审批信息展示](https://github.com/anomalyco/opencode/pull/72214) 当成执行作用域或故障恢复验证。三条选读候选留待核对现有教学重叠。
+- **下轮优先**：在隔离配置中验证明确支持 Events 的 OpenCode 版本，对照同进程断线、完整重启和下游写入后的重试；发布前继续核对以前的本地 P2/P4/P6 内容，避免夹带原工作树改动。
+
 ## 2026-12-06（北京时间）
 
 - **专题教程**：新增 Agent 沙箱实践与 Qwen4 私有化部署，保留两份 HTML 与实验 ZIP 原件。已检查归档完整性、脚本语法和课程链接；本次未部署模型或 Kubernetes。
