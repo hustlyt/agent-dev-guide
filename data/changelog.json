@@ -1,5 +1,71 @@
 [
   {
+    "date": "2026-12-13",
+    "summary": "P2 加入 Harness、Loop、Graph 排障选读，P6 加入 LangChain Academy 评估选修。",
+    "stats": {
+      "新增选读": 2,
+      "新增练习": 2
+    },
+    "added": [
+      "mori-harness-loop-graph",
+      "langchain-academy-improving-agents-with-evals"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "用三种虚构的已完成轨迹练习归因；用同样的最终回答和不同工具参数验证回归门槛。"
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "summary": "P4 补充 RAG 重排选读与 IoTDB 排障小练习。",
+    "stats": {
+      "新增选读": 1,
+      "新增实验步骤": 1
+    },
+    "added": [
+      "outcome-school-reranker"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "固定候选比较重排前后 top-3，再移除正确文档，区分排名与召回失败。"
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "summary": "P2 新增 DeepLearning.AI Harness 选修及 OpenWorker 审批离线对照。",
+    "stats": {
+      "新增选读": 1
+    },
+    "added": [
+      "deeplearning-ai-agent-harness-engineering"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "用临时文件检查拒绝前后的磁盘状态，再区分人工审批、工具范围和进程沙箱。"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "summary": "P2 增加 Harness 中文架构地图，P7 增加 OpenHands 运行与工作区源码题。 新增沙箱失败即拒绝验收，以及实验 07 的投递模拟热身。",
+    "stats": {
+      "新增选读": 1,
+      "新增实验步骤": 2
+    },
+    "added": [
+      "jasonbuildai-agent-harness-roadmap",
+      "sysdojo-delivery-guarantees"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "按固定源码版本区分客户端断线、服务重启与工作区替换。",
+      "P2 以临时标记验证失败不执行；P7 用模拟器区分丢失、重投与重复写入。"
+    ]
+  },
+  {
     "date": "2026-12-06",
     "summary": "P2 加入 Git 检查点案例，P4 加入项目记忆混合召回，两处配离线练习。专题教程新增 Agent 沙箱实践与 Qwen4 私有化部署，附原始 HTML 和实验 ZIP；工具网站补收 6 条：MCP 目录（Glama、LobeHub、官方注册表）、Agent Skills 目录 skills.sh、Claude Code 系统提示词快照、会话 JSONL 查看器；同时更新 Smithery 已关停托管服务的说明。",
     "stats": {
@@ -531,6 +597,16 @@
       "P0 补官方工具调用文档；P1 补吴恩达 Agentic AI；P2 补 Agent Skills；P3 补 TypeScript 路线",
       "P4 补 RAG from Scratch 和 Anthropic 记忆文章；P6 补 Hamel 评估方法与 agent 安全（lethal trifecta、OWASP）；P7 补持久化执行",
       "学习路线 P2 选读：补充 sandbox 执行环境教程（DeepLearning.AI × E2B）和 OpenSandbox 自托管方案"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "summary": "P4 增加文档智能分析工具链分层与解析质量对比实验",
+    "stats": {"收录": 1},
+    "added": ["document-intelligence-toolchain-2026"],
+    "guide_changes": [
+      "P4 增加文档解析、OCR、轻量转换器和完整 RAG 平台的分层说明",
+      "新增固定样本对比阅读顺序、表格/公式保真度、bbox、耗时、隐私与提示注入处理的练习"
     ]
   },
   {

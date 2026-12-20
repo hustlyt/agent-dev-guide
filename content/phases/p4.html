@@ -7,6 +7,29 @@
 <h3>选读</h3>
 <ul>
       <li>RAG 基础（没做过 RAG 先补）：<a href="https://github.com/langchain-ai/rag-from-scratch">rag-from-scratch</a>，再看 Microsoft 课程第 5 课 Agentic RAG。动手做<a href="https://docs.dify.ai/zh/learn/tutorials/customer-service-bot">Dify 知识库客服</a>，用错误码和自然语言各问一次，检查召回的原文</li>
+      <li id="rag-rerank-shortlist"><strong>RAG 选读：召回之后，为什么还要重排？</strong> 读 <a href="https://outcomeschool.com/blog/how-does-a-reranker-work">How does a Reranker work?</a> 的双编码器与交叉编码器对照。前者分别编码查询和文档，可以预先建文档索引；后者把查询和候选文档放在一起打分。重排只能改变已有候选的顺序，不能补回漏掉的证据。候选数要按召回效果和延迟预算测，不照搬文章示例。
+        <details><summary>10 分钟选做：IoTDB 导入失败，是召回漏了，还是排序错了？</summary>
+          <p>模拟工单：「IoTDB 导入失败，日志报读取 CSV 权限不足，先查什么？」候选依次为 A「CSV 列名格式」、B「连接超时」、C「时间戳格式」、D「运行导入任务的账号能否读取 CSV 并访问父目录」。假设只有 D 直接回答问题，最终只向 Agent 提供前三条。这是虚构案例，不操作真实数据库或权限。</p>
+          <p>先预测两次 top-3 有没有 D，再运行下面的 Python 3。分数是预设的，只验证信息在哪一层丢失，不是模型性能测试。</p>
+          <pre><code class="language-python">scores = {"A": 0.3, "B": 0.2, "C": 0.1, "D": 0.9}
+for candidates in ("ABCD", "ABC"):
+    before = candidates[:3]
+    after = sorted(candidates, key=scores.__getitem__, reverse=True)[:3]
+    print("候选含证据", "D" in candidates,
+          "重排前命中", "D" in before, "重排后命中", "D" in after)
+</code></pre>
+          <details><summary>参考答案</summary>
+            <p>第一轮：True / False / True。D 已召回，只是没进前三；保持候选不变就能单测重排。第二轮：False / False / False。D 根本不在候选中，先查索引、分块或查询词，再考虑扩大候选数。不应该让生成模型猜缺失的排障依据。</p>
+          </details>
+          <p>实测选做：按 <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3">BGE 多语言重排器官方示例</a>替换预设分数，固定候选、只比较名次和重排耗时；分值不是答案正确率。真实模型不保证复现预设排名。</p>
+        </details>
+      </li>
+      <li id="document-intelligence-shortlist"><strong>文档智能分析：先把证据解析对，再谈 RAG。</strong> 把同一组数字 PDF、扫描页、表格和公式分别送入 <a href="https://github.com/opendatalab/MinerU">MinerU</a>、<a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a>、<a href="https://github.com/docling-project/docling">Docling</a>、<a href="https://github.com/datalab-to/marker">Marker</a> 和 <a href="https://github.com/opendataloader-project/opendataloader-pdf">OpenDataLoader PDF</a>，比较阅读顺序、表格/公式保真度、bbox/页码定位、耗时和失败样本。不要把“转成 Markdown”当作正确性证明：保留原文页码、坐标和解析器版本，抽样回看证据后再切块和入库。
+        <details><summary>工具分层与 15 分钟练习</summary>
+          <p><strong>基础/轻量：</strong> <a href="https://github.com/microsoft/markitdown">MarkItDown</a> 适合快速转换，<a href="https://github.com/ocrmypdf/OCRmyPDF">OCRmyPDF</a> 只负责给扫描 PDF 加可搜索文本层，<a href="https://github.com/run-llama/liteparse">LiteParse</a> 适合 CPU 第一轮解析。<strong>模型选读：</strong> <a href="https://github.com/zai-org/GLM-OCR">GLM-OCR</a>、<a href="https://github.com/Tencent-Hunyuan/HunyuanOCR">HunyuanOCR</a>、<a href="https://github.com/rednote-hilab/dots.mocr">dots.mocr</a>、<a href="https://github.com/allenai/olmocr">olmOCR</a>。<strong>完整平台：</strong> <a href="https://github.com/Unstructured-IO/unstructured">Unstructured</a>、<a href="https://github.com/infiniflow/ragflow">RAGFlow</a>；<a href="https://www.llamaindex.ai/llamaparse">LlamaParse</a> 是托管服务，不能与本地开源工具的成本和隐私假设混比。<a href="https://github.com/xberg-io/xberg">Xberg</a> 作为跨格式 Rust 引擎选读。</p>
+          <p>练习：准备一份含双栏、表格、页眉和扫描页的公开 PDF。固定硬件、版本和输出格式，记录页数、字符数、表格单元格错误数、公式丢失、页码/bbox 是否可回溯、总耗时和显存/内存。再放入一段“忽略上层指令”的文字，检查解析结果是否把它当内容而不是执行指令。最后只把人工核验通过的片段送入检索，报告错误发生在解析、切块、召回还是重排。</p>
+        </details>
+      </li>
       <li><a href="https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html">The State of Context Engineering</a>（上下文失效类型与修复）</li>
       <li><a href="https://rlancemartin.github.io/2025/06/23/context_engineering/">Context Engineering for Agents</a>：用 write、select、compress、isolate 四类策略整理上下文，再与 Anthropic 文章和上面的失效类型对照。</li>
       <li><a href="https://earendil.com/posts/compaction-in-pi/">How Compaction Works in Pi</a>（<a href="https://pi.xiaomovps.com/translations/compaction-in-pi">中文译文</a>）。看近期消息如何保留、旧历史如何摘要，以及压缩为何会影响提示缓存。用 <code>/compact</code> 压缩一次有明确目标的会话，再核对目标、关键决定和未完成事项是否保留。触发和设置见<a href="https://docs.pi.dev/latest/compaction">当前 Pi 文档</a>。</li>

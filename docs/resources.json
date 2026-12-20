@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "categories": [
   {
    "id": "courses",
@@ -4523,6 +4523,128 @@
    "pushed_at": null,
    "status": "ok",
    "last_checked": "2026-12-06"
+  },
+  {
+   "id": "jasonbuildai-agent-harness-roadmap",
+   "title": "从 0 到 100 学习 Agent Harness",
+   "url": "https://x.com/i/article/2129493084534972416",
+   "category": "articles",
+   "type": "community",
+   "format": "article",
+   "lang": "中文",
+   "desc": "按职责梳理源码阅读路线；作为 P2 架构地图，配 P7 OpenHands 源码自测。",
+   "added": "2026-12-07",
+   "score": 7
+  },
+  {
+   "id": "sysdojo-delivery-guarantees",
+   "title": "sysdojo · 投递保证模拟器",
+   "url": "https://learnsystem.design/playground/delivery-guarantees/",
+   "category": "production",
+   "type": "community",
+   "format": "website",
+   "lang": "英文",
+   "desc": "模拟消费者崩溃、重投和重复副作用；作为 P7 实验 07 热身。",
+   "added": "2026-12-07",
+   "score": 8
+  },
+  {
+   "id": "deeplearning-ai-agent-harness-engineering",
+   "title": "DeepLearning.AI · Agent Harness Engineering",
+   "url": "https://www.deeplearning.ai/courses/agent-harness-engineering",
+   "extra_links": [
+    {
+     "label": "官方发布公告",
+     "url": "https://community.deeplearning.ai/t/new-course-agent-harness-engineering-build-an-agent-by-wrapping-an-llm-with-a-harness/896782"
+    },
+    {
+     "label": "公开练习源码",
+     "url": "https://github.com/andrewyng/openworker/blob/main/skills/openworker-harness-builder/references/local-script.md"
+    }
+   ],
+   "category": "courses",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "desc": "用 OpenWorker SDK 实现文件整理 Agent；P2 后对照工具审批与执行隔离。",
+   "note": "公开公告与示例可读；未逐节核验课程页面。配套离线教具无需 SDK 或模型。",
+   "pick": false,
+   "added": "2026-12-11",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "last_checked": null,
+   "status": "ok"
+  },
+  {
+   "id": "outcome-school-reranker",
+   "title": "How does a Reranker work?",
+   "url": "https://outcomeschool.com/blog/how-does-a-reranker-work",
+   "category": "media",
+   "type": "community",
+   "format": "article",
+   "lang": "英文",
+   "score": 7,
+   "desc": "两阶段检索入门：双编码器召回、交叉编码器重排；配 P4 的 IoTDB 候选漏召回对照。",
+   "note": "选读；文中候选数量和示例分数不是生产配置。",
+   "extra_links": [
+    {
+     "label": "BGE 多语言重排器官方示例",
+     "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+    }
+   ],
+   "github": null,
+   "pick": false,
+   "added": "2026-12-12",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-12"
+  },
+  {
+   "id": "mori-harness-loop-graph",
+   "title": "Mori · Harness, Loop and Graph",
+   "url": "https://x.com/i/article/2131656733340688384",
+   "category": "media",
+   "type": "community",
+   "format": "article",
+   "lang": "英文",
+   "score": 7,
+   "desc": "用工作区、停止条件与并行汇合三个视角定位 Agent 系统故障。",
+   "note": "P2 选读；层级是作者的分析方法，恢复时重放范围取决于运行时。",
+   "extra_links": [
+    {
+     "label": "LangGraph 中断与恢复语义",
+     "url": "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    }
+   ],
+   "github": null,
+   "pick": false,
+   "added": "2026-12-13",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-13"
+  },
+  {
+   "id": "langchain-academy-improving-agents-with-evals",
+   "title": "LangChain Academy · Improving Agents with Evals",
+   "url": "https://academy.langchain.com/courses/improving-agents-with-evals",
+   "category": "production",
+   "type": "official",
+   "format": "course",
+   "lang": "英文",
+   "score": 8,
+   "desc": "代码判分、模型评审校准、CI 门槛与线上失败转离线用例。",
+   "note": "P6 选修；只读约定小节，平台跟做用 LangSmith，课程里的本地小题不依赖它。",
+   "extra_links": [],
+   "github": null,
+   "pick": false,
+   "added": "2026-12-13",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-13"
   }
  ]
 }

@@ -2674,5 +2674,47 @@
     "decision": "reject",
     "score": 0,
     "reason": "搜索结果引用的 GitHub 仓库不存在（API 404），为 AI 生成的可疑页面。"
+  },
+  "x.com/i/article/2129493084534972416": {
+    "date": "2026-12-07",
+    "decision": "accept",
+    "score": 7,
+    "reason": "适合做架构导航，配固定版本源码题。"
+  },
+  "learnsystem.design/playground/delivery-guarantees": {
+    "date": "2026-12-07",
+    "decision": "accept",
+    "score": 8,
+    "reason": "交互展示确认时机与幂等，衔接本地事务验证。"
+  },
+  "deeplearning.ai/courses/agent-harness-engineering": {
+    "date": "2026-12-11",
+    "decision": "accept",
+    "score": 7,
+    "reason": "公开文件整理案例可对照 P2 的手写调用循环，补充读取、写入审批与隔离边界；主课程未逐节核验。"
+  },
+  "outcomeschool.com/blog/how-does-a-reranker-work": {
+    "date": "2026-12-12",
+    "decision": "accept",
+    "score": 7,
+    "reason": "已读原文；适合两阶段检索入门，不替代检索评测。P4 用离线对照区分所需证据排得靠后与未进入候选。"
+  },
+  "x.com/i/article/2131656733340688384": {
+    "date": "2026-12-13",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P2 选读；层级是作者的分析方法，恢复时重放范围取决于运行时。"
+  },
+  "academy.langchain.com/courses/improving-agents-with-evals": {
+    "date": "2026-12-13",
+    "decision": "accept",
+    "score": 8,
+    "reason": "P6 选修；只读约定小节，平台跟做用 LangSmith，课程里的本地小题不依赖它。"
+  },
+  "github.com/opendatalab/MinerU": {
+    "date": "2026-12-20",
+    "decision": "accept",
+    "score": 8,
+    "reason": "清单适合 P4 的文档摄取与 RAG 上下文构造；以固定样本比较阅读顺序、表格/公式、定位信息和失败类型，不把宣传精度当验收。"
   }
 }

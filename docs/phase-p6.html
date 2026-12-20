@@ -195,6 +195,24 @@ li.del{color:var(--muted);text-decoration:line-through}
     </ul>
 <h3>选读</h3>
 <ul>
+      <li id="langsmith-evals-regression"><a href="https://academy.langchain.com/courses/improving-agents-with-evals">LangChain Academy · Improving Agents with Evals</a>：免费选修，优先看第 1.4–1.7 节（代码判分、模型评审及 CI）、3.3（用人工标签校准评审）和 3.6（线上失败转离线用例）。放在<a href="lab-10-trace-regression.html">实验 10：轨迹回归</a>之后，平台跟做用 LangSmith，本地判断不依赖它。
+        <details><summary>10 分钟选做：回答一样，工具查错列，CI 能挡住吗？</summary>
+          <p>下面是两条虚构且已配对的工具回执摘要，不连接真实数据库。任务要求查询订单状态，两个查询恰好都返回了 <code>PAID</code>，最终回答也一样。先预测哪条应该阻止合并，再运行 Python 3。</p>
+          <pre><code class="language-python">expected = {"table": "orders", "column": "payment_status", "order_id": 42}
+good = {"args": expected.copy(), "tool_ok": True, "answer": "PAID"}
+bad = {"args": {**expected, "column": "legacy_status"}, "tool_ok": True, "answer": "PAID"}
+
+def passes_trace(run):
+    return run["tool_ok"] and run["args"] == expected
+
+assert good["answer"] == bad["answer"]
+assert passes_trace(good)
+assert not passes_trace(bad)
+print("通过；拒绝查错列")
+</code></pre>
+          <details><summary>参考答案与下一步</summary><p>第二条应被拦下。把脱敏后的失败输入和期望工具字段加入离线回归集，PR 内跑同一套用例；关键参数判分失败直接阻断，不让平均分掩盖。若要评估「解释是否有用」，先做人工标注，留一组未参与改提示的样本核对模型评审；模型评审不替代工具契约检查。线上轨迹进入测试集前须脱敏，不上传真实凭据或工单数据。</p></details>
+        </details>
+      </li>
       <li><a href="lab-11-stagehand-evals.html">实验 11</a>：先用离线订单列表模拟旧引用误点，练习按业务 ID 验证终态，再选做真实模型对照。原理见 <a href="phase-p2.html#browser-use-observation">P2 浏览器工具选读</a>。</li>
       <li>Coding Agent from Scratch 课程第 7–8 篇：benchmark 与回归测试、用失败轨迹扩充回归集、轨迹回放；Hello-Agents 第 12 章。可选用 <a href="https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps">Streamlit 对话页面教程</a>的会话状态和图表组件，做一个失败用例浏览页：选择用例后，并排显示两版回答及各自的工具结果。 做检索任务时可选 <a href="https://gitlab.com/llmops_and_evaluation/ragas-evaluation-metrics/-/blob/fb865c32a674b42e1135f274274cd3c7973804b6/code.ipynb">GitLab RAGAS Notebook</a> 的 Task 1、3、4，把回答中缺证据的主张和没有召回的资料分别计数。</li>
       <li>安全清单：<a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications 2026</a>；Microsoft 课程第 6、18 课</li>
@@ -202,7 +220,7 @@ li.del{color:var(--muted);text-decoration:line-through}
       <li>比较两个模型时，固定提示词、工具和用例。使用 <a href="https://developers.cloudflare.com/ai-gateway/observability/analytics/">Cloudflare AI Gateway Analytics</a> 按模型核对请求数、Token 用量和成本，再对照评估脚本算出的任务通过率。可选基准：<a href="https://github.com/SWE-bench/SWE-bench">SWE-bench</a>、<a href="https://github.com/sierra-research/tau2-bench">τ²-bench</a></li>
     </ul>
 <div class="goal big">✔ 学完应做出：给自己的 agent 建 30+ 条评估用例，改 prompt 或换模型后能自动出对比报告。</div><nav class="pn"><a href="phase-p5.html">← P5 多智能体系统</a><a href="phase-p7.html">P7 生产部署 →</a></nav></article></div>
-<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-13 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

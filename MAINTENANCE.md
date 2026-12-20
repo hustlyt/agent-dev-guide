@@ -8,7 +8,32 @@
 - **核验**：Python 3.14.6、Node.js 26.3.1，实际解析 SDK server 2.6.0、node 2.1.3。回环探针通过事件发现、重放、游标截断、仅实时事件对照、Everything 进程重启；重启后同一 tick 仍为同一 ID，不表示持久事件日志。SQLite 收件箱五项测试通过；新自测验证尝试键留下 2 条、稳定业务键留下 1 条。未运行 OpenCode 自动化或真实外部服务。
 - **暂缓**：不把 [Everything webhook 跟踪项](https://github.com/modelcontextprotocol/servers/issues/5930) 当成当前固定版本的能力，也不把 [OpenCode 审批信息展示](https://github.com/anomalyco/opencode/pull/72214) 当成执行作用域或故障恢复验证。三条选读候选留待核对现有教学重叠。
 - **下轮优先**：在隔离配置中验证明确支持 Events 的 OpenCode 版本，对照同进程断线、完整重启和下游写入后的重试；发布前继续核对以前的本地 P2/P4/P6 内容，避免夹带原工作树改动。
+## 2026-12-20（北京时间）
 
+- **P4 选读**：加入文档智能分析工具链分层：MinerU、PaddleOCR、Docling、Marker、OpenDataLoader PDF 为主线；MarkItDown、OCRmyPDF、LiteParse 为轻量补充；GLM-OCR、HunyuanOCR、dots.mocr、olmOCR 为模型选读；Unstructured、RAGFlow、LlamaParse 和 Xberg 作为平台/跨格式对照。
+- **新增练习**：固定同一组数字 PDF、扫描页、表格和公式，比较阅读顺序、表格/公式保真度、bbox/页码回溯、耗时、资源占用与提示注入处理；将解析、切块、召回和重排错误分开记录。
+- **核验范围**：已核对项目公开仓库/官方入口并完成 JSON、Markdown diff 检查；未在本机运行全部工具，未宣称清单中的精度或速度排名。站点构建受当前文件系统只读权限阻塞，待可写工作区重建生成文件。
+- **下次优先**：在可写环境固定一份含双栏、表格、公式和扫描页的公开样本，至少实测 MinerU、Docling、PaddleOCR 和 MarkItDown，记录版本、许可证、硬件和失败样本。
+
+## 2026-12-13（北京时间）
+
+- **P2/P6 选读**：补充分层排障、自测及代码评估，衔接实验 10；已核对原文、课程公开大纲和 LangGraph 官方中断说明。
+- **核验范围**：本地 Python 模拟验收和站内链接检查；未运行 LangSmith、线上 CI 或真实模型。
+
+## 2026-12-12（北京时间）
+
+- **P4 选读**：加入 RAG 重排导读及 IoTDB 模拟练习；用同一问题比较正确片段排第 4 与从未被召回。
+- **核验范围**：运行预设分数的 Python 对照并验证站点与新增锚点；未运行 BGE 或连接真实 IoTDB。
+
+## 2026-12-11（北京时间）
+
+- **P2 选修**：新增 DeepLearning.AI 文件整理案例，公开示例用于阅读审批事件与工具范围；不替换手写主线。
+- **核验范围**：Python 临时文件对照验证拒绝不移动、授权后移动，站点和本次内部链接检查通过；未运行 OpenWorker SDK 或核验完整课程视频。
+
+## 2026-12-07（北京时间）
+
+- **P2/P7 教学补充**：实测模拟启动失败未触发写入；实验 07 增加 sysdojo 热身，原实验代码和源专题 ZIP 不变。
+- **P2/P7 教学补充**：收录 Harness 中文架构地图，核对固定版本的 OpenHands 客户端、路由和会话服务；本次未运行真实 Docker 会话。
 ## 2026-12-06（北京时间）
 
 - **专题教程**：新增 Agent 沙箱实践与 Qwen4 私有化部署，保留两份 HTML 与实验 ZIP 原件。已检查归档完整性、脚本语法和课程链接；本次未部署模型或 Kubernetes。

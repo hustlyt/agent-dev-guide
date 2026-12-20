@@ -194,12 +194,29 @@ li.del{color:var(--muted);text-decoration:line-through}
     </ul>
 <h3>选读</h3>
 <ul>
+      <li id="harness-loop-graph-debug"><a href="https://x.com/i/article/2131656733340688384">Mori · Harness, Loop and Graph</a>：把三者当排障视角，而不是所有框架必须遵守的嵌套关系。Harness 给循环提供工作区、权限和工具；Loop 根据回执决定继续、停滞或结束；Graph 负责节点依赖、交接和汇合。流程只有一个循环时，不必先画复杂的图。
+        <details><summary>10 分钟选做：三个「已完成」，各该查哪里？</summary>
+          <p>同一个任务：修改 demo 仓库并汇总两项验收。先逐个写下你会查的第一条证据和一个能失败的检查，再展开答案。</p>
+          <ol>
+            <li>测试全绿，但实际跑在另一个仓库中。</li>
+            <li>仓库正确，Agent 没执行指定验收命令就结束。</li>
+            <li>两个分支分别返回通过，但最终报告只包含一个分支。</li>
+          </ol>
+          <details><summary>参考答案</summary><ol>
+            <li>查 Harness：记录工作区标识和运行目录，启动前对照预期工作区；不匹配就拒绝运行。</li>
+            <li>查 Loop：有当次验收回执且结果通过才算成功；预算耗尽或连续无进展应单独退出，不报成功。</li>
+            <li>查 Graph：比对预期分支 ID 与实际结果 ID。缺任何必需结果都不能汇报全部通过；超时是否允许部分结果由汇合规则定义。</li>
+          </ol></details>
+          <p>恢复行为要看运行时语义。<a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph 的 interrupt 文档</a>描述了恢复时从头重跑发生中断的节点；中断前的副作用须能安全重放。把写入移到审批之后，仍要考虑写入成功但完成状态未保存时的重试。</p>
+        </details>
+      </li>
       <li>原则：<a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>（自己掌控 prompt、上下文窗口和控制流）</li>
       <li>第二份可读源码：<a href="https://github.com/phuryn/mini-harness">mini-harness</a>（约 1400 行，含 goal 模式、AI 权限判官、MCP、子代理），对照自己的实现找差距。选做 <a href="https://pi-visualizer-lemon.vercel.app/#/learn/steering-followup/1">Pi 双队列交互练习</a>：假设 Agent 正在查三个文件，用户先说「先查配置」，再说「做完后写摘要」。画一张时序图，分别标出 steering 和 follow-up 在哪一步被读取，再用 <a href="https://github.com/earendil-works/pi/blob/v1.5.2/packages/agent/src/agent-loop.ts#L185-L319">Pi v1.5.2 的循环源码</a>核对。</li>
       <li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">A Visual Guide to Agent Harnesses</a>（<a href="https://x.com/jiangding01/status/2128497770457952381">中文译文</a>）：先用 TinyAgent 对照你刚写的循环，再选读 Pi 和 OpenCode。文中的 Token 数和压缩阈值来自特定版本的快照，不是当前性能排名。
         <p><strong>源码练习（约 15 分钟，无需 API 密钥）：</strong>假设一轮工具调用尚未结束。画出 Pi 本地终端、OpenCode 客户端与服务端，标注 Agent 循环在哪个进程、会话历史写到哪里。分别预测关闭 Pi、只关闭 OpenCode 客户端、重启 OpenCode 服务端时，已保存的历史和正在运行的任务各会怎样。用图解中的固定版本源码核对；找不到恢复证据的地方标为待验证。</p>
         <details><summary>参考答案</summary><p>Pi 的循环随本地进程退出而停止，已落盘的 JSONL 会话历史仍可读取。OpenCode 把循环放在服务端、会话写入 SQLite；关闭客户端不等于关闭服务端，但是否继续还要看请求取消与任务生命周期。重启服务端后，已提交的历史可保留，执行中的任务不能仅凭会话表自动续跑；还要找执行检查点或重放逻辑。可对照 <a href="lab-12-mcp-event-inbox.html">实验 12</a>，区分收到并落盘的事件与已完成的任务。</p></details>
       </li>
+      <li id="harness-architecture-map"><a href="https://x.com/i/article/2129493084534972416">从 0 到 100 学习 Agent Harness</a>：中文架构地图。选一条工具调用，标出模型、Harness、运行管理、执行环境和基础设施的职责。分层是作者的分析视角，不是行业统一术语；不必把项目清单当必修。读后做 <a href="phase-p7.html#openhands-run-boundaries">P7 OpenHands 源码题</a>。</li>
       <li id="git-checkpoint"><a href="https://github.com/HJSang/git-harness">git-harness</a>：在 Pi 的 JSONL、OpenCode 的 SQLite 之外，看第三种会话存储。读固定版本的 <a href="https://github.com/HJSang/git-harness/blob/a8ea3855d6701f46965a093413ac87fcf21f278f/src/session/session-store.ts"><code>SessionStore.commitTurn</code> 与 <code>rewind</code></a>：把本轮事件、状态和可选工作区树放入 commit，随后更新独立的会话 ref；回退要分别处理 ref 和磁盘文件。进阶对照 <a href="lab-12-mcp-event-inbox.html">实验 12</a> 的持久化边界。
         <details><summary>10 分钟选做：在临时仓库验证回退边界（Bash、Git，无需模型）</summary>
           <p>先预测：更新会话 ref 但尚未恢复文件时，历史指向哪一轮？工作区还是什么内容？下面是 Git 教具，不运行 git-harness，也不复现它的独立索引。</p>
@@ -244,10 +261,73 @@ li.del{color:var(--muted);text-decoration:line-through}
       <li>Skill 一课配读：<a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents with Agent Skills</a> + <a href="https://github.com/anthropics/skills">anthropics/skills</a> 示例</li>
       <li>长任务：<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running application development</a>；用法参考 <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a></li>
       <li><a href="documents/Agent-Sandbox-Guide.html">Agent 沙箱实践：从本地工具到 Kubernetes</a>：先用同一个 Python 工具比较两个工作区，再用 MCP 调用它。想验证远程执行时再切换到 Kubernetes。<a href="documents/Agent-Sandbox-Lab.zip">下载实验包</a>。</li>
+      <li id="sandbox-fail-closed"><strong>沙箱验收（5 分钟）：初始化失败时，命令真的没执行吗？</strong>接着 <a href="documents/Agent-Sandbox-Guide.html">Agent 沙箱实践</a>做。用临时目录里的标记文件判分：正常组必须写出，失败组必须报错且不写。只看退出码不够。
+        <details><summary>最小验收（Python 3，无需容器）</summary>
+          <pre><code>from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def dispatch(start, operation):
+    runner = start()  # If initialization fails, never call operation.
+    runner(operation)
+
+def unavailable():
+    raise RuntimeError(&quot;sandbox unavailable&quot;)
+
+with TemporaryDirectory() as tmp:
+    marker = Path(tmp) / &quot;ran.txt&quot;
+    def operation():
+        marker.write_text(&quot;executed&quot;, encoding=&quot;utf-8&quot;)
+    try:
+        dispatch(unavailable, operation)
+    except RuntimeError as e:
+        assert str(e) == &quot;sandbox unavailable&quot;
+    else:
+        raise AssertionError(&quot;initialization should fail&quot;)
+    assert not marker.exists()
+    dispatch(lambda: lambda run: run(), operation)
+    assert marker.read_text(encoding=&quot;utf-8&quot;) == &quot;executed&quot;
+print(&quot;PASS: failed start did not execute; control wrote marker&quot;)</code></pre>
+          <p>这里只验证失败即拒绝的控制流，不验证操作系统隔离，也不代表真实 Harness 的测试结果。参考<a href="https://x.com/i/article/2129406276686008320">原文的设计思路</a>；无需碰真实文件、密钥或外部服务。</p>
+        </details>
+      </li>
       <li>执行隔离（进阶）：<a href="https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution">Building Coding Agents with Tool Execution</a>（DeepLearning.AI × E2B，1h21m，对比 local / Docker / gVisor / microVM，用 E2B 实现隔离执行）；自托管参考 <a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a></li>
     </ul>
+
+<h3 id="openworker-approval">完成 P2 后选做：用 SDK 对照手写 Harness</h3>
+<p><a href="https://www.deeplearning.ai/courses/agent-harness-engineering">DeepLearning.AI · Agent Harness Engineering</a> 用 OpenWorker Harness SDK 做文件整理 Agent。先看<a href="https://community.deeplearning.ai/t/new-course-agent-harness-engineering-build-an-agent-by-wrapping-an-llm-with-a-harness/896782">官方发布公告</a>，再沿<a href="https://github.com/andrewyng/openworker/blob/main/skills/openworker-harness-builder/references/local-script.md">公开 Node.js 示例</a>读 <code>organizer.mjs</code> 的审批事件和 <code>file-tools.mjs</code> 的目录限制：读取和列目录不逐次审批，移动文件则需批准。公开示例关闭了沙箱，文件范围由应用的工具代码约束，不等于进程被隔离。课程平台未逐节核验；不影响下方离线练习。</p>
+<details>
+  <summary>10 分钟离线对照：拒绝一次移动，文件会变吗？</summary>
+  <p>先预测拒绝和批准后源路径与目标路径的状态，再运行下面的 Python 教具验证。只操作临时目录，不用模型、SDK 或真实文件。这里的布尔值模拟一次审批结果；代码没有实现目录校验或沙箱，也不测试 OpenWorker 运行时。</p>
+  <pre><code>from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def handle_move(src, dst, approved):
+    if not approved:
+        return &quot;denied&quot;
+    src.rename(dst)
+    return &quot;moved&quot;
+
+with TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    out = root / &quot;sorted&quot;
+    out.mkdir()
+    for i in range(10):
+        (root / f&quot;sample-{i}.txt&quot;).write_text(f&quot;sample {i}&quot;, encoding=&quot;utf-8&quot;)
+
+    src, dst = root / &quot;sample-0.txt&quot;, out / &quot;sample-0.txt&quot;
+    before = src.read_bytes()
+    assert handle_move(src, dst, approved=False) == &quot;denied&quot;
+    assert src.read_bytes() == before and not dst.exists()
+
+    assert handle_move(src, dst, approved=True) == &quot;moved&quot;
+    assert not src.exists() and dst.read_bytes() == before
+    print(&quot;拒绝：文件状态不变；同一次移动获准后：文件才移动。&quot;)
+</code></pre>
+  <p>回看自己的 P2 循环：在哪一步消费审批结果？目标路径允许在哪里？如果程序本身换一个文件读取入口，谁限制进程权限？</p>
+  <details><summary>参考答案</summary><p>审批必须在写入之前判断，拒绝后磁盘应保持不变。工具的目录校验只约束该工具；真正的进程隔离要由独立的沙箱或操作系统策略承担。拒绝后再执行同一已批准的移动，是为了证明测试不是因为「移动函数始终没工作」才通过。</p></details>
+</details>
 <div class="goal big">✔ 学完应做出：一个能读写文件、跑 shell、需要确认才执行危险命令、会压缩上下文的命令行 coding agent。</div><nav class="pn"><a href="phase-p1.html">← P1 Agent 原理与经典范式</a><a href="phase-p3.html">P3 主流框架与 SDK →</a></nav></article></div>
-<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-13 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

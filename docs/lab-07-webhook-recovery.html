@@ -191,6 +191,8 @@ li.del{color:var(--muted);text-decoration:line-through}
 
 **先读** [P7 阶段说明](phase-p7.html) 和 [Temporal Activity 的幂等设计](https://docs.temporal.io/activity-definition#idempotency)。找出“同一个业务请求”和“第几次尝试”分别应当用什么标识。读 [OpenAI 实践指南](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) 时，找出人工批准应放在工具写入之前的理由。
 
+**可选热身（约 5 分钟）**　打开 [sysdojo 投递保证模拟器](https://learnsystem.design/playground/delivery-guarantees/)，比较先确认、后确认、后确认加幂等。分别记录消息丢失、重投和重复副作用。然后想一想：在下面的 webhook 实验里，为什么客户端没收到成功响应，数据库却可能已有一条记录？模拟器的消息确认和 webhook 的 HTTP 回执不是同一个协议，但两者都可能在业务写入之后丢失。幂等记录与业务写入应原子提交；这不意味着任意外部操作都能恰好执行一次。
+
 **交付物**　一份四次请求的运行记录、一条持久化的学习计划，以及一段说明：如果将数据库写入换成发送邮件，哪里还需要幂等支持？</div><pre aria-label="Python 代码"><code class="language-python">import json
 import sqlite3
 import threading
@@ -290,7 +292,7 @@ assert abs(cost - 0.0032) &lt; 1e-12</code></pre><div class="notebook-markdown">
 **向课程项目迁移**　把处理器接到自己的 Agent 后，用 webhook 或 cron 投递同一业务 ID 两次。提交两份回执、业务表行数、各次工具调用耗时和实际模型用量。本 Notebook 的验证范围是本机 webhook、服务重启和持久化重试；公网部署、身份验证和监控接入属于阶段项目。</div><div class="notebook-markdown">## 延伸 · 从一次异常请求追到工具
 
 配读 [NeMo Agent Toolkit: Making Agents Reliable](https://www.deeplearning.ai/courses/nvidia-nat-making-agents-reliable) 的 Phoenix Tracing、NAT Eval 和 Production Deployment 三节。用同一 request_id 关联本实验的两次尝试，在轨迹中分别标出业务提交和响应失败，写出应该修复的步骤。将重试用例加入评估集，重新运行并保存前后记录。</div></article><script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/prism.min.js" data-manual></script><script defer src="notebook.js"></script></div></div>
-<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-13 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

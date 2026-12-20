@@ -196,6 +196,23 @@ li.del{color:var(--muted);text-decoration:line-through}
 <h3>选读</h3>
 <ul>
       <li>RAG 基础（没做过 RAG 先补）：<a href="https://github.com/langchain-ai/rag-from-scratch">rag-from-scratch</a>，再看 Microsoft 课程第 5 课 Agentic RAG。动手做<a href="https://docs.dify.ai/zh/learn/tutorials/customer-service-bot">Dify 知识库客服</a>，用错误码和自然语言各问一次，检查召回的原文</li>
+      <li id="rag-rerank-shortlist"><strong>RAG 选读：召回之后，为什么还要重排？</strong> 读 <a href="https://outcomeschool.com/blog/how-does-a-reranker-work">How does a Reranker work?</a> 的双编码器与交叉编码器对照。前者分别编码查询和文档，可以预先建文档索引；后者把查询和候选文档放在一起打分。重排只能改变已有候选的顺序，不能补回漏掉的证据。候选数要按召回效果和延迟预算测，不照搬文章示例。
+        <details><summary>10 分钟选做：IoTDB 导入失败，是召回漏了，还是排序错了？</summary>
+          <p>模拟工单：「IoTDB 导入失败，日志报读取 CSV 权限不足，先查什么？」候选依次为 A「CSV 列名格式」、B「连接超时」、C「时间戳格式」、D「运行导入任务的账号能否读取 CSV 并访问父目录」。假设只有 D 直接回答问题，最终只向 Agent 提供前三条。这是虚构案例，不操作真实数据库或权限。</p>
+          <p>先预测两次 top-3 有没有 D，再运行下面的 Python 3。分数是预设的，只验证信息在哪一层丢失，不是模型性能测试。</p>
+          <pre><code class="language-python">scores = {"A": 0.3, "B": 0.2, "C": 0.1, "D": 0.9}
+for candidates in ("ABCD", "ABC"):
+    before = candidates[:3]
+    after = sorted(candidates, key=scores.__getitem__, reverse=True)[:3]
+    print("候选含证据", "D" in candidates,
+          "重排前命中", "D" in before, "重排后命中", "D" in after)
+</code></pre>
+          <details><summary>参考答案</summary>
+            <p>第一轮：True / False / True。D 已召回，只是没进前三；保持候选不变就能单测重排。第二轮：False / False / False。D 根本不在候选中，先查索引、分块或查询词，再考虑扩大候选数。不应该让生成模型猜缺失的排障依据。</p>
+          </details>
+          <p>实测选做：按 <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3">BGE 多语言重排器官方示例</a>替换预设分数，固定候选、只比较名次和重排耗时；分值不是答案正确率。真实模型不保证复现预设排名。</p>
+        </details>
+      </li>
       <li><a href="https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html">The State of Context Engineering</a>（上下文失效类型与修复）</li>
       <li><a href="https://rlancemartin.github.io/2025/06/23/context_engineering/">Context Engineering for Agents</a>：用 write、select、compress、isolate 四类策略整理上下文，再与 Anthropic 文章和上面的失效类型对照。</li>
       <li><a href="https://earendil.com/posts/compaction-in-pi/">How Compaction Works in Pi</a>（<a href="https://pi.xiaomovps.com/translations/compaction-in-pi">中文译文</a>）。看近期消息如何保留、旧历史如何摘要，以及压缩为何会影响提示缓存。用 <code>/compact</code> 压缩一次有明确目标的会话，再核对目标、关键决定和未完成事项是否保留。触发和设置见<a href="https://docs.pi.dev/latest/compaction">当前 Pi 文档</a>。</li>
@@ -241,7 +258,7 @@ assert 2 not in mixed</code></pre>
       <li>跨服务调用 Agent：选看 DeepLearning.AI 的 <a href="https://www.deeplearning.ai/courses/a2a-the-agent2agent-protocol">A2A 短课</a>中讲架构、封装问答服务端和客户端调用的三节（视频共约 13 分钟）。用客户端读取 Agent Card，找出服务声明的一项能力，再发送匹配的请求。保存请求和响应，对照<a href="https://a2a-protocol.org/latest/topics/key-concepts/">协议核心概念</a>判断服务直接返回了消息，还是创建了可跟踪的任务。延伸阅读见 Microsoft 课程第 11–13 课。</li>
     </ul>
 <div class="goal big">✔ 学完应做出：写一个只读 MCP 服务端，用选定版本的客户端验证工具发现和调用，再给 Agent 加按用户隔离的跨会话记忆。</div><nav class="pn"><a href="phase-p3.html">← P3 主流框架与 SDK</a><a href="phase-p5.html">P5 多智能体系统 →</a></nav></article></div>
-<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-13 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>
