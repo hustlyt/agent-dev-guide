@@ -2,6 +2,14 @@
 
 本记录追踪课程教学、源码分析和实验；资料库的每周收录流程见 [UPDATE_PLAYBOOK.md](UPDATE_PLAYBOOK.md)。
 
+## 2026-12-26（北京时间）
+
+- **实际改进（独立副本，基线 f64c9e9）**：P4 在 Pi 压缩选读后加入后台摘要安装与下一轮输入预算的源码对照；加入 8080→9090、调用/结果配对、旧候选拒绝和超预算停止的离线练习。P7 在事件/幂等之后加入 MCP Tasks 句柄与轮询、进度/结果、输入和取消的独立练习；两个脚本纳入实验包。构建发现已提交的文档解析索引使用非法 category/format（rag/github），独立修复为已有枚举 examples/repo；不带入本机其他未提交改动。
+- **本周高价值证据（12-20 至 12-26，必要时回溯合入 PR）**：Codex [0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0)（12-23）发布预输入预算修复 [#68618](https://github.com/openai/codex/pull/68618) 与 MCP Tasks 支持 [#68372](https://github.com/openai/codex/pull/68372)、进度 [#68972](https://github.com/openai/codex/pull/68972)（PR 12-16/17 合并）。OpenCode [v2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)（12-22）删除 opt-in 空闲压缩 [#74413](https://github.com/anomalyco/opencode/pull/74413)，保留接近阈值的后台候选。区分项目报告与课程本地实验。MCP [Tasks 扩展](https://modelcontextprotocol.io/extensions/tasks/overview) 是可选协议，不能由 release notes 推导全部实现互操作。
+- **分类/暂缓**：[Claude Code releases](https://github.com/anthropics/claude-code/releases) 中工具重放、恢复和旧目录相关修复用于观察回归设计，暂无开源源码或本地复现，不作为新章；[A2A Python 1.5.0-rc.0](https://github.com/a2aproject/a2a-python/releases/tag/v1.5.0-rc.0)（12-22）引入 1.1 相关协商、任务恢复及队列机制，属于 SDK 预发布，等待协议与 SDK 稳定并做互操作对照再更新主线。Kubernetes [Agent Sandbox v1.0.15](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15)（12-17，回溯）PVC Delete/Retain 与按 namespace 控制器值得在下一次沙箱实测复核，不夹带本机尚未提交的 P2/P7 沙箱盘点。P4 已含文档解析与引用入口；P6 Lab 10 已有同答案不同工具参数的回归，自测证据合流另待独立样本。
+- **实际验证**：Python 3.14.6 标准库两个脚本各 6 项断言通过，既有 Events 收件箱 5 项通过；站点构建 221 条资料、20 条日志，747 个站内链接/锚点及实验 ZIP 完整性和新增脚本字节核对通过。新引文已核对官方原文，未重新扫描所有历史外链；实验为合成历史/SQLite，非真实模型压缩、成本测量、MCP Tasks 线协议或 OpenCode/Codex 互操作。已核对 Codex PR diff 的入口及官方扩展说明。OpenCode 本机版本 1.19.6，未运行新版真实自动化；上轮 Everything 回环结果不代表宿主恢复。
+- **下一轮优先**：隔离支持 Events 的 OpenCode 版本及项目、回环 fixture，分同进程重连/完整重启观察已提交游标；随后验证明确支持 Tasks 的客户端/服务端组合（轮询断线、input_required、取消/TTL），对照本轮离线脚本。沙箱验证优先做 PVC Retain/删除后的内容与任务状态对照。跟踪 A2A 1.1 发布、Temporal/LangGraph 持久化、Pi、DeepSeek Harness、Claude Code 及 MCP SDK/扩展；候选以机制、可复现与课程缺口为准。
+
 ## 2026-12-19（北京时间）
 
 - **已完成**：实验 12 的 Everything npm 固定版本更新到 2.4.1；P7 在收件箱实验之后增加 10 分钟自测，用两个独立 SQLite 文件模拟下游已经提交、编排器未记录完成时的重试。

@@ -51,6 +51,59 @@
   ],
   "resources": [
     {
+      "id": "codex-0180-context-task-boundary",
+      "title": "Codex 0.180.0：输入预算与 MCP Tasks 源码对照",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+      "category": "official-sdk",
+      "type": "official",
+      "format": "docs",
+      "lang": "en",
+      "desc": "P4/P7 进阶选读：预输入 token 预算、候选摘要安装、长任务句柄与进度回执。固定发布版本，对照 PR diff 和离线模拟，不声称宿主互操作实测。",
+      "added": "2026-12-26",
+      "extra_links": [
+        {
+          "label": "预输入预算（PR #68618）",
+          "url": "https://github.com/openai/codex/pull/68618/files"
+        },
+        {
+          "label": "Tasks 调用支持（PR #68372）",
+          "url": "https://github.com/openai/codex/pull/68372/files"
+        },
+        {
+          "label": "进度回执（PR #68972）",
+          "url": "https://github.com/openai/codex/pull/68972/files"
+        }
+      ]
+    },
+    {
+      "id": "opencode-267-idle-compaction",
+      "title": "OpenCode v2.6.7：空闲压缩与接近阈值后台预计算的区别",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+      "category": "official-sdk",
+      "type": "official",
+      "format": "docs",
+      "lang": "en",
+      "desc": "P4 选读：移除实验性 idle_compaction，同时保留接近阈值的后台预计算；对照作者成本审计、缓存有效期与交互负载。",
+      "added": "2026-12-26",
+      "extra_links": [
+        {
+          "label": "移除 idle_compaction（PR #74413）",
+          "url": "https://github.com/anomalyco/opencode/pull/74413"
+        }
+      ]
+    },
+    {
+      "id": "mcp-tasks-extension-overview",
+      "title": "MCP Tasks：异步任务执行与可恢复句柄",
+      "url": "https://modelcontextprotocol.io/extensions/tasks/overview",
+      "category": "protocols",
+      "type": "official",
+      "format": "docs",
+      "lang": "en",
+      "desc": "MCP 2026-07-28 可选扩展；协商、任务受理、tasks/get、tasks/update、取消与终态。P7 结合 SQLite 模拟验证重试轮询与重新调用的区别。",
+      "added": "2026-12-26"
+    },
+    {
       "id": "gaocegege-browser-use-evolution",
       "title": "小议 Browser Use 与 Computer Use 的设计与实现",
       "url": "https://gaocegege.com/Blog/genai/browser-use-evolution",
@@ -4860,9 +4913,9 @@
       "id": "document-intelligence-toolchain-2026",
       "title": "文档智能分析工具链：解析、OCR 与 RAG 入库",
       "url": "https://github.com/opendatalab/MinerU",
-      "category": "rag",
+      "category": "examples",
       "type": "community",
-      "format": "github",
+      "format": "repo",
       "lang": "中英文",
       "score": 8,
       "desc": "以 MinerU、PaddleOCR、Docling、Marker、OpenDataLoader PDF 为主线，比较文档解析的证据保真度，再将轻量转换器、OCR 模型和完整 RAG 平台放入适用场景中。",
