@@ -213,6 +213,12 @@ for candidates in ("ABCD", "ABC"):
           <p>实测选做：按 <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3">BGE 多语言重排器官方示例</a>替换预设分数，固定候选、只比较名次和重排耗时；分值不是答案正确率。真实模型不保证复现预设排名。</p>
         </details>
       </li>
+      <li id="document-intelligence-shortlist"><strong>文档智能分析：先把证据解析对，再谈 RAG。</strong> 把同一组数字 PDF、扫描页、表格和公式分别送入 <a href="https://github.com/opendatalab/MinerU">MinerU</a>、<a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a>、<a href="https://github.com/docling-project/docling">Docling</a>、<a href="https://github.com/datalab-to/marker">Marker</a> 和 <a href="https://github.com/opendataloader-project/opendataloader-pdf">OpenDataLoader PDF</a>，比较阅读顺序、表格/公式保真度、bbox/页码定位、耗时和失败样本。不要把“转成 Markdown”当作正确性证明：保留原文页码、坐标和解析器版本，抽样回看证据后再切块和入库。
+        <details><summary>工具分层与 15 分钟练习</summary>
+          <p><strong>基础/轻量：</strong> <a href="https://github.com/microsoft/markitdown">MarkItDown</a> 适合快速转换，<a href="https://github.com/ocrmypdf/OCRmyPDF">OCRmyPDF</a> 只负责给扫描 PDF 加可搜索文本层，<a href="https://github.com/run-llama/liteparse">LiteParse</a> 适合 CPU 第一轮解析。<strong>模型选读：</strong> <a href="https://github.com/zai-org/GLM-OCR">GLM-OCR</a>、<a href="https://github.com/Tencent-Hunyuan/HunyuanOCR">HunyuanOCR</a>、<a href="https://github.com/rednote-hilab/dots.mocr">dots.mocr</a>、<a href="https://github.com/allenai/olmocr">olmOCR</a>。<strong>完整平台：</strong> <a href="https://github.com/Unstructured-IO/unstructured">Unstructured</a>、<a href="https://github.com/infiniflow/ragflow">RAGFlow</a>；<a href="https://www.llamaindex.ai/llamaparse">LlamaParse</a> 是托管服务，不能与本地开源工具的成本和隐私假设混比。<a href="https://github.com/xberg-io/xberg">Xberg</a> 作为跨格式 Rust 引擎选读。</p>
+          <p>练习：准备一份含双栏、表格、页眉和扫描页的公开 PDF。固定硬件、版本和输出格式，记录页数、字符数、表格单元格错误数、公式丢失、页码/bbox 是否可回溯、总耗时和显存/内存。再放入一段“忽略上层指令”的文字，检查解析结果是否把它当内容而不是执行指令。最后只把人工核验通过的片段送入检索，报告错误发生在解析、切块、召回还是重排。</p>
+        </details>
+      </li>
       <li><a href="https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html">The State of Context Engineering</a>（上下文失效类型与修复）</li>
       <li><a href="https://rlancemartin.github.io/2025/06/23/context_engineering/">Context Engineering for Agents</a>：用 write、select、compress、isolate 四类策略整理上下文，再与 Anthropic 文章和上面的失效类型对照。</li>
       <li><a href="https://earendil.com/posts/compaction-in-pi/">How Compaction Works in Pi</a>（<a href="https://pi.xiaomovps.com/translations/compaction-in-pi">中文译文</a>）。看近期消息如何保留、旧历史如何摘要，以及压缩为何会影响提示缓存。用 <code>/compact</code> 压缩一次有明确目标的会话，再核对目标、关键决定和未完成事项是否保留。触发和设置见<a href="https://docs.pi.dev/latest/compaction">当前 Pi 文档</a>。</li>
@@ -256,9 +262,23 @@ assert 2 not in mixed</code></pre>
       </li>
       <li>工具规模化：<a href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP</a>、<a href="https://www.anthropic.com/research/advanced-tool-use">Advanced tool use</a>；进阶跟做 <a href="https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents">Agent Memory 的工具检索和记忆写回两节</a>，让用户纠正一次偏好，再检查新会话读取的值。</li>
       <li>跨服务调用 Agent：选看 DeepLearning.AI 的 <a href="https://www.deeplearning.ai/courses/a2a-the-agent2agent-protocol">A2A 短课</a>中讲架构、封装问答服务端和客户端调用的三节（视频共约 13 分钟）。用客户端读取 Agent Card，找出服务声明的一项能力，再发送匹配的请求。保存请求和响应，对照<a href="https://a2a-protocol.org/latest/topics/key-concepts/">协议核心概念</a>判断服务直接返回了消息，还是创建了可跟踪的任务。延伸阅读见 Microsoft 课程第 11–13 课。</li>
+      <li id="pretrain-index-knowledge-base"><strong>结构化知识库选读：</strong> <a href="https://github.com/Sudhendra/pretrain-index">Pretrain Index</a> 以 Markdown 和 YAML frontmatter 为可编辑源，类别/证据等级由 <a href="https://github.com/Sudhendra/pretrain-index/blob/main/taxonomy.yaml">taxonomy.yaml</a> 约束；<a href="https://github.com/Sudhendra/pretrain-index/blob/main/src/schema.ts">schema.ts</a> 校验来源 URL、定位字段与元数据，编译 SQLite FTS5 和关系索引，供 REST、CLI 与只读 MCP 使用。与 project-lore 对比：这里是版本化领域知识，而不是用户会话记忆。
+        <details><summary>10 分钟：有引用的回答就一定正确吗？</summary>
+          <p>把以下两条作为固定的检索结果：A 表示完整训练 671B 总参数；B 表示 FP8/BF16 对照约 16B 和 230B，两条都指向 <a href="https://arxiv.org/html/2412.19437">DeepSeek-V3 报告</a>（A：摘要，B：附录 B.1）。问题：能否声称 671B BF16 对照的相对 loss 偏差低于 0.25%？</p>
+          <details><summary>参考答案与验收</summary><p>不能。B 的误差结论只覆盖它的对照规模；A 与 B 共享 URL 不等于共享实验条件。验收时独立检查 URL/locator 是否存在、原文是否能定位、所引证据是否支持数值及适用规模。schema 能约束非空字段而不能自动证明语义正确。可改成 16B 或 230B 并观察判断如何变化。</p></details>
+          <p>可选实测：按仓库 README 在隔离环境启动本地服务，查询技术卡片及引用字段，并回到原文核验。本文未启动其 MCP 或运行上游测试；该练习不需要访问外部 MCP。</p>
+        </details>
+      </li>
     </ul>
+
+<h3 id="harness-video-context">选修：从实际 Harness 代码跟踪上下文管理</h3>
+<p>承接 <a href="phase-p2.html#harness-video-path">P2 视频路线</a>：Neural Breakdown 15:08/36:50、Tejas Kumar 32:33、Nicolay Gerold 1:00:41。只挑一份实现，先追输入 token 预算和缓存前缀，再查压缩何时触发、保留了什么以及工具调用/结果配对。修改一条工作区计划或工具回执，观察下一轮是否仍引用旧事实；不要仅凭视频中的 token 数判断真实缓存命中或恢复能力。</p>
+
+<h3 id="ankacloud-memory">跨会话记忆：AnkaCloud 的控制面边界</h3>
+<p>参照 <a href="https://github.com/tao12345666333/ankacloud/blob/main/docs/architecture.md#memory-model">AnkaCloud memory model</a>：全局 MEMORY.md 与用户配置由控制面维护，每个 thread 的笔记独立，归档或定时整理可合并有效结论。要区分事件记录、选择后的摘要、模型上下文及写入权限。对照 <a href="phase-p7.html#ankacloud-control-plane">P7 生命周期验收</a>，用虚构偏好观察会话 A 写私有笔记、B 只能访问允许内容、归档后共享结论是否可见；检查过期凭证及错误结论撤销。不声称已实测。</p>
+<p>扩展索引：<a href="https://howtollms.substack.com/archive">Naina Chaturvedi 的 Hands-On LLM &amp; Agents</a>（部分文章和代码付费，公开目录仅供选题）。优先查 Curator/RAG 与模型选型，继续用本课已有实验验证证据和效果。</p>
 <div class="goal big">✔ 学完应做出：写一个只读 MCP 服务端，用选定版本的客户端验证工具发现和调用，再给 Agent 加按用户隔离的跨会话记忆。</div><nav class="pn"><a href="phase-p3.html">← P3 主流框架与 SDK</a><a href="phase-p5.html">P5 多智能体系统 →</a></nav></article></div>
-<footer>最近更新：2026-12-13 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-27 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

@@ -6,6 +6,7 @@
 <h3>选读</h3>
 <ul>
       <li>模型后端部署：<a href="documents/Qwen4-guide.html">从模型权重到推理 API</a>。先用小模型验证 OpenAI 兼容 API，再选适合自己机器的后端，用同一套探针比较输出与延迟。<a href="documents/Qwen4-lab.zip">下载实验包</a>。</li>
+      <li>运行时验收。完成 <a href="documents/codemode.html#project">QuickJS 与 MCP 实战</a>，验证越权、超额与超时请求，再按<a href="documents/codemode.html#measure">性能基准</a>分别测量引擎计算和端到端耗时。</li>
       <li>执行环境部署：从 <a href="documents/Agent-Sandbox-Guide.html#s1">Agent 沙箱实践</a>区分模型后端与工具执行环境；做完本地和 MCP 路线再选做 Kubernetes，核对文件写入、运行位置与状态是否保留。<a href="documents/Agent-Sandbox-Lab.zip">下载实验包</a>。</li>
       <li id="openhands-run-boundaries"><strong>OpenHands：运行服务和工作区的边界（约 15 分钟，无需密钥）</strong>。承接 <a href="phase-p2.html#harness-architecture-map">P2 架构地图</a>，从固定版本的 <a href="https://github.com/OpenHands/software-agent-sdk/blob/f168c45ca764ef476b5ada7b5fd5a78b98574daf/examples/02_remote_agent_server/02_convo_with_docker_sandboxed_server.py">Docker 会话示例</a>追到 <a href="https://github.com/OpenHands/software-agent-sdk/blob/f168c45ca764ef476b5ada7b5fd5a78b98574daf/openhands-sdk/openhands/sdk/conversation/impl/remote_conversation.py"><code>RemoteConversation.run</code></a>、<a href="https://github.com/OpenHands/software-agent-sdk/blob/f168c45ca764ef476b5ada7b5fd5a78b98574daf/openhands-agent-server/openhands/agent_server/conversation_router.py">服务端 run 路由</a>和 <a href="https://github.com/OpenHands/software-agent-sdk/blob/f168c45ca764ef476b5ada7b5fd5a78b98574daf/openhands-agent-server/openhands/agent_server/conversation_service.py">会话服务</a>。标出谁请求运行、谁调度会话、谁持有工作目录；把 <code>workspace.execute_command()</code> 标为直接工作区调用，不误认成 Agent Loop 的工具动作。
         <details><summary>自测与参考判断</summary><p>假设工作区新增一个标记文件。分别预测仅断开 WebSocket、仅重启运行服务、替换工作区且不复用磁盘时，「正在运行的任务、历史事件、标记文件」各会怎样。每格标注源码证据或待验证。</p><p>客户端通过 HTTP 触发 run，通过 WebSocket 等待状态，并有轮询回退。客户端超时不等于服务端停止；服务重启后是否续跑，要查运行状态和事件如何持久化；文件是否还在，要查目录是否复用。不要以退出 <code>DockerWorkspace</code> 模拟单纯断线，因为这个对象也管理容器生命周期。</p></details>
@@ -17,6 +18,64 @@
       <li><a href="https://datawhalechina.github.io/easy-vibe/zh-cn/stage-2/ai-capabilities/dify-knowledge-base/">Easy-Vibe · Dify 入门与知识库集成</a>（§2.8–2.9）：由后端调用对话 API，读取流式响应并传给前端。</li>
       <li>有状态的部署可试 <a href="https://developers.cloudflare.com/agents/">Cloudflare Agents SDK</a>。把两个研究任务路由到不同的 Durable Object 实例并保存进度；用 <a href="https://developers.cloudflare.com/workers/local-development/">Wrangler</a> 本地启动，断开再重连，用 <a href="https://developers.cloudflare.com/workers/testing/vitest-integration/">Workers Vitest 集成</a> 检查每个任务读回各自的进度。</li>
     </ul>
+
+<h3 id="sandbox-lifecycle-comparison">沙箱平台与生命周期：从单机到多节点</h3>
+<p>承接 <a href="phase-p2.html#sandbox-project-map">P2 执行接口与权限</a>，继续读控制面、数据面和运行时的边界：</p>
+<ul>
+  <li><a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a>：统一生命周期与执行 API；读<a href="https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/architecture/index.md">架构说明</a>，分别标记服务创建沙箱、execd 执行命令及网络策略。</li>
+  <li><a href="https://github.com/kubernetes-sigs/agent-sandbox">Kubernetes Agent Sandbox</a>：从 Sandbox CRD/Controller 到 SandboxTemplate、SandboxClaim、SandboxWarmPool，理解稳定身份与预热。它是 Kubernetes 编排层，实际隔离取决于采用的运行时（如 gVisor/Kata）。OpenSandbox 可接入此编排后端，并非二选一。</li>
+  <li><a href="https://github.com/e2b-dev/runtime/blob/main/docs/ARCHITECTURE.md">E2B Runtime</a>：API 决定放置、节点编排器管理 Firecracker、VM 内代理执行工具；对照 <a href="https://github.com/TencentCloud/CubeSandbox/blob/master/docs/architecture/overview.md">CubeSandbox</a> 的快照克隆与 KVM microVM。<a href="https://github.com/superradcompany/microsandbox">Microsandbox</a>、<a href="https://github.com/boxlite-ai/boxlite">BoxLite</a> 作为本地嵌入式执行对照。</li>
+  <li><strong>观察：</strong><a href="https://github.com/deeplethe/sandstorm">Sandstorm</a>、<a href="https://github.com/zerobootdev/zeroboot">Zeroboot</a>、<a href="https://github.com/BitMiracle-AI/Dormice">Dormice</a>，研究闲置调度、快照和恢复；启动延迟与密度是作者测量，不是本课程基准。</li>
+  <li><strong>选修：</strong><a href="https://github.com/cloudflare/sandbox-sdk">Cloudflare Sandbox SDK</a> 是托管平台案例；<a href="https://github.com/microsoft/agent-governance-toolkit">Microsoft Agent Governance Toolkit</a> 对照治理策略与实际执行边界。</li>
+</ul>
+<details><summary>统一沙箱验收：同一任务，不同后端（先选两种）</summary>
+<p>固定版本、硬件、镜像和一段无害任务（写入虚构 marker、打印内存计数）。记录创建请求到首次成功执行的端到端 P50/P95；冷启动、预热模板、恢复分开测，注明样本数、失败和超时。用两个不同沙箱的标记检查工作区相互隔离，允许/拒绝的文件和网络验证仅使用合成文件和本地测试端点；无法实测的项目标注未验证。比较暂停、文件快照重建、内存快照恢复、销毁的结果；独立记下输出文件、进程计数与外部副作用。</p>
+<p>无虚拟化环境时先做纸面判断：A 文件快照含 marker，不含内存；B 包含可恢复内存和匹配磁盘。新实例启动后，A 的 marker 可保留，原进程计数不保证；B 在具备正确恢复条件时可能同时恢复两者。两者均不能自动撤销沙箱外已成功提交的请求。参考 <a href="https://github.com/e2b-dev/runtime/blob/main/docs/ARCHITECTURE.md">E2B 文件与内存快照说明</a>，再到下方重试自测验证外部副作用。真实测试需要固定实际 runtime、权限和资源配额；这里不声称已运行这些平台。</p>
+</details>
+
+
+<h3 id="eve-video-workshop">生产化选修：用 eve 构建有状态 Harness</h3>
+<p><a href="https://www.youtube.com/watch?v=8ySD9XA19_Y">Owen Kephart · Build Your Own Agent Harness with eve and Vercel</a>（1:00:14），<a href="https://github.com/vercel/eve">配套源码</a>。从 <a href="phase-p2.html#harness-video-path">P2 手写循环</a>继续，选看 10:11 用户权限、13:20 持久化 workflow、17:12 执行隔离、38:02 审批、41:24 模拟/evals、46:34 中断场景。作为厂商特定运行时案例：区分会话存储、运行状态与外部工具副作用，不假设其他 Harness 具备同样恢复语义。</p>
+<p>先在本地虚构任务中验证等待审批→写入一次→模拟中断→恢复；用稳定业务键和下游计数判分而不是只看“已完成”。对照 <a href="lab-07-webhook-recovery.html">实验 07</a>，再选做真实平台；本课程未部署 eve。</p>
+
+<h3 id="ankacloud-control-plane">Always-on Agent 实例：AnkaCloud 控制面</h3>
+<p><a href="https://ankacloud.moelove.info/zh/#architecture">AnkaCloud 中文架构</a>（官网 v1.2.0），<a href="https://github.com/tao12345666333/ankacloud">开源仓库</a>。它是单用户 Agent 控制面，不是沙箱引擎：FastAPI/SQLite 保存会话及事件，Web/Telegram 接入；home agent 负责问答与派发，沙箱中的 ankaloop 执行具体任务。按 <a href="https://github.com/tao12345666333/ankacloud/blob/main/docs/architecture.md">架构文档中的模块地图</a>阅读 <a href="https://github.com/tao12345666333/ankacloud/blob/main/ankacloud/runner.py">runner.py</a> → ensure_ready → _ensure_session 与 <a href="https://github.com/tao12345666333/ankacloud/blob/main/ankacloud/reconciler.py">reconciler.py</a> 的生命周期检查；类比 Kubernetes 控制器基于当前状态持续趋向目标状态。</p>
+<p>运行中续期、闲置 pause、无 pause 能力则释放、丢失后按会话备份重建、归档与孤儿清理。注意：会话快照不等于文件和进程完整快照，runner 的会话备份可能到回合结束才写出；暂停实例沿用创建时的 Skills/MCP 配置。不同 provider 的隔离、暂停、凭证注入能力不同；本地 Docker 用于低成本演示，不能替代对不可信多租户代码的强隔离。参见 <a href="phase-p2.html#sandbox-security-boundaries-map">P2 边界</a>、<a href="#workspace-compute-separation">Workspace 存算分离</a>。</p>
+<details><summary>验收实验（先在隔离环境与模拟数据中做）</summary>
+<p>使用虚构任务，分别记录会话 ID、sandbox ID、事件游标、工作区 marker、控制面记忆；比较断开 SSE、pause/resume、销毁后重建。预测仅 SSE 重连不应改变沙箱；重建可能保留已备份会话但未保存文件与进程不保证。检查同一会话只读其他会话的全局共享摘要、不能读别的线程私有笔记，归档后旧能力失效。按实际 provider 报告结果，别把保存事件日志误认为外部副作用已完成；本课程尚未运行 AnkaCloud。</p>
+</details>
+
+<h3 id="workspace-compute-separation">进阶选读：Workspace 与 Compute 生命周期分离</h3>
+<p><a href="https://x.com/i/article/2136753724508807168">Max Xu · 我视野里的下一代存算分离 Agent Sandbox Infra</a>（2026-12-26，设计提案）。把持久工作区当作 Agent State，将通用 Linux 执行环境按需附着：读写计划和产物不必启动 VM；执行时才选配 CPU/GPU。可用 <a href="https://pi.dev/durable">Pi Durable</a> 的任务 checkpoint、会话 fork 与 <a href="https://blog.cloudflare.com/cloudflare-computer/">Cloudflare Computer</a> 的独立工作区对照，判断消息、文件、运行中进程与外部副作用分别属于谁，不能假设对话回退也会回退文件。</p>
+<ul>
+  <li>常驻 VM、轻量模拟 shell + VM 兜底、统一 VFS 中间件、独立版本化 Workspace + 按需 Compute，各有兼容性、成本、生命周期和隔离取舍。计算规格由 Harness 显式提出；持久工作区权限、租户隔离、配额与审计不随 VM 停机消失。</li>
+  <li>恢复旧进程要配对旧文件视图：若暂停 A 时文件从 W@v1 变为 W@v2，恢复 A 在 v1 独立分支续跑，新 attach 才可从 v2 启动。<a href="https://arxiv.org/html/2605.22781v3">DeltaBox §4.3</a> 介绍进程与文件快照配对；这不是所有平台都提供的语义。外部业务写入不在该回滚边界。</li>
+  <li>文件级挂载方便直接访问，但可能带来跨边界元数据与同步开销；块设备由 guest 内核管理，宿主离线安全读写更难。禁止两个不协调的写者同时修改同一 ext4 卷。对照 <a href="https://modal.com/blog/vm-sandbox-filesystem">Modal 的 virtio-fs/virtio-blk 工程分析</a> 与 <a href="https://github.com/cloudflare/computer/blob/main/docs/19_performance.md">Cloudflare 的性能数据</a>：命令耗时不含结果回传时不能当成交接耗时。<a href="https://bowl.dev/">Bowl</a> 的版本化卷与分支是早期观察候选，不认定生产成熟度，也不把各厂商自报结果当成本课实测。</li>
+</ul>
+<details><summary>10 分钟离线验收：暂停后工作区被修改</summary>
+<p>假设旧进程内存持有 scene.json 的 v1，暂停后用户改为 v2。预测直接恢复后保存是否会覆盖用户修改；尝试隔离分支提交和基于 v2 的新进程。下面的标准库模拟将文件版本作为乐观并发条件，验证拒绝旧版本覆盖；并非真实文件系统或 microVM 试验。</p>
+<pre><code># 模拟快照版本与提交条件，纯内存，不启动 VM。
+main = {&quot;rev&quot;: 1, &quot;scene&quot;: &quot;old&quot;}
+checkpoint = dict(main)  # 配对保存的文件视图
+process_memory = checkpoint[&quot;scene&quot;]
+main.update(rev=2, scene=&quot;user edit&quot;)  # VM 暂停时外部 API 修改
+fork = dict(checkpoint)
+fork[&quot;scene&quot;] = process_memory + &quot; + render&quot;  # 老进程保存到隔离分支
+assert main[&quot;scene&quot;] == &quot;user edit&quot;
+def publish(branch, expected_rev):
+    if main[&quot;rev&quot;] != expected_rev:
+        return False  # 拒绝覆盖，不尝试自动合并
+    main.update(rev=expected_rev + 1, scene=branch[&quot;scene&quot;])
+    return True
+assert not publish(fork, checkpoint[&quot;rev&quot;])
+fresh = dict(main)
+fresh[&quot;scene&quot;] += &quot; + render&quot;  # 新 attach 读取 v2
+assert publish(fresh, 2)
+assert main == {&quot;rev&quot;: 3, &quot;scene&quot;: &quot;user edit + render&quot;}
+print(&quot;stale commit rejected; fresh attach preserved the edit&quot;)
+</code></pre>
+<p>真实平台验收：分别计时从 exec 到首个文件可读（附着），以及进程退出到文件持久化且外部 API 可读（交接）；故障注入在同步完成前强制终止，验证未确认保存不被标为完成。使用版本/租约或单写者保证一致性，记录冲突和回收规则、CPU/GPU 实际占用时长。冷启动、暖启动、带内存的恢复分别统计，固定大小和文件数，不能只报 VM boot 时间。</p>
+</details>
 
 <h3 id="retry-after-side-effect">进阶自测：下游已经写入，为什么还会重复？</h3>
 <p>做完 <a href="lab-12-mcp-event-inbox.html">实验 12</a> 再做本题（约 10 分钟）。收件箱的事件记录和游标可以一起提交，但编排器的完成记录和外部服务的写入往往不在同一个事务里。</p>

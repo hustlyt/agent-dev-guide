@@ -1,4 +1,16 @@
 {
+  "gaocegege.com/Blog/genai/tool-calling-code-mode": {
+    "date": "2026-12-27",
+    "decision": "accept",
+    "score": 9,
+    "reason": "用户指定；补充四类运行时与规模/副作用对照，避免重复 Codex/Pi 源码教程。"
+  },
+  "pydantic.dev/articles/why-code-mode-is-the-future": {
+    "date": "2026-12-27",
+    "decision": "accept",
+    "score": 9,
+    "reason": "原始基准作为配读，不重复建条目；完整代码未公开。"
+  },
   "anthropic.com/research/advanced-tool-use": {
     "date": "2026-11-15",
     "decision": "accept",
@@ -2716,5 +2728,119 @@
     "decision": "accept",
     "score": 8,
     "reason": "清单适合 P4 的文档摄取与 RAG 上下文构造；以固定样本比较阅读顺序、表格/公式、定位信息和失败类型，不把宣传精度当验收。"
-  }
+  },
+  "github.com/agent-infra/sandbox": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "P2 · 执行环境集成；单容器提供浏览器、Shell、文件、VSCode、Jupyter 和 MCP；不等于多租户隔离。"
+  },
+  "github.com/e2b-dev/e2b": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "P7 · 控制面、节点编排、Firecracker、模板与快照；区分 SDK 和自托管后端。"
+  },
+  "github.com/tencentcloud/cubesandbox": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "P7 · KVM microVM 与写时复制快照；以固定版本验证 E2B 兼容范围和创建延迟。"
+  },
+  "github.com/superradcompany/microsandbox": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P7 · 本地优先的 microVM 与应用嵌入；核对目标系统及虚拟化前提。"
+  },
+  "github.com/kubernetes-sigs/agent-sandbox": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "P7 · Sandbox CRD、Controller、Template、Claim 和 WarmPool；底层隔离由 RuntimeClass 对应运行时承担。"
+  },
+  "github.com/cloudflare/sandbox-sdk": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P7 · Workers、Durable Objects 与容器的生命周期接口；托管平台选修。"
+  },
+  "github.com/swe-agent/swe-rex": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "P2 · 远程 Shell 执行接口与环境部署分离；对照本地与 Docker 后端，不把接口统一当隔离保证。"
+  },
+  "github.com/deeplethe/sandstorm": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P7 · 多节点调度与闲置层级；关注 gVisor/Firecracker、暂停和恢复。作者基准待复测。"
+  },
+  "github.com/zerobootdev/zeroboot": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P7 · microVM 快照与写时复制 fork；亚毫秒数字为项目自报，不等于端到端就绪。"
+  },
+  "github.com/boxlite-ai/boxlite": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P7 · 无需常驻 daemon 的嵌入式 microVM；对照库内生命周期与独立服务。"
+  },
+  "github.com/bitmiracle-ai/dormice": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P7 · 早期观察；自托管、按用户获取持久化沙箱与闲置恢复；兼容范围需实测。"
+  },
+  "github.com/anthropics/sandbox-runtime": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 9,
+    "reason": "P2 · 进程级文件与网络限制；研究预览，按 OS 和版本核对执行策略。"
+  },
+  "github.com/nolabs-ai/nono": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 8,
+    "reason": "P2 · 以能力为边界的进程/工具隔离、策略与凭据控制；验证拒绝行为。"
+  },
+  "github.com/eugene1g/agent-safehouse": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P2 · macOS deny-first 配置与 sandbox-exec；本地加固选读，不视为绝对安全边界。"
+  },
+  "github.com/microsoft/agent-governance-toolkit": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P7 · Agent 策略、身份、执行边界与可靠性；治理与底层隔离分开评价。"
+  },
+  "github.com/steel-dev/steel-browser": {
+    "date": "2026-12-22",
+    "decision": "accept",
+    "score": 7,
+    "reason": "P2 · 专用浏览器会话及自动化 API；与通用命令执行沙箱区分。"
+  },
+  "github.com/sudhendra/pretrain-index": {
+    "date": "2026-12-25",
+    "decision": "accept",
+    "score": 8,
+    "reason": "只读知识库案例：Markdown + YAML → schema/关系校验 → SQLite FTS5/关系索引 → REST/MCP；15 个只读工具为 README 所述，未实测服务。引用字段存在不代表语义正确。"
+  },
+  "x.com/i/article/2136753724508807168": {"date": "2026-12-26", "decision": "accept", "score": 9, "reason": "作者设计提案；DeltaBox 原论文与 Cloudflare/Modal 上游资料为对照，Bowl 早期观察。离线验证版本冲突，不是 microVM 实测。"},
+  "x.com/maxxu33/status/2136766146883752244": {"date": "2026-12-26", "decision": "accept", "score": 9, "reason": "作者设计提案；DeltaBox 原论文与 Cloudflare/Modal 上游资料为对照，Bowl 早期观察。离线验证版本冲突，不是 microVM 实测。"},
+  "youtube.com/watch?v=Lu1UWqVTbQg": {"date": "2026-12-26", "decision": "accept", "score": 9, "reason": "2026-09-08，48:21；按配套仓库 commit 跟练。已核对视频目录和 README，未实跑上游。"},
+  "youtube.com/watch?v=hUCn9ZnXujQ": {"date": "2026-12-26", "decision": "accept", "score": 9, "reason": "2026-12-03，1:01:19；作者工作坊配套分支逐步实现。已核对章节与作者原文，未运行。"},
+  "youtube.com/watch?v=IPJ7Mp_ajuQ": {"date": "2026-12-26", "decision": "accept", "score": 9, "reason": "2026-07-09，约 2 小时；已核对章节，未观看完整课程或执行代码。"},
+  "youtube.com/watch?v=8ySD9XA19_Y": {"date": "2026-12-26", "decision": "accept", "score": 8, "reason": "2026-12-08，1:00:14；厂商特定案例，不等于通用运行时契约。已核对章节及源码入口，未部署。"},
+  "youtube.com/watch?v=dHJxhvKIMlU": {"date": "2026-12-26", "decision": "accept", "score": 9, "reason": "已收录 Decoding AI 配套仓库，补完整视频入口，不重复创建资源。"},
+  "x.com/ConsciousRide/status/2136489273990009109": {"date": "2026-12-27", "decision": "accept", "score": 8, "reason": "已阅读八图及中文配读；示意设计非实测生产参考，无通用配额或绝对安全保证。两份互补材料合并一条。"},
+  "github.com/tao12345666333/ankacloud": {"date": "2026-12-27", "decision": "accept", "score": 9, "reason": "官网 v1.2.0；核对 main 架构、runner/reconciler 源码。会话备份不是完整执行快照；provider 能力与凭证边界需逐一验证，未实测。"},
+  "howtollms.substack.com/archive": {"date": "2026-12-27", "decision": "accept", "score": 7, "reason": "用户指定收录公开目录与试读入口；大量正文、Notebook 与代码需订阅，未核验受限全文或运行项目；不作为必修，不替代开放源码与官方资料。"},
+  "x.com/i/article/2136799345458790400": {"date": "2026-12-27", "decision": "accept", "score": 7, "reason": "与八图内容重合，作为同一条目的中文配读。"},
+  "x.com/YDeng55525/status/2136804124066975932": {"date": "2026-12-27", "decision": "accept", "score": 7, "reason": "与八图内容重合，作为同一条目的中文配读。"}
 }

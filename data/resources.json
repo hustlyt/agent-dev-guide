@@ -47,9 +47,287 @@
     {
       "id": "tools",
       "name": "工具与辅助网站"
+    },
+    {
+      "id": "sandbox",
+      "name": "Agent 沙箱与执行环境"
     }
   ],
   "resources": [
+    {
+      "id": "gaocegege-tool-calling-code-mode",
+      "title": "高策 · Tool Calling 与 Code Mode",
+      "url": "https://gaocegege.com/Blog/genai/tool-calling-code-mode",
+      "extra_links": [
+        {
+          "label": "Pydantic：5,276 次对照测试",
+          "url": "https://pydantic.dev/articles/why-code-mode-is-the-future"
+        },
+        {
+          "label": "Monty 受限 Python 解释器",
+          "url": "https://github.com/pydantic/monty"
+        },
+        {
+          "label": "Cloudflare Code Mode",
+          "url": "https://blog.cloudflare.com/code-mode/"
+        }
+      ],
+      "category": "articles",
+      "type": "community",
+      "format": "article",
+      "lang": "中文",
+      "github": null,
+      "desc": "从传统工具调用到代码编排：四种执行路径、返回数据契约、成本拐点、写入失败与审计。",
+      "note": "P2 Code Mode 专题后选读；Pydantic 实验仅适用其设置，benchmark 未公开，离线教具不测真实 token/模型时延。",
+      "pick": false,
+      "added": "2026-12-27",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "consciousride-sandbox-architecture",
+      "title": "Agent Sandboxing Architecture（八图导读，附中文学习路线）",
+      "url": "https://x.com/ConsciousRide/status/2136489273990009109",
+      "extra_links": [
+        {
+          "label": "中文配读：YDeng",
+          "url": "https://x.com/i/article/2136799345458790400"
+        },
+        {
+          "label": "中文原帖",
+          "url": "https://x.com/YDeng55525/status/2136804124066975932"
+        }
+      ],
+      "category": "sandbox",
+      "type": "community",
+      "format": "article",
+      "lang": "英文/中文",
+      "github": null,
+      "desc": "隔离层次、宿主策略、文件与网络边界、凭证代理、回收与审计。",
+      "note": "已阅读八图及中文配读；示意设计非实测生产参考，无通用配额或绝对安全保证。两份互补材料合并一条。",
+      "pick": false,
+      "added": "2026-12-27",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "tao-ankacloud",
+      "title": "ankacloud：常驻 Agent 与可丢弃的执行沙箱",
+      "url": "https://github.com/tao12345666333/ankacloud",
+      "extra_links": [
+        {
+          "label": "中文架构",
+          "url": "https://ankacloud.moelove.info/zh/#architecture"
+        },
+        {
+          "label": "架构文档",
+          "url": "https://github.com/tao12345666333/ankacloud/blob/main/docs/architecture.md"
+        },
+        {
+          "label": "runner",
+          "url": "https://github.com/tao12345666333/ankacloud/blob/main/ankacloud/runner.py"
+        },
+        {
+          "label": "reconciler",
+          "url": "https://github.com/tao12345666333/ankacloud/blob/main/ankacloud/reconciler.py"
+        }
+      ],
+      "category": "sandbox",
+      "type": "community",
+      "format": "repo",
+      "lang": "英文/中文",
+      "github": "tao12345666333/ankacloud",
+      "desc": "单用户 FastAPI/SQLite 控制面、独立执行沙箱、跨会话记忆及 Reconciler。",
+      "note": "官网 v1.2.0；核对 main 架构、runner/reconciler 源码。会话备份不是完整执行快照；provider 能力与凭证边界需逐一验证，未实测。",
+      "pick": false,
+      "added": "2026-12-27",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "naina-hands-on-llms-agents",
+      "title": "Naina Chaturvedi · Hands-On LLMs & AI Agents（公开目录/部分付费）",
+      "url": "https://howtollms.substack.com/archive",
+      "extra_links": [
+        {
+          "label": "课程主页",
+          "url": "https://howtollms.substack.com/"
+        },
+        {
+          "label": "LoopWright 循环",
+          "url": "https://aiinferenceandoptimizations.substack.com/p/important-ai-inference-project-40"
+        },
+        {
+          "label": "Yardstick 评估",
+          "url": "https://aiinferenceandoptimizations.substack.com/p/important-ai-inference-project-39"
+        },
+        {
+          "label": "Blackbox 轨迹回放",
+          "url": "https://aiinferenceandoptimizations.substack.com/p/important-ai-inference-project-49why"
+        },
+        {
+          "label": "Bursar 成本",
+          "url": "https://aiinferenceandoptimizations.substack.com/p/important-ai-inference-project-48what"
+        }
+      ],
+      "category": "courses",
+      "type": "community",
+      "format": "newsletter",
+      "lang": "英文",
+      "github": null,
+      "desc": "项目主题索引：工具循环、RAG、上下文管理、模型路由、评估与成本。部分付费。",
+      "note": "用户指定收录公开目录与试读入口；大量正文、Notebook 与代码需订阅，未核验受限全文或运行项目；不作为必修，不替代开放源码与官方资料。",
+      "pick": false,
+      "added": "2026-12-27",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-27"
+    },
+    {
+      "id": "neural-breakdown-harness-from-scratch",
+      "title": "Neural Breakdown · Coding Agent Harness from Scratch (no frameworks)",
+      "url": "https://www.youtube.com/watch?v=Lu1UWqVTbQg",
+      "extra_links": [
+        {
+          "label": "配套源码",
+          "url": "https://github.com/avbiswas/neural-code"
+        }
+      ],
+      "category": "from-scratch",
+      "type": "community",
+      "format": "video",
+      "lang": "英文",
+      "github": null,
+      "desc": "Python 无框架手写循环、工具、缓存、Skills、沙箱、压缩及子代理。",
+      "note": "2026-09-08，48:21；按配套仓库 commit 跟练。已核对视频目录和 README，未实跑上游。",
+      "pick": false,
+      "added": "2026-12-26",
+      "score": 9,
+      "status": "ok",
+      "last_checked": "2026-12-26"
+    },
+    {
+      "id": "tejas-kumar-harness-empty-loop",
+      "title": "Tejas Kumar · Build a Coding Agent Harness From an Empty Loop",
+      "url": "https://www.youtube.com/watch?v=hUCn9ZnXujQ",
+      "extra_links": [
+        {
+          "label": "作者教程",
+          "url": "https://tej.as/blog/how-to-build-a-coding-agent-harness"
+        }
+      ],
+      "category": "from-scratch",
+      "type": "community",
+      "format": "video",
+      "lang": "英文",
+      "github": null,
+      "desc": "从空循环构建工具注册、权限、预算、上下文管理、子代理、HTTP 服务。",
+      "note": "2026-12-03，1:01:19；作者工作坊配套分支逐步实现。已核对章节与作者原文，未运行。",
+      "pick": false,
+      "added": "2026-12-26",
+      "score": 9,
+      "status": "ok",
+      "last_checked": "2026-12-26"
+    },
+    {
+      "id": "nicolay-gerold-coding-agent",
+      "title": "Nicolay Gerold · How to Build a Coding Agent",
+      "url": "https://www.youtube.com/watch?v=IPJ7Mp_ajuQ",
+      "extra_links": [],
+      "category": "from-scratch",
+      "type": "community",
+      "format": "video",
+      "lang": "英文",
+      "github": null,
+      "desc": "TypeScript/Pi 实作：工具 schema、编辑接口、Hooks、取消、权限、子代理与压缩。",
+      "note": "2026-07-09，约 2 小时；已核对章节，未观看完整课程或执行代码。",
+      "pick": false,
+      "added": "2026-12-26",
+      "score": 9,
+      "status": "ok",
+      "last_checked": "2026-12-26"
+    },
+    {
+      "id": "owen-kephart-eve-harness",
+      "title": "Owen Kephart · Build Your Own Agent Harness with eve and Vercel",
+      "url": "https://www.youtube.com/watch?v=8ySD9XA19_Y",
+      "extra_links": [
+        {
+          "label": "eve 源码",
+          "url": "https://github.com/vercel/eve"
+        }
+      ],
+      "category": "production",
+      "type": "community",
+      "format": "video",
+      "lang": "英文",
+      "github": null,
+      "desc": "有状态 Harness、用户权限、持久化工作流、执行隔离、审批、评估与故障情景。",
+      "note": "2026-12-08，1:00:14；厂商特定案例，不等于通用运行时契约。已核对章节及源码入口，未部署。",
+      "pick": false,
+      "added": "2026-12-26",
+      "score": 8,
+      "status": "ok",
+      "last_checked": "2026-12-26"
+    },
+    {
+        "id": "maxxu-workspace-compute-separation",
+        "title": "我视野里的下一代存算分离 Agent Sandbox Infra",
+        "url": "https://x.com/i/article/2136753724508807168",
+        "extra_links": [
+            {
+                "label": "原帖",
+                "url": "https://x.com/maxxu33/status/2136766146883752244"
+            },
+            {
+                "label": "Pi Durable",
+                "url": "https://pi.dev/durable"
+            },
+            {
+                "label": "Cloudflare Computer",
+                "url": "https://blog.cloudflare.com/cloudflare-computer/"
+            },
+            {
+                "label": "DeltaBox",
+                "url": "https://arxiv.org/html/2605.22781v3"
+            },
+            {
+                "label": "Modal 文件系统",
+                "url": "https://modal.com/blog/vm-sandbox-filesystem"
+            },
+            {
+                "label": "Cloudflare 性能文档",
+                "url": "https://github.com/cloudflare/computer/blob/main/docs/19_performance.md"
+            },
+            {
+                "label": "Bowl",
+                "url": "https://bowl.dev/"
+            }
+        ],
+        "category": "sandbox",
+        "type": "community",
+        "format": "article",
+        "lang": "中文",
+        "github": null,
+        "desc": "P7 进阶：持久 Workspace、按需 Compute、快照配对与存储性能取舍。",
+        "note": "作者设计提案；DeltaBox 原论文与 Cloudflare/Modal 上游资料为对照，Bowl 早期观察。离线验证版本冲突，不是 microVM 实测。",
+        "pick": false,
+        "added": "2026-12-26",
+        "score": 9,
+        "status": "ok",
+        "last_checked": "2026-12-26"
+    },
     {
       "id": "gaocegege-browser-use-evolution",
       "title": "小议 Browser Use 与 Computer Use 的设计与实现",
@@ -278,7 +556,9 @@
       "id": "decodingai-magazine-building-a-coding-agent-from-scratch-cou",
       "title": "Coding Agent from Scratch（Decoding AI）",
       "url": "https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course",
-      "extra_links": [],
+      "extra_links": [
+        {"label": "完整视频（约 2 小时 7 分钟）", "url": "https://www.youtube.com/watch?v=dHJxhvKIMlU"}
+      ],
       "category": "from-scratch",
       "type": "community",
       "format": "repo",
@@ -2569,15 +2849,19 @@
         {
           "label": "文档",
           "url": "https://open-sandbox.ai/getting-started/"
+        },
+        {
+          "label": "架构与执行边界",
+          "url": "https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/architecture/index.md"
         }
       ],
-      "category": "official-sdk",
+      "category": "sandbox",
       "type": "official",
       "format": "repo",
       "lang": "英文",
       "github": "opensandbox-group/OpenSandbox",
-      "desc": "阿里开源 agent sandbox 平台；Docker/K8s/Firecracker/gVisor，多语言 SDK，64ms 冷启动，可自托管",
-      "note": "",
+      "desc": "P7 · 自托管沙箱生命周期与执行 API；Docker/Kubernetes 后端，控制面、execd 与网络安全策略分层。",
+      "note": "启动时间由版本、后端和工作负载决定；按统一验收实验比较。",
       "pick": false,
       "added": "2026-11-15",
       "score": 7,
@@ -4860,29 +5144,74 @@
       "id": "document-intelligence-toolchain-2026",
       "title": "文档智能分析工具链：解析、OCR 与 RAG 入库",
       "url": "https://github.com/opendatalab/MinerU",
-      "category": "rag",
+      "category": "examples",
       "type": "community",
-      "format": "github",
+      "format": "repo",
       "lang": "中英文",
       "score": 8,
       "desc": "以 MinerU、PaddleOCR、Docling、Marker、OpenDataLoader PDF 为主线，比较文档解析的证据保真度，再将轻量转换器、OCR 模型和完整 RAG 平台放入适用场景中。",
       "note": "P4 选读；按版本、硬件、许可证、隐私和输出证据能力实测，不能只按宣传精度排名。",
       "extra_links": [
-        {"label": "PaddleOCR", "url": "https://github.com/PaddlePaddle/PaddleOCR"},
-        {"label": "Docling", "url": "https://github.com/docling-project/docling"},
-        {"label": "Marker", "url": "https://github.com/datalab-to/marker"},
-        {"label": "OpenDataLoader PDF", "url": "https://github.com/opendataloader-project/opendataloader-pdf"},
-        {"label": "MarkItDown", "url": "https://github.com/microsoft/markitdown"},
-        {"label": "OCRmyPDF", "url": "https://github.com/ocrmypdf/OCRmyPDF"},
-        {"label": "LiteParse", "url": "https://github.com/run-llama/liteparse"},
-        {"label": "LlamaParse", "url": "https://www.llamaindex.ai/llamaparse"},
-        {"label": "Unstructured", "url": "https://github.com/Unstructured-IO/unstructured"},
-        {"label": "RAGFlow", "url": "https://github.com/infiniflow/ragflow"},
-        {"label": "GLM-OCR", "url": "https://github.com/zai-org/GLM-OCR"},
-        {"label": "HunyuanOCR", "url": "https://github.com/Tencent-Hunyuan/HunyuanOCR"},
-        {"label": "dots.mocr", "url": "https://github.com/rednote-hilab/dots.mocr"},
-        {"label": "olmOCR", "url": "https://github.com/allenai/olmOCR"},
-        {"label": "Xberg", "url": "https://github.com/xberg-io/xberg"}
+        {
+          "label": "PaddleOCR",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR"
+        },
+        {
+          "label": "Docling",
+          "url": "https://github.com/docling-project/docling"
+        },
+        {
+          "label": "Marker",
+          "url": "https://github.com/datalab-to/marker"
+        },
+        {
+          "label": "OpenDataLoader PDF",
+          "url": "https://github.com/opendataloader-project/opendataloader-pdf"
+        },
+        {
+          "label": "MarkItDown",
+          "url": "https://github.com/microsoft/markitdown"
+        },
+        {
+          "label": "OCRmyPDF",
+          "url": "https://github.com/ocrmypdf/OCRmyPDF"
+        },
+        {
+          "label": "LiteParse",
+          "url": "https://github.com/run-llama/liteparse"
+        },
+        {
+          "label": "LlamaParse",
+          "url": "https://www.llamaindex.ai/llamaparse"
+        },
+        {
+          "label": "Unstructured",
+          "url": "https://github.com/Unstructured-IO/unstructured"
+        },
+        {
+          "label": "RAGFlow",
+          "url": "https://github.com/infiniflow/ragflow"
+        },
+        {
+          "label": "GLM-OCR",
+          "url": "https://github.com/zai-org/GLM-OCR"
+        },
+        {
+          "label": "HunyuanOCR",
+          "url": "https://github.com/Tencent-Hunyuan/HunyuanOCR"
+        },
+        {
+          "label": "dots.mocr",
+          "url": "https://github.com/rednote-hilab/dots.mocr"
+        },
+        {
+          "label": "olmOCR",
+          "url": "https://github.com/allenai/olmOCR"
+        },
+        {
+          "label": "Xberg",
+          "url": "https://github.com/xberg-io/xberg"
+        }
       ],
       "github": "https://github.com/opendatalab/MinerU",
       "pick": false,
@@ -4892,6 +5221,392 @@
       "status": "ok",
       "last_checked": "2026-12-20",
       "fail_count": 0
+    },
+    {
+      "id": "aio-sandbox",
+      "title": "AIO Sandbox",
+      "url": "https://github.com/agent-infra/sandbox",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "agent-infra/sandbox",
+      "desc": "P2 · 执行环境集成；单容器提供浏览器、Shell、文件、VSCode、Jupyter 和 MCP；不等于多租户隔离。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "e2b-runtime",
+      "title": "E2B · SDK 与 Runtime",
+      "url": "https://github.com/e2b-dev/E2B",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "e2b-dev/E2B",
+      "desc": "P7 · 控制面、节点编排、Firecracker、模板与快照；区分 SDK 和自托管后端。",
+      "extra_links": [
+        {
+          "label": "Runtime 源码",
+          "url": "https://github.com/e2b-dev/runtime"
+        },
+        {
+          "label": "架构文档",
+          "url": "https://github.com/e2b-dev/runtime/blob/main/docs/ARCHITECTURE.md"
+        }
+      ],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "cubesandbox",
+      "title": "CubeSandbox",
+      "url": "https://github.com/TencentCloud/CubeSandbox",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "TencentCloud/CubeSandbox",
+      "desc": "P7 · KVM microVM 与写时复制快照；以固定版本验证 E2B 兼容范围和创建延迟。",
+      "extra_links": [
+        {
+          "label": "架构",
+          "url": "https://github.com/TencentCloud/CubeSandbox/blob/master/docs/architecture/overview.md"
+        }
+      ],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "microsandbox",
+      "title": "Microsandbox",
+      "url": "https://github.com/superradcompany/microsandbox",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "superradcompany/microsandbox",
+      "desc": "P7 · 本地优先的 microVM 与应用嵌入；核对目标系统及虚拟化前提。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "kubernetes-agent-sandbox",
+      "title": "Kubernetes Agent Sandbox",
+      "url": "https://github.com/kubernetes-sigs/agent-sandbox",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "kubernetes-sigs/agent-sandbox",
+      "desc": "P7 · Sandbox CRD、Controller、Template、Claim 和 WarmPool；底层隔离由 RuntimeClass 对应运行时承担。",
+      "extra_links": [
+        {
+          "label": "职责与分层",
+          "url": "https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/scope-and-layering.md"
+        }
+      ],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "cloudflare-sandbox-sdk",
+      "title": "Cloudflare Sandbox SDK",
+      "url": "https://github.com/cloudflare/sandbox-sdk",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "cloudflare/sandbox-sdk",
+      "desc": "P7 · Workers、Durable Objects 与容器的生命周期接口；托管平台选修。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "swe-rex",
+      "title": "SWE-ReX",
+      "url": "https://github.com/SWE-agent/SWE-ReX",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "SWE-agent/SWE-ReX",
+      "desc": "P2 · 远程 Shell 执行接口与环境部署分离；对照本地与 Docker 后端，不把接口统一当隔离保证。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "sandstorm",
+      "title": "Sandstorm",
+      "url": "https://github.com/deeplethe/sandstorm",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "deeplethe/sandstorm",
+      "desc": "P7 · 多节点调度与闲置层级；关注 gVisor/Firecracker、暂停和恢复。作者基准待复测。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "zeroboot",
+      "title": "Zeroboot",
+      "url": "https://github.com/zerobootdev/zeroboot",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "zerobootdev/zeroboot",
+      "desc": "P7 · microVM 快照与写时复制 fork；亚毫秒数字为项目自报，不等于端到端就绪。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "boxlite",
+      "title": "BoxLite",
+      "url": "https://github.com/boxlite-ai/boxlite",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "boxlite-ai/boxlite",
+      "desc": "P7 · 无需常驻 daemon 的嵌入式 microVM；对照库内生命周期与独立服务。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "dormice",
+      "title": "Dormice",
+      "url": "https://github.com/BitMiracle-AI/Dormice",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "BitMiracle-AI/Dormice",
+      "desc": "P7 · 早期观察；自托管、按用户获取持久化沙箱与闲置恢复；兼容范围需实测。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "anthropic-sandbox-runtime",
+      "title": "Anthropic Sandbox Runtime",
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "anthropics/sandbox-runtime",
+      "desc": "P2 · 进程级文件与网络限制；研究预览，按 OS 和版本核对执行策略。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 9,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "nono",
+      "title": "nono",
+      "url": "https://github.com/nolabs-ai/nono",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "nolabs-ai/nono",
+      "desc": "P2 · 以能力为边界的进程/工具隔离、策略与凭据控制；验证拒绝行为。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 8,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "agent-safehouse",
+      "title": "Agent Safehouse",
+      "url": "https://github.com/eugene1g/agent-safehouse",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "eugene1g/agent-safehouse",
+      "desc": "P2 · macOS deny-first 配置与 sandbox-exec；本地加固选读，不视为绝对安全边界。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "agent-governance-toolkit",
+      "title": "Microsoft Agent Governance Toolkit",
+      "url": "https://github.com/microsoft/agent-governance-toolkit",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "microsoft/agent-governance-toolkit",
+      "desc": "P7 · Agent 策略、身份、执行边界与可靠性；治理与底层隔离分开评价。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "steel-browser",
+      "title": "Steel Browser",
+      "url": "https://github.com/steel-dev/steel-browser",
+      "category": "sandbox",
+      "type": "official",
+      "format": "repo",
+      "lang": "英文",
+      "github": "steel-dev/steel-browser",
+      "desc": "P2 · 专用浏览器会话及自动化 API；与通用命令执行沙箱区分。",
+      "extra_links": [],
+      "note": "官方仓库选读；未在本机运行，性能与安全边界需独立验收。",
+      "pick": false,
+      "added": "2026-12-22",
+      "score": 7,
+      "stars": null,
+      "pushed_at": null,
+      "status": "ok",
+      "last_checked": "2026-12-22",
+      "fail_count": 0
+    },
+    {
+      "id": "sudhendra-pretrain-index",
+      "title": "Pretrain Index · Agent 可查询的结构化知识库",
+      "url": "https://github.com/Sudhendra/pretrain-index",
+      "extra_links": [
+        {
+          "label": "数据结构与校验源码",
+          "url": "https://github.com/Sudhendra/pretrain-index/blob/main/src/schema.ts"
+        },
+        {
+          "label": "API 参考",
+          "url": "https://pretrainindex.org/docs/"
+        },
+        {
+          "label": "技术分类",
+          "url": "https://github.com/Sudhendra/pretrain-index/blob/main/taxonomy.yaml"
+        }
+      ],
+      "category": "examples",
+      "type": "ai",
+      "format": "repo",
+      "lang": "英文",
+      "github": "Sudhendra/pretrain-index",
+      "desc": "从可维护的 Markdown/YAML 资料生成可检索的 SQLite 与轻量关系图，通过 CLI/REST/MCP 查询；结合证据等级做可追溯知识库。",
+      "note": "只读知识库案例：Markdown + YAML → schema/关系校验 → SQLite FTS5/关系索引 → REST/MCP；15 个只读工具为 README 所述，未实测服务。引用字段存在不代表语义正确。",
+      "score": 8,
+      "added": "2026-12-25",
+      "pick": false,
+      "status": "ok",
+      "last_checked": "2026-12-25"
     }
   ]
 }

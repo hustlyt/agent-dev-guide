@@ -1,5 +1,11 @@
 [
   {
+    "file": "codemode.html",
+    "download": "runtime-lab.zip",
+    "title": "Agent Code Mode 与沙箱：从原理到运行时实现",
+    "summary": "P2 工具调用与 P7 生产化选修。沿一次工具请求对照 Codex 和 Pi 源码，动手实现 QuickJS 与 MCP 消息桥，再用 Linux 隔离实验和性能基准验证设计。"
+  },
+  {
     "file": "codex-sandbox-tutorial.html",
     "title": "Codex 沙箱原理详解",
     "summary": "从一条命令理解沙箱与审批的分工，比较 Linux、macOS 和 Windows 的实现，附 seccomp 模拟器和可直接运行的实验。"

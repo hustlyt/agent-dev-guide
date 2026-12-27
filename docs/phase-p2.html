@@ -260,6 +260,82 @@ li.del{color:var(--muted);text-decoration:line-through}
       <li id="browser-use-observation">浏览器工具的观察与执行：<a href="https://gaocegege.com/Blog/genai/browser-use-evolution">高策 · 小议 Browser Use 与 Computer Use 的设计与实现</a>。对比按命令启动与常驻 REPL、语义快照与像素输入、动作前的可操作性检查。思考页面变化后哪些状态仍可复用，以及为什么「点击成功」不等于「点对了」。用 <a href="https://lite.ego.app/document/en/docs/snapshot">ego(lite) 的快照文档</a>核对引用的有效范围，用 <a href="https://playwright.dev/docs/actionability">Playwright 文档</a>对照动作前等待。文中针对 Codex 内部实现的描述是作者对特定版本的观察，不作为官方接口保证。读完做<a href="lab-11-stagehand-evals.html">实验 11 的离线定位练习</a>。</li>
       <li>Skill 一课配读：<a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents with Agent Skills</a> + <a href="https://github.com/anthropics/skills">anthropics/skills</a> 示例</li>
       <li>长任务：<a href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running application development</a>；用法参考 <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a></li>
+      <li><a href="documents/codemode.html">Agent Code Mode 与沙箱</a>。先做权限和并发实验，再追踪 Codex 与 Pi 如何把工具结果交还给等待中的程序。<a href="documents/runtime-lab.zip" download>下载运行时实验包</a>。</li>
+      <li id="code-mode-tradeoff"><a href="https://gaocegege.com/Blog/genai/tool-calling-code-mode">高策 · Tool Calling 与 Code Mode</a>：在 <a href="documents/codemode.html">Agent Code Mode 与沙箱</a> 的 Codex/Pi 源码实验之后读。先分清工具发现（减少预装 Schema）、工具编排（循环、并发、过滤）和执行隔离，三者可以独立组合。
+        <ul>
+          <li>CLI/Bash：复用命令行生态，输出裁剪灵活；真实 Shell 的访问权限由外部沙箱约束。</li>
+          <li>V8/JS：<a href="https://blog.cloudflare.com/code-mode/">Cloudflare Code Mode</a>；受限运行时通过宿主注入的能力调用工具。Codex 与 Pi 的具体实现继续读专题源码，不能把不同实现的状态语义混为一谈。</li>
+          <li>Python 子集：<a href="https://github.com/pydantic/monty">Monty</a> 用 Rust 实现受限解释器；按需开放宿主函数，并限制执行资源。不是完整 Python 环境。</li>
+          <li>模型厂商托管：<a href="https://www.anthropic.com/research/advanced-tool-use">Anthropic PTC</a> 等将代码执行和工具回调集成到 API。业务侧仍须核验调用者、参数、权限与副作用，且注意中间数据进入厂商运行时的边界。</li>
+        </ul>
+        <p><strong>证据：</strong><a href="https://pydantic.dev/articles/why-code-mode-is-the-future">Pydantic 的 5,276 次分组实验</a>使用 8 个模型、5 个小型 CRUD 应用；长任务成本和耗时分别下降约 58% / 51%，但仅 5 个对象时 3/5 类任务更贵。直接调用也可以一次并行发出大量工具调用，收益不能简单归因于模型轮次减少。该测评未公开完整 benchmark，代码组启用了 eager execution，结果不等于所有运行时或任务的保证。</p>
+        <details><summary>15 分钟选做：直接批量调用与 Code Mode，处理 5 / 50 / 200 条记录（Python 3，无 API）</summary>
+          <p>固定相同的查询、数据和正确答案；直接组已经允许批量发起调用，代码组在程序内筛选。先预测双方访问工具次数、传给模型的数据大小，和第 3 次写入已提交但响应丢失时的状态。</p>
+          <pre><code>import json
+from time import perf_counter
+
+def query(i):
+    return {&quot;id&quot;: i, &quot;alarm&quot;: i % 10 == 0, &quot;detail&quot;: &quot;x&quot; * 256}
+
+def direct(n):
+    # Batch all tool calls in one model turn; no artificial serial penalty.
+    responses = [query(i) for i in range(1, n + 1)]
+    visible = responses
+    return [r[&quot;id&quot;] for r in responses if r[&quot;alarm&quot;]], visible, len(responses)
+
+def code_mode(n):
+    # Same queries; only the necessary result crosses into model context.
+    selected = []
+    for i in range(1, n + 1):
+        row = query(i)
+        if row[&quot;alarm&quot;]:
+            selected.append(row[&quot;id&quot;])
+    return selected, {&quot;alarm_ids&quot;: selected}, n
+
+def size(obj):
+    return len(json.dumps(obj, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;))
+
+for n in (5, 50, 200):
+    expected = list(range(10, n + 1, 10))
+    for run in (direct, code_mode):
+        start = perf_counter()
+        result, visible, calls = run(n)
+        ms = (perf_counter() - start) * 1000
+        assert result == expected and calls == n
+        print(n, run.__name__, &quot;calls&quot;, calls,
+              &quot;payload_bytes&quot;, size(visible), &quot;local_ms&quot;, round(ms, 3))
+
+# A mock write succeeds, but its response is lost at item 3.
+# The server deduplicates by logical operation key, not attempt ID.
+ledger = {}
+def write(i, attempt):
+    key = (&quot;demo-batch&quot;, i)
+    if key in ledger:
+        return ledger[key]
+    ledger[key] = f&quot;done-{i}&quot;
+    if i == 3 and attempt == 1:
+        raise TimeoutError(&quot;response lost after commit&quot;)
+    return ledger[key]
+
+try:
+    for i in range(1, 6):
+        write(i, 1)
+except TimeoutError:
+    assert len(ledger) == 3  # Neither full success nor rollback.
+else:
+    raise AssertionError(&quot;fault not injected&quot;)
+# Retry only because this mock service enforces stable-key deduplication.
+for i in range(1, 6):
+    write(i, 2)
+assert len(ledger) == 5 and set(ledger.values()) == {
+    f&quot;done-{i}&quot; for i in range(1, 6)
+}
+print(&quot;PASS: three sizes, equal results, stable-key recovery&quot;)
+</code></pre>
+          <p>两组真实业务调用次数相同（5、50、200），两组筛选结果必须一致；只有中间结果跨越模型边界的数据量不同。此处输出 JSON 的 UTF-8 字节数，<strong>不是 token</strong>；本机时间仅包含模拟查询与过滤，不是模型或沙箱端到端延迟。第 3 次写入响应丢失时账本已有 3 项；服务端按稳定业务键去重后重跑只留下 5 项。若服务端不支持去重或状态查询，不能盲目重试，应停止并核实。教具不执行真实写入。</p>
+          <p>真实 A/B：同模型、同工具定义、同样本和并发上限，每组多次运行，记录输入/输出/缓存 token（含代码、Schema 与工具结果）、账单、P50/P95 端到端时间、工具调用次数、执行时间、正确率及最终业务记录。再改 detail 长度与匹配率观察何时不划算；分别控制 eager execution、Tool Search 和工具批量支持，防止混淆变量。对照 <a href="lab-10-trace-regression.html">实验 10</a> 保存嵌套工具 span、脱敏错误和最终状态。</p>
+        </details>
+      </li>
       <li><a href="documents/Agent-Sandbox-Guide.html">Agent 沙箱实践：从本地工具到 Kubernetes</a>：先用同一个 Python 工具比较两个工作区，再用 MCP 调用它。想验证远程执行时再切换到 Kubernetes。<a href="documents/Agent-Sandbox-Lab.zip">下载实验包</a>。</li>
       <li id="sandbox-fail-closed"><strong>沙箱验收（5 分钟）：初始化失败时，命令真的没执行吗？</strong>接着 <a href="documents/Agent-Sandbox-Guide.html">Agent 沙箱实践</a>做。用临时目录里的标记文件判分：正常组必须写出，失败组必须报错且不写。只看退出码不够。
         <details><summary>最小验收（Python 3，无需容器）</summary>
@@ -292,6 +368,52 @@ print(&quot;PASS: failed start did not execute; control wrote marker&quot;)</cod
       </li>
       <li>执行隔离（进阶）：<a href="https://www.deeplearning.ai/courses/building-coding-agents-with-tool-execution">Building Coding Agents with Tool Execution</a>（DeepLearning.AI × E2B，1h21m，对比 local / Docker / gVisor / microVM，用 E2B 实现隔离执行）；自托管参考 <a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a></li>
     </ul>
+
+<h3 id="harness-video-path">选修：跟着视频从零实现 Harness</h3>
+<p>先完成本阶段必做循环。下面不是四门都要刷完的额外任务，而是按机制挑一条实现路线；每段先预测效果、再跑最小用例、核对日志。英文视频，时间点来自公开视频章节；尚未逐课执行上游项目。</p>
+<ol>
+  <li><strong>第一条路线（Python，48:21）：</strong><a href="https://www.youtube.com/watch?v=Lu1UWqVTbQg">Neural Breakdown · Coding Agent Harness from Scratch</a>，<a href="https://github.com/avbiswas/neural-code">配套源码</a>。先跟做循环和文件工具；15:08 前缀缓存，18:33 Skills，31:44 沙箱，36:50 压缩，41:56 子代理。按 README 的 commit 顺序学习，不直接跳到最终代码。</li>
+  <li><strong>第二条路线（61:19，选其一）：</strong><a href="https://www.youtube.com/watch?v=hUCn9ZnXujQ">Tejas Kumar · Build a Coding Agent Harness From an Empty Loop</a>，<a href="https://tej.as/blog/how-to-build-a-coding-agent-harness">作者工作坊</a>。22:09 工具注册，26:26 预算与权限，32:33 缓存与压缩，42:19 阶段与子代理。沿作者分支从单循环到服务化，避免直接复制最终实现。</li>
+  <li><strong>TypeScript/Pi 对照（约 2 小时）：</strong><a href="https://www.youtube.com/watch?v=IPJ7Mp_ajuQ">Nicolay Gerold · How to Build a Coding Agent</a>。选看工具 schema、edit/patch、38:28 Hooks/权限、40:12 取消、47:50 AGENTS.md、51:50 子代理、1:00:41 压缩。记录父子任务的消息与结果边界。</li>
+  <li><strong>已有主线补视频：</strong><a href="https://www.youtube.com/watch?v=dHJxhvKIMlU">Decoding AI 完整视频（约 2 小时 7 分钟）</a>，配合<a href="https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course">已收录仓库</a>；1:09:42 远程无头执行、1:25:53 基准与回归、1:47:21 失败回放。接续 <a href="phase-p6.html">P6 评估</a>，不用再写一份同样的循环。</li>
+</ol>
+<p><strong>统一验收：</strong>固定无害的临时工作区任务，运行正常组和三种失败组（未知工具、预算耗尽、取消）。分别记录工具名/参数、调用 ID、实际执行次数、停止理由、输出文件与子代理结果。拒绝或取消不等于已完成；比较同一任务的行为差异，不把不同模型的输出差异归因给 Harness。上下文切换见 <a href="phase-p4.html#harness-video-context">P4 视频片段</a>；有状态运行时见 <a href="phase-p7.html#eve-video-workshop">P7 eve 工作坊</a>。</p>
+
+<h3 id="sandbox-project-map">Agent 沙箱选型：先分清执行接口与安全边界</h3>
+<p>以下清单来自<a href="https://x.com/Suercha007/status/2135029304128114941">苏茶的沙箱项目整理</a>，按工程职责组织，而不是按项目宣称的启动速度排名。先完成上面的失败即拒绝练习，再比较三层：</p>
+<ul>
+  <li><strong>执行接口：</strong><a href="https://github.com/agent-infra/sandbox">AIO Sandbox</a> 集成浏览器、文件、Shell、IDE 和 MCP；<a href="https://github.com/SWE-agent/SWE-ReX">SWE-ReX</a> 把远程 Shell 与本地/Docker 等部署方式拆开。统一 API 不代表底层隔离强度相同。</li>
+  <li><strong>执行限制：</strong><a href="https://github.com/anthropics/sandbox-runtime">Anthropic Sandbox Runtime</a>（研究预览）针对进程施加文件和网络限制；<a href="https://github.com/nolabs-ai/nono">nono</a> 可对照细粒度能力策略；<a href="https://github.com/eugene1g/agent-safehouse">Agent Safehouse</a> 是 macOS 加固案例。审批（允许做什么）与操作系统是否强制拒绝（能不能做）是两层。</li>
+  <li><strong>专用场景：</strong><a href="https://github.com/steel-dev/steel-browser">Steel Browser</a> 专门管理浏览器执行环境；浏览器会话隔离不能证明 Shell、宿主文件或网络隔离。需要生命周期和部署时进入<a href="phase-p7.html#sandbox-lifecycle-comparison">P7 沙箱编排</a>。</li>
+</ul>
+<details><summary>10 分钟代码热身：同一工具接口，两个权限策略</summary>
+<p>先预测 A/B 两组读取和写入结果。以下仅模拟策略决策和工具转发，不是真实 OS 沙箱，不读宿主文件。</p>
+<pre><code>def write_marker(policy, store, path):
+    if path not in policy:
+        return "denied"
+    store[path] = "ok"
+    return "written"
+
+for policy in ({"workspace/a"}, {"workspace/b"}):
+    store = {}
+    result = [write_marker(policy, store, p)
+              for p in ("workspace/a", "workspace/b")]
+    assert len(store) == 1
+    print(result, store)
+</code></pre>
+<p>参考答案：A 为 written/denied，B 为 denied/written，且只留下授权标记。这只能证明该调用路径遵守策略。真实实验需独立运行进程，给两个沙箱分别挂载虚构工作区，验证允许操作与拒绝操作均有真实结果，拒绝后检查标记未出现；不得用真实密钥或共享宿主目录做验证。</p>
+</details>
+
+<h3 id="sandbox-security-boundaries-map">沙箱安全边界：八图与中文配读</h3>
+<p><a href="https://x.com/ConsciousRide/status/2136489273990009109">Agent Sandboxing Architecture 八图</a> + <a href="https://x.com/i/article/2136799345458790400">中文沙箱隔离架构学习路线</a>。它们是教学示意，结合前面已收录的 <a href="https://github.com/anthropics/sandbox-runtime">sandbox-runtime</a> 与 <a href="https://github.com/kubernetes-sigs/agent-sandbox">Kubernetes Agent Sandbox</a>，先分清由 OS 内核、虚拟化层、宿主策略或代理分别负责什么，不把策略配置等同于隔离证明。</p>
+<ul>
+  <li>进程/容器共享内核，与用户态内核及独立 guest kernel 的边界不同。CPU/内存/进程/文件描述符配额和宿主超时不是权限鉴权。</li>
+  <li>不直接信任模型提议、工作区产物或沙箱日志；宿主单独执行操作鉴权、导出校验、出站策略及审计。只读根文件系统不等于可写工作区安全。</li>
+  <li>把上游凭证与任务能力分开：由代理持有凭证且按请求授权，短期能力仍是敏感信息；日志脱敏、撤销与租户隔离均需独立检查。通用平台是否支持代理注入不能凭宣传推定。</li>
+</ul>
+<details><summary>5 分钟验收：哪些控制负责拦截？</summary>
+<p>给定三种无害模拟请求：文件导出超出允许大小、访问未授权的测试 API、已结束任务仍请求写入。分别选择产物门、出口策略、宿主端能力吊销来拒绝；拒绝不能只看 guest 自报日志，必须看宿主决策和实际无副作用的证据。无需发送真实网络请求或接触任何敏感文件。进一步看 <a href="phase-p7.html#ankacloud-control-plane">P7 生命周期与 Reconciler</a>。</p>
+</details>
 
 <h3 id="openworker-approval">完成 P2 后选做：用 SDK 对照手写 Harness</h3>
 <p><a href="https://www.deeplearning.ai/courses/agent-harness-engineering">DeepLearning.AI · Agent Harness Engineering</a> 用 OpenWorker Harness SDK 做文件整理 Agent。先看<a href="https://community.deeplearning.ai/t/new-course-agent-harness-engineering-build-an-agent-by-wrapping-an-llm-with-a-harness/896782">官方发布公告</a>，再沿<a href="https://github.com/andrewyng/openworker/blob/main/skills/openworker-harness-builder/references/local-script.md">公开 Node.js 示例</a>读 <code>organizer.mjs</code> 的审批事件和 <code>file-tools.mjs</code> 的目录限制：读取和列目录不逐次审批，移动文件则需批准。公开示例关闭了沙箱，文件范围由应用的工具代码约束，不等于进程被隔离。课程平台未逐节核验；不影响下方离线练习。</p>
@@ -327,7 +449,7 @@ with TemporaryDirectory() as tmp:
   <details><summary>参考答案</summary><p>审批必须在写入之前判断，拒绝后磁盘应保持不变。工具的目录校验只约束该工具；真正的进程隔离要由独立的沙箱或操作系统策略承担。拒绝后再执行同一已批准的移动，是为了证明测试不是因为「移动函数始终没工作」才通过。</p></details>
 </details>
 <div class="goal big">✔ 学完应做出：一个能读写文件、跑 shell、需要确认才执行危险命令、会压缩上下文的命令行 coding agent。</div><nav class="pn"><a href="phase-p1.html">← P1 Agent 原理与经典范式</a><a href="phase-p3.html">P3 主流框架与 SDK →</a></nav></article></div>
-<footer>最近更新：2026-12-13 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-27 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/agent-dev-guide">源码与数据</a></footer>
 </div>
 </body></html>

@@ -1,5 +1,126 @@
 [
   {
+    "date": "2026-12-27",
+    "summary": "补充 Tool Calling 与 Code Mode 四条技术路线和规模对照实验。",
+    "stats": {
+      "新增": 1
+    },
+    "added": [
+      "gaocegege-tool-calling-code-mode"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "P2 深化现有专题：固定工具调用、不同模型可见结果体量、部分提交故障恢复；真实 A/B 指标。"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "summary": "收录沙箱安全八图及中文配读、AnkaCloud 控制面和 Naina Agent 项目索引。",
+    "stats": {
+      "新增": 3
+    },
+    "added": [
+      "consciousride-sandbox-architecture",
+      "tao-ankacloud",
+      "naina-hands-on-llms-agents"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "P2 补安全边界；P4/P7 对照控制面记忆和生命周期；P6 加项目选读。"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "新增 4 门 YouTube Harness 实作视频及 Decoding AI 完整视频入口。",
+    "stats": {
+      "新增": 4,
+      "更新": 1
+    },
+    "added": [
+      "neural-breakdown-harness-from-scratch",
+      "tejas-kumar-harness-empty-loop",
+      "nicolay-gerold-coding-agent",
+      "owen-kephart-eve-harness"
+    ],
+    "changed": [
+      {
+        "id": "decodingai-magazine-building-a-coding-agent-from-scratch-cou",
+        "title": "Coding Agent from Scratch（Decoding AI）",
+        "reason": "追加完整视频入口，不重复收录"
+      }
+    ],
+    "removed": [],
+    "guide_changes": [
+      "P2 增加三个从零手写视频的分阶段路线；P4/P7 接入缓存、子代理、持久化与故障对照。"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "summary": "P7 新增 Workspace 存算分离、快照配对与交接延迟。",
+    "stats": {
+      "新增": 1
+    },
+    "added": [
+      "maxxu-workspace-compute-separation"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "对照 Pi Durable、Cloudflare、DeltaBox 与 Modal；版本冲突与新 attach 的离线验收。"
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "summary": "P4 新增 Pretrain Index 结构化知识库案例与引用范围验收。",
+    "stats": {
+      "新增": 1
+    },
+    "added": [
+      "sudhendra-pretrain-index"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "P4 对照 Markdown/YAML、schema、SQLite FTS5 和 MCP，增加原文范围核查练习。"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "summary": "P2/P7 新增 Agent 沙箱分层选型、生命周期源码路线与统一验收；资料库收录 17 个项目（16 新增、OpenSandbox 深化）。",
+    "stats": {
+      "新增": 16,
+      "更新": 1
+    },
+    "added": [
+      "aio-sandbox",
+      "e2b-runtime",
+      "cubesandbox",
+      "microsandbox",
+      "kubernetes-agent-sandbox",
+      "cloudflare-sandbox-sdk",
+      "swe-rex",
+      "sandstorm",
+      "zeroboot",
+      "boxlite",
+      "dormice",
+      "anthropic-sandbox-runtime",
+      "nono",
+      "agent-safehouse",
+      "agent-governance-toolkit",
+      "steel-browser"
+    ],
+    "changed": [
+      "opensandbox-group-opensandbox"
+    ],
+    "removed": [],
+    "guide_changes": [
+      "P2 对照执行接口、进程隔离和浏览器专用环境，提供离线模拟。",
+      "P7 对照编排控制面、microVM 快照和复用，并提供同任务多后端测量计划。"
+    ]
+  },
+  {
     "date": "2026-12-13",
     "summary": "P2 加入 Harness、Loop、Graph 排障选读，P6 加入 LangChain Academy 评估选修。",
     "stats": {
@@ -602,8 +723,12 @@
   {
     "date": "2026-12-20",
     "summary": "P4 增加文档智能分析工具链分层与解析质量对比实验",
-    "stats": {"收录": 1},
-    "added": ["document-intelligence-toolchain-2026"],
+    "stats": {
+      "收录": 1
+    },
+    "added": [
+      "document-intelligence-toolchain-2026"
+    ],
     "guide_changes": [
       "P4 增加文档解析、OCR、轻量转换器和完整 RAG 平台的分层说明",
       "新增固定样本对比阅读顺序、表格/公式保真度、bbox、耗时、隐私与提示注入处理的练习"
