@@ -222,6 +222,21 @@ for candidates in ("ABCD", "ABC"):
       <li><a href="https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html">The State of Context Engineering</a>（上下文失效类型与修复）</li>
       <li><a href="https://rlancemartin.github.io/2025/06/23/context_engineering/">Context Engineering for Agents</a>：用 write、select、compress、isolate 四类策略整理上下文，再与 Anthropic 文章和上面的失效类型对照。</li>
       <li><a href="https://earendil.com/posts/compaction-in-pi/">How Compaction Works in Pi</a>（<a href="https://pi.xiaomovps.com/translations/compaction-in-pi">中文译文</a>）。看近期消息如何保留、旧历史如何摘要，以及压缩为何会影响提示缓存。用 <code>/compact</code> 压缩一次有明确目标的会话，再核对目标、关键决定和未完成事项是否保留。触发和设置见<a href="https://docs.pi.dev/latest/compaction">当前 Pi 文档</a>。</li>
+      <li id="background-compaction-budget"><strong>后台预压缩：摘要可以提前完成，安装时仍要核对历史和预算。</strong> 普通同步压缩把摘要生成放在下一轮的关键路径上；后台压缩可以在已有历史接近阈值时先生成候选摘要，再在下一轮安装，减少等待。但它既消耗模型调用，也引入并发一致性问题：历史可能已经追加、编辑、切分分支，或者工具调用尚未返回。
+        <p><strong>源码阅读（固定 Codex 0.180.0，2026-12-23 发布）：</strong> 读 <a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0">发布说明</a>及 <a href="https://github.com/openai/codex/pull/68618/files">PR #68618 的 diff</a>，先看 <code>session/context_window.rs</code> 的 <code>ContextWindowTokenStatus::input_reaches_limit</code>，再到 <code>compact_remote_v2_installation.rs</code> 的 <code>run_compaction</code>。标出下一轮尚未写入历史的用户文本如何占用预算，以及安装后台摘要后如何结合实时尾段重新检查；对照 <code>tests/suite/compact.rs</code> 的新增回归。新输入单独已达到软阈值时，重复压缩旧历史不能缩短该输入；硬窗口仍要满足。不要把 API 的服务端压缩、宿主后台摘要和提示缓存命中当成同一机制。</p>
+        <p><strong>工程取舍：</strong> <a href="https://github.com/anomalyco/opencode/pull/74413">OpenCode #74413</a>（12-21 合并、<a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">v2.6.7</a> 发布）移除了实验性的空闲压缩开关，而保留接近阈值时的后台预计算。PR 作者报告在缓存有效期约束下，交互会话的收益往往不明显；这不是本课程的实测数据，也不代表所有后台压缩都无效。评估时同时记录生成摘要的 token、缓存命中、下一轮首字延迟、摘要废弃率和任务正确性。</p>
+        <details><summary>15 分钟选做：8080 的旧摘要能覆盖 9090 吗？</summary>
+          <ol>
+            <li>先画出三个位置：旧历史前缀、准备中的摘要、继续追加的活历史尾段。模拟旧端口 8080 的摘要已准备好，用户改为 9090，后端工具已确认；预测直接替换整段历史和只替换匹配前缀的结果。</li>
+            <li>从 <a href="jupyter-labs.zip" download>实验包</a>解压后运行 <code>python3 notebooks/compaction_lab.py</code>（只需标准库）。改一条旧历史、换会话 ID、将截断边界移到工具调用和结果中间，观察候选被拒绝。这里预设了摘要文本，工具 ID 假设唯一，不测试真实模型能否正确归纳。</li>
+            <li>用合成 token 计数预测：历史 70、待输入 15、软阈值 80、硬上限 120；原计数未超阈值，但下一轮会超。安装摘要后假设剩余历史 50、输入 35，仍需处理；再压到 35 后是否可继续？改成输入 130，摘要再短也不应继续无限重试。运行测试确认。</li>
+          </ol>
+          <details><summary>参考答案与验收</summary>
+            <p>正确安装应保留完整的 9090 工具回执，并以最新证据为准；同一会话、同一历史代际且已摘要前缀逐项一致才可安装，保持未压缩尾段及完整调用/结果关系。前缀被改写时拒绝旧候选。70+15=85 需预压缩；50+35=85 仍超过软阈值；35+35=70 可继续；130 本身超过硬上限应停止并缩短或拆分新输入。示例最多两次压缩尝试，是教学策略，不是对 Codex 实际阈值或 tokenizer 的复刻。</p>
+            <p>扩展自测：用工具请求与回执的 ID 校验压缩边界；记录候选的历史版本、安装前后 token 估计和是否触发前台兜底。不要以摘要成功生成作为状态完整或预算满足的证明。对照 <a href="https://developers.openai.com/api/docs/guides/compaction">Responses API Compaction 文档</a>，区分服务端返回的规范上下文与自建历史裁剪；真实 API 仍需检查返回状态及实际计费。</p>
+          </details>
+        </details>
+      </li>
       <li><a href="https://code.claude.com/docs/en/memory">Claude Code 记忆文档</a>：对照 CLAUDE.md 与 auto memory 的用途、作用范围和加载方式。</li>
       <li><a href="https://claude.com/resources/articles/context-management">Managing context on the Claude Developer Platform</a>：了解 context editing 如何清理过时工具结果，以及 memory tool 如何在会话外保存可复用信息。</li>
       <li id="hybrid-project-memory"><a href="https://github.com/luen-eth/project-lore">project-lore</a>：只读固定版本 <a href="https://github.com/luen-eth/project-lore/blob/310805eb3a0cbe3f9730f2a9932b61fca9eddf38/src/db.rs"><code>src/db.rs</code> 的混合召回</a>，对照 SQLite FTS5、向量检索、RRF（按名次融合），以及记忆条目的项目、作者与提交来源。

@@ -1,4 +1,22 @@
 {
+  "github.com/openai/codex": {
+    "date": "2026-12-26",
+    "decision": "accept",
+    "score": 9,
+    "reason": "官方发布/协议与源码机制，P4/P7 可复现选读"
+  },
+  "github.com/anomalyco/opencode": {
+    "date": "2026-12-26",
+    "decision": "accept",
+    "score": 8,
+    "reason": "官方发布/协议与源码机制，P4/P7 可复现选读"
+  },
+  "modelcontextprotocol.io/extensions/tasks/overview": {
+    "date": "2026-12-26",
+    "decision": "accept",
+    "score": 9,
+    "reason": "官方发布/协议与源码机制，P4/P7 可复现选读"
+  },
   "gaocegege.com/Blog/genai/tool-calling-code-mode": {
     "date": "2026-12-27",
     "decision": "accept",

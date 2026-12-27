@@ -111,3 +111,30 @@ with TemporaryDirectory() as folder:
 <p>尝试编号每次不同，所以下游保留两条；同一业务操作在重试时复用同一个键，加上<strong>下游自己执行唯一性检查</strong>，只留下一个结果。这里只模拟提交间的故障，不是让进程真实崩溃，也不证明任意第三方 API 都支持幂等。生产上还要确认键的租户和操作范围、保存期限，以及相同键不同请求参数的处理方式。</p>
 <p>读 <a href="https://docs.temporal.io/activity-definition#idempotency">Temporal Activity 幂等设计</a>，区分自动重试与副作用去重。对照 MCP Events：即便同一个事件能重放，也不能靠接收游标证明下游只处理过一次。</p>
 </details>
+
+<h3 id="mcp-task-handle-recovery">进阶选做：长任务先返回句柄，完成结果在哪里？</h3>
+<p>做完 <a href="lab-12-mcp-event-inbox.html">实验 12</a> 和 <a href="#retry-after-side-effect">下游幂等自测</a> 后，再读 <a href="https://modelcontextprotocol.io/extensions/tasks/overview">MCP Tasks 官方扩展概览</a>。它是 MCP 2026-07-28 的可选扩展，不是 Events 流的重放：服务器在协商支持后可用一个任务 ID 先确认已创建工作，客户端后续查询状态，必要时回答输入请求，并读取终态结果。断线恢复依赖仍有效的任务句柄、授权、服务器持久化和保留期。仅有任务 ID 不证明副作用恰好一次。</p>
+<p><strong>调用链与源码阅读：</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0">Codex 0.180.0</a> 纳入两个变更。先看 <a href="https://github.com/openai/codex/pull/68372/files">#68372</a> 的 <code>codex-mcp/src/binding.rs</code>、<code>rmcp-client/src/tool_task.rs</code>、<code>rmcp-client/tests/mcp_2026_mrtr/tasks.rs</code>：定位工具调用被接受后释放并发槽、按任务 ID 轮询、输入请求、瞬时轮询失败及取消。再看 <a href="https://github.com/openai/codex/pull/68972/files">#68972</a> 的 <code>app-server/tests/suite/v2/mcp_tool/task_progress.rs</code> 与 <code>tool_task.rs</code>：区分服务端任务状态、关联原 thread/turn/tool call 的 UI 进度和最终工具回执。进度可以合并，终态不能用一条进度文本替代。</p>
+<pre><code>协商 Tasks → tools/call 一次 → 已受理 taskId
+                              ↓
+                  tasks/get(taskId) 可重复查询
+                         ↙              ↘
+              input_required         completed / failed
+              tasks/update           result / error
+                         ↓
+                  继续查询同一 ID
+取消：tasks/cancel 仅请求停止；仍需核对终态</code></pre>
+<details><summary>15 分钟选做：轮询超时、取消和重复调用</summary>
+  <p>从 <a href="jupyter-labs.zip" download>实验包</a>解压后运行 <code>python3 notebooks/mcp_task_handle_lab.py</code>。仅使用本地临时 SQLite 和合成报表任务，不连接任何真实 MCP 或生产系统。先预测以下结果，再看六个断言。</p>
+  <table><thead><tr><th>故障/动作</th><th>验收证据</th></tr></thead><tbody>
+  <tr><td>已取得句柄，断开并重开数据库连接；第一次轮询失败</td><td>继续同一 ID，最终报告可读，任务数仍为 1</td></tr>
+  <tr><td>误把轮询失败当作工具失败，重发原工具</td><td>得到新 ID、任务数变为 2</td></tr>
+  <tr><td>等待输入时提交错的 input ID，再提交正确 ID</td><td>错 ID 不更新，正确输入与原任务绑定；重复输入不创建新任务</td></tr>
+  <tr><td>发出取消请求后，模拟 worker 先完成</td><td>取消请求被记录，但最终状态仍可能 completed</td></tr>
+  <tr><td>轮询次数耗尽/句柄已过期或缺失</td><td>保留句柄并报告未确认；缺失时不盲目重新调用</td></tr>
+  </tbody></table>
+  <details><summary>参考答案及局限</summary>
+    <p>重试只读查询不同于重试原始有副作用的调用。拿到 ID 后保存并复用它；如果在首次受理回执到达前断线、没有 ID，则还须用业务幂等键或独立查询核对，不能推定未执行。取消是协作式，不等于回滚。示例的轮询次数只是限额，真实客户端应按 deadline、服务端建议间隔及 TTL 行事；对过期或丢失的任务不能自动补发。此实验模拟的状态机和 SQLite 行数并非完整 JSON-RPC 线协议，不声称 Codex 进程重启自动恢复任务或任何服务器支持 Tasks。</p>
+    <p>下一步：用两个同时运行的任务和慢 UI 消费者测真实实现。分别统计任务创建次数、poll 次数、最终结果与 UI 进度条数。对照 Events 的订阅/游标和 P7 的业务幂等，明确三层各自负责什么。</p>
+  </details>
+</details>

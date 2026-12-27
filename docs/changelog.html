@@ -203,6 +203,10 @@ li.del{color:var(--muted);text-decoration:line-through}
 <header><time>2026-12-26</time><h3>P7 新增 Workspace 存算分离、快照配对与交接延迟。</h3>
 <p class="note">新增 1</p></header>
 <h4>新增 1</h4><ul><li class="add"><a href="https://x.com/i/article/2136753724508807168">我视野里的下一代存算分离 Agent Sandbox Infra</a> — P7 进阶：持久 Workspace、按需 Compute、快照配对与存储性能取舍。</li></ul><h4>教程正文</h4><ul><li>对照 Pi Durable、Cloudflare、DeltaBox 与 Modal；版本冲突与新 attach 的离线验收。</li></ul></article>
+<article class="log" id="v2026-12-26">
+<header><time>2026-12-26</time><h3>P4 后台压缩与输入预算，P7 MCP Tasks 句柄和故障恢复</h3>
+<p class="note">收录 3 · 新增选做实验 2</p></header>
+<h4>新增 3</h4><ul><li class="add"><a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0">Codex 0.180.0：输入预算与 MCP Tasks 源码对照</a> — P4/P7 进阶选读：预输入 token 预算、候选摘要安装、长任务句柄与进度回执。固定发布版本，对照 PR diff 和离线模拟，不声称宿主互操作实测。</li><li class="add"><a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">OpenCode v2.6.7：空闲压缩与接近阈值后台预计算的区别</a> — P4 选读：移除实验性 idle_compaction，同时保留接近阈值的后台预计算；对照作者成本审计、缓存有效期与交互负载。</li><li class="add"><a href="https://modelcontextprotocol.io/extensions/tasks/overview">MCP Tasks：异步任务执行与可恢复句柄</a> — MCP 2026-07-28 可选扩展；协商、任务受理、tasks/get、tasks/update、取消与终态。P7 结合 SQLite 模拟验证重试轮询与重新调用的区别。</li></ul><h4>教程正文</h4><ul><li>P4 通过 Codex 固定版本源码与 OpenCode 选读比较后台压缩的成本、一致性与输入预算。</li><li>P7 区分 Events 游标、Tasks 句柄和外部操作的幂等；加入 2 个标准库可运行实验及参考答案。</li></ul></article>
 <article class="log" id="v2026-12-25">
 <header><time>2026-12-25</time><h3>P4 新增 Pretrain Index 结构化知识库案例与引用范围验收。</h3>
 <p class="note">新增 1</p></header>

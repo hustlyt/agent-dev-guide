@@ -72,6 +72,25 @@
     ]
   },
   {
+    "date": "2026-12-26",
+    "summary": "P4 后台压缩与输入预算，P7 MCP Tasks 句柄和故障恢复",
+    "stats": {
+      "收录": 3,
+      "新增选做实验": 2
+    },
+    "added": [
+      "codex-0180-context-task-boundary",
+      "opencode-267-idle-compaction",
+      "mcp-tasks-extension-overview"
+    ],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "P4 通过 Codex 固定版本源码与 OpenCode 选读比较后台压缩的成本、一致性与输入预算。",
+      "P7 区分 Events 游标、Tasks 句柄和外部操作的幂等；加入 2 个标准库可运行实验及参考答案。"
+    ]
+  },
+  {
     "date": "2026-12-25",
     "summary": "P4 新增 Pretrain Index 结构化知识库案例与引用范围验收。",
     "stats": {

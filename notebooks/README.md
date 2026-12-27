@@ -18,6 +18,8 @@
 | [P6 · 浏览器评测（选做）](../docs/phase-p6.html) | [11 · 用 Stagehand 比较浏览器动作的成功率](11-stagehand-evals.ipynb) | 离线校验判分，再比较两个模型各三轮的真实记录 |
 | [P4 / P7 · 事件与恢复（选做）](../docs/phase-p4.html) | [12 · MCP Events：断线续传、去重与恢复](12-mcp-event-inbox.ipynb) | 用 SQLite 验证收件与 checkpoint 原子提交、重复事件和历史缺口；可以不启动 Jupyter，直接运行 `python3 notebooks/event_inbox_lab.py` |
 
+**P4 / P7 进阶选做（标准库，无需 Jupyter 或模型）：** 运行 `python3 notebooks/compaction_lab.py`，用合成历史验证后台摘要的稳定前缀、调用/结果配对和下一轮预算；运行 `python3 notebooks/mcp_task_handle_lab.py`，用临时 SQLite 检查相同任务句柄的轮询、输入、取消及重试。每个脚本含 6 项自测，不是 Codex 或 MCP 协议的真实集成测试。见 [P4 后台压缩](../docs/phase-p4.html#background-compaction-budget) 与 [P7 任务句柄](../docs/phase-p7.html#mcp-task-handle-recovery)。
+
 09 和 10 使用随实验提供的 [订单数据](fixtures/table-sales.csv)、[题目与预期](fixtures/table-cases.json) 和 [只读查询函数](table_tools.py)。可直接从任一份开始。06 的邮件助手实验使用同一封模拟邮件，比较偏好、历史示例和操作规则如何改变草稿。
 
 ## 怎样和原教程一起学
