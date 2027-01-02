@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>深入学习 AI Agent 开发 · 更新日志</title><link>https://hustlyt.github.io/agent-dev-guide/</link>
 <description>每周新增的 AI Agent 教程、文档与文章</description><language>zh-CN</language>
-<item><title>2026-12-27 补充 Tool Calling 与 Code Mode 四条技术路线和规模对照实验。</title>
+<item><title>2027-01-02 P7 新增真实 MCP Tasks 回环恢复与结果契约实验。</title>
+<link>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2027-01-02</link><guid>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2027-01-02</guid>
+<pubDate>Sat, 02 Jan 2027 09:00:00 +0800</pubDate><description>&lt;p&gt;P7 新增真实 MCP Tasks 回环恢复与结果契约实验。&lt;/p&gt;</description></item><item><title>2026-12-27 补充 Tool Calling 与 Code Mode 四条技术路线和规模对照实验。</title>
 <link>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-27</link><guid>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-27</guid>
 <pubDate>Sun, 27 Dec 2026 09:00:00 +0800</pubDate><description>&lt;p&gt;补充 Tool Calling 与 Code Mode 四条技术路线和规模对照实验。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&#x27;https://gaocegege.com/Blog/genai/tool-calling-code-mode&#x27;&gt;高策 · Tool Calling 与 Code Mode&lt;/a&gt; — 从传统工具调用到代码编排：四种执行路径、返回数据契约、成本拐点、写入失败与审计。&lt;/li&gt;&lt;/ul&gt;</description></item><item><title>2026-12-27 收录沙箱安全八图及中文配读、AnkaCloud 控制面和 Naina Agent 项目索引。</title>
 <link>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-27</link><guid>https://hustlyt.github.io/agent-dev-guide/changelog.html#v2026-12-27</guid>

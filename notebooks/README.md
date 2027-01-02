@@ -20,6 +20,8 @@
 
 **P4 / P7 进阶选做（标准库，无需 Jupyter 或模型）：** 运行 `python3 notebooks/compaction_lab.py`，用合成历史验证后台摘要的稳定前缀、调用/结果配对和下一轮预算；运行 `python3 notebooks/mcp_task_handle_lab.py`，用临时 SQLite 检查相同任务句柄的轮询、输入、取消及重试。每个脚本含 6 项自测，不是 Codex 或 MCP 协议的真实集成测试。见 [P4 后台压缩](../docs/phase-p4.html#background-compaction-budget) 与 [P7 任务句柄](../docs/phase-p7.html#mcp-task-handle-recovery)。
 
+**P7 真实 Tasks 协议（选做）：** 解压后进入 `notebooks/mcp-task-wire`，运行 `npm ci --ignore-scripts --no-audit --no-fund` 和 `node probe.mjs`。固定 SDK 版本，在回环地址验证输入、取消、503、结果契约、新客户端、TTL 与真实服务进程重启；不需要模型凭证。见 [P7 线协议与结果契约](../docs/phase-p7.html#mcp-task-wire-contract)。
+
 09 和 10 使用随实验提供的 [订单数据](fixtures/table-sales.csv)、[题目与预期](fixtures/table-cases.json) 和 [只读查询函数](table_tools.py)。可直接从任一份开始。06 的邮件助手实验使用同一封模拟邮件，比较偏好、历史示例和操作规则如何改变草稿。
 
 ## 怎样和原教程一起学

@@ -366,6 +366,8 @@ def build_lab_download() -> None:
     sources = [labs / "README.md", labs / "requirements.txt", labs / "table_tools.py",
                labs / "event_inbox_lab.py", labs / "mcp_events_probe.py",
                labs / "compaction_lab.py", labs / "mcp_task_handle_lab.py",
+               labs / "mcp-task-wire/probe.mjs", labs / "mcp-task-wire/package.json",
+               labs / "mcp-task-wire/package-lock.json",
                *labs.glob("*.ipynb"), *labs.glob("fixtures/*.csv"), *labs.glob("fixtures/*.json")]
     with ZipFile(DOCS / "jupyter-labs.zip", "w") as archive:
         for path in sorted(sources):

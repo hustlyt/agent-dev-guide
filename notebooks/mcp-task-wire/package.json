@@ -1,0 +1,1 @@
+{"name":"mcp-course-weekly-probe","private":true,"type":"module","dependencies":{"@hono/node-server":"2.1.3","@modelcontextprotocol/client":"2.6.0","@modelcontextprotocol/hono":"2.0.2","@modelcontextprotocol/server":"2.6.0","zod":"4.2.0"}}

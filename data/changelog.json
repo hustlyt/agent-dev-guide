@@ -1,5 +1,18 @@
 [
   {
+    "date": "2027-01-02",
+    "summary": "P7 新增真实 MCP Tasks 回环恢复与结果契约实验。",
+    "stats": {
+      "新增练习": 1
+    },
+    "added": [],
+    "changed": [],
+    "removed": [],
+    "guide_changes": [
+      "在 SQLite 自测之后，固定官方 TypeScript SDK，验证 503、同句柄、输入取消、输出校验、TTL 与服务进程重启。"
+    ]
+  },
+  {
     "date": "2026-12-27",
     "summary": "补充 Tool Calling 与 Code Mode 四条技术路线和规模对照实验。",
     "stats": {

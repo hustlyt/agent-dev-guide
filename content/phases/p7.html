@@ -138,3 +138,33 @@ with TemporaryDirectory() as folder:
     <p>下一步：用两个同时运行的任务和慢 UI 消费者测真实实现。分别统计任务创建次数、poll 次数、最终结果与 UI 进度条数。对照 Events 的订阅/游标和 P7 的业务幂等，明确三层各自负责什么。</p>
   </details>
 </details>
+
+<h3 id="mcp-task-wire-contract">真实协议实验：恢复任务句柄，不等于恢复结果契约</h3>
+<p>在上一节 SQLite 练习之后，使用 <a href="https://github.com/modelcontextprotocol/ext-tasks/blob/main/specification/2026-07-28/tasks.md">MCP 2026-07-28 Tasks 扩展</a> 的 HTTP 回环模式。固定官方 TypeScript SDK client/server 2.6.0、hono 2.0.2，源代码阅读定位 <a href="https://github.com/modelcontextprotocol/typescript-sdk/blob/09a097deb995baa66467bf044d21b62c1f9a0eef/packages/client/src/ext/tasks/tasksClientExtension.ts#L89-L155">TasksClientExtension.callTool → get → waitFor</a>。发起工具时如果已列举工具或提供定义，SDK 会保存输出验证器；处理完成态时查找该 taskId 对应验证器。全新客户端只有任务 ID，仍能按协议解析外层 Task，但没有原始工具的验证器。终态校验后映射还会被清理，因此不能把客户端内存缓存当持久化契约。官方 <a href="https://github.com/modelcontextprotocol/typescript-sdk/tree/09a097deb995baa66467bf044d21b62c1f9a0eef/examples/ext-tasks">cake 示例</a> 没有输出 Schema，本课另设显式 Schema 才能观察差异。SDK 扩展 API 标为实验性，不能推广到全部客户端。</p>
+<p><strong>三层验收：</strong>HTTP/JSON-RPC 能收到任务 ≠ 任务 completed ≠ 业务结果有效。服务端可在 completed 中返回 <code>isError: true</code>；失败、取消、未知句柄与输出检查失败的处理均不同。持久化任务记录要包含 server/租户/授权范围/任务 ID、原始工具名称与版本、输出契约或其固定可回查引用、业务幂等键、期限与验收状态。恢复时先核对绑定身份与上下文，再校验结果，不重新调用原工具充当恢复方案。此处是设计建议；实际存储与授权须按产品实现。</p>
+<pre><code>tools/list → 保存工具的原始输出契约
+tools/call → 受理 taskId（保存 ID 与契约引用）
+     │
+     ├── HTTP 503 ──→ 只重试 tasks/get(同 ID)
+     ├── input_required → 获准输入 → tasks/update
+     └── completed → isError? → 输出 Schema? → 业务验收
+               ↘ 进程重启 / TTL → 句柄未知 → 保留不确定状态
+                                  不自动重跑原有工具</code></pre>
+<details><summary>20 分钟可运行选做：两客户端、一个任务 ID、一次故障注入</summary>
+<p>下载 <a href="jupyter-labs.zip" download>实验包</a>，从解压位置运行（需要 Node.js 20+ 与 npm，仅首次取依赖；固定 lockfile，无模型/API key）：</p>
+<pre><code>cd notebooks/mcp-task-wire
+npm ci --ignore-scripts --no-audit --no-fund
+node probe.mjs</code></pre>
+<p>服务端与客户端都使用已发布的 SDK 包（扩展 API 仍为实验性），绑定 127.0.0.1 的随机端口。本轮在 Node.js 26.3.1 上同时验证了 npm 锁定依赖与上述固定提交的源码构建；官方 cake 回环示例也通过。数据是虚构 cake 结果，自动回答仅用于该模拟输入。真实人机输入不得用这种固定值跳过审批。先预测下表，再运行脚本检查断言。</p>
+<table><thead><tr><th>场景</th><th>实测结果（2027-01-02）</th></tr></thead><tbody>
+<tr><td>首次查询返回 HTTP 503，后续查询和输入更新</td><td>同一 ID 完成，期间无再次 tools/call；由示例 host 处理失败后重新查询，并非宣称 SDK 自动重试。</td></tr>
+<tr><td>新客户端仅取得已完成的合法 ID</td><td>同一任务的结果仍可读取，独立业务检查通过。</td></tr>
+<tr><td>同一任务返回 layers 字符串而非整数</td><td>发起客户端拒绝错误 Schema；只持有 ID 的新客户端收到 completed 结构，host 独立验证拒绝。两次读之间工具启动次数不变。</td></tr>
+<tr><td>completed 且 isError=true</td><td>工具业务失败，不能记录成功。</td></tr>
+<tr><td>等待输入时取消</td><td>该受控案例最终 cancelled；取消在通用实现中仍属协作式。</td></tr>
+<tr><td>TTL 到期；替换 InMemoryTaskStore</td><td>分别返回未知 ID（-32602），不能推定业务未执行。</td></tr>
+<tr><td>真实独立服务进程关闭后同端口重新启动</td><td>旧 ID 无法取得（-32602），新客户端身份和端口并不让内存记录恢复。</td></tr>
+</tbody></table>
+<p>验收提示：在脚本中查看方法计数与线协议版本，第一轮总计 5 次工具调用对 5 个独立任务；503 恢复路径中没有再次 tools/call。实际编排系统应额外测试任务创建回执丢失、授权变更、跨租户句柄、持久化恢复、业务幂等和 deadline。这里没有外部副作用，也没有模型与跨 SDK 互操作；不声称实现 exactly-once。</p>
+<p>对照 Codex 0.180.0 <a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/rmcp-client/tests/mcp_2026_mrtr/tasks.rs">tasks.rs</a> 中 <code>transient_poll_failure_retries_only_the_accepted_task</code>：源码断言发现、工具调用、两次轮询的固定序列。它是 Codex 自身的测试，不是本实验的结果。下一次可用同样的合成任务做跨语言对照。</p>
+</details>

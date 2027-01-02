@@ -2,6 +2,16 @@
 
 本记录追踪课程教学、源码分析和实验；资料库的每周收录流程见 [UPDATE_PLAYBOOK.md](UPDATE_PLAYBOOK.md)。
 
+## 2027-01-02（北京时间，周维护）
+
+- **实际改进（隔离同仓库，基线 71d64aa）**：P7 保留上一轮 SQLite 任务句柄自测，追加真实 HTTP Tasks 结果契约实验，含明确输出 Schema、故障注入、同 ID/不同客户端、TTL、独立服务进程重启与独立 host 验收。新增 `notebooks/mcp-task-wire/{probe.mjs,package.json,package-lock.json}`，补实验 README、下载包构建及 changelog。未收录额外资源，不重复昨天用户尚未提交的 Design Words、Sprites 及 P4 FishWoWater 内容。
+- **一手资料与复现**：MCP [2026-07-28 Tasks 扩展](https://github.com/modelcontextprotocol/ext-tasks/blob/main/specification/2026-07-28/tasks.md)，固定 [TS SDK 09a097d 的 client extension](https://github.com/modelcontextprotocol/typescript-sdk/blob/09a097deb995baa66467bf044d21b62c1f9a0eef/packages/client/src/ext/tasks/tasksClientExtension.ts#L89-L155) 和 [官方 cake example](https://github.com/modelcontextprotocol/typescript-sdk/tree/09a097deb995baa66467bf044d21b62c1f9a0eef/examples/ext-tasks)。发起端缓存工具输出验证器，新的客户端仅凭 taskId 没有该缓存；保存句柄之外还应持久化原契约身份、授权边界和业务验收信息。不是所有 Tasks 客户端的保证。
+- **本周技术调研（北京时间 12-26 到 01-02，必要时回溯）**：[OpenCode v2.7.0](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)（12-29）允许 Code Mode 调用受限自身 API，新增 opencode_api 权限，[#76688](https://github.com/anomalyco/opencode/pull/76688)；与已经收录的 Code Mode 章衔接，观察独立权限比只限制 shell 更重要，未验证真实权限。 [DeepSeek Harness 0.4.0-rc.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1)（12-26 UTC）会话全文搜索及多目录， [0.4.1-alpha.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1)（12-29）子代理模型按提供方选择和父模型独立授权；均为预发布，不用它替换稳定教程。 [LangGraph PostgresSaver 3.3.1](https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1)（12-29）与 [#10351](https://github.com/langchain-ai/langgraph/pull/10351) 支持 DeltaChannel 相关剪枝；增量链最新 checkpoint 可能依赖祖先 writes，应保留必要链或先建立快照，后续需要真实 Postgres 练习。
+- **观察/暂缓**：Codex 0.181.0-alpha 系列为预发布，12-27 到 12-28 多次发版；本轮维持原有固定 0.180.0 源码读法，未引入未经实测的 alpha 行为。OpenCode CLI Rust preview、Pi 1.12.0、Claude Code、A2A Python、Temporal、MCP SDK/协议及 Kubernetes Agent Sandbox 发布列表已查看，未筛出更高优先级且本轮有可复现证据的独立教学机制。 [ToolDerive v2](https://arxiv.org/html/2612.22756v2) 是预印本；固定检索候选与执行前置条件的对照值得后续单独研究，不直接引用为普遍成功率。Roost 作为报价索引候选，尚非实际性能测试；不塞进本轮协议教材。
+- **实际验证（Linux，Node 26.3.1，npm 11.16.0，Python 3.14.6）**：使用源提交 09a097d、pnpm 工作区 frozen lockfile 构建；官方 HTTP example 的输入完成、取消、未知 ID 全通过；同一自定义 probe 分别运行于源码构建与 npm client/server/core 2.6.0、hono 2.0.2、@hono/node-server 2.1.3、zod 4.2.0，8 个明确断言场景通过（包括 TTL 和内存 store 置换）；观测 wire 2026-07-28，主 probe 5 次 tools/call、13 次 tasks/get、3 次 update、1 次 cancel；独立服务进程重启另测。实验 ZIP 检查与字节核对通过，解压到干净目录以锁定缓存 npm ci --offline 后重跑通过。旧三个 Python 实验 17 项通过。站点构建 247 条资料、27 条日志、815 站内链接/锚点与 Git diff --check 通过。
+- **未验证**：Codex rust-v0.180.0 tarball 实际读取其测试函数，尝试 cargo test --locked -p codex-rmcp-client --test mcp_2026_mrtr tasks::transient_poll_failure_retries_only_the_accepted_task -- --exact，300 秒在获取 Git 依赖和 rusty_v8/Chromium 子模块阶段超时（124），未编译/执行该测试。OpenCode Events 客户端真实重连仍未跑；无真实模型调用、外部副作用、生产权限测试或跨 SDK 互操作。本次未碰原工作树或其他课程。
+- **下轮优先**：在已有 Rust 缓存或可控 CI 中完成 Codex 定点测试，或者选可重现的轻量跨 SDK Tasks 互操作，再处理 OpenCode Events 自动化恢复；以稳定 ID、状态迁移、输出契约、授权和业务幂等为共同验收。LangGraph DeltaChannel 真实 Postgres 剪枝/重建和 OpenCode Code Mode API 权限为候选，避免重复当前教程。
+
 ## 2026-12-27（北京时间，用户指定选读）
 
 - P2 新增高策《Tool Calling 与 Code Mode》导读及 Pydantic 对照、Monty/Cloudflare 官方入口；不重复既有 Codex/Pi 教程。Python 离线教具对照 5/50/200 条记录的目标正确性与模型可见 JSON 字节数，模拟部分写入后响应丢失并验证稳定键去重；未实测模型 token、真实沙箱延迟或上游 benchmark。
